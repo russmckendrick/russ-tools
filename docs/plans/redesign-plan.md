@@ -4092,3 +4092,10 @@ request, through the ordinary `pull_request` event, although it was opened
 with the workflow token. That run was started by a person; a scheduled one has
 not happened yet, so whether CI runs then is still unknown. The in-job checks
 stay as the guarantee, and the wording now says what was observed.
+
+### 2026-12-05 — Keep JWTs out of paste-panel links
+
+- The shared catalogue/404 paste panel opens `/jwt` and hands off a token only
+  on same-tab activation. The decoder consumes and removes the tab-local copy.
+- Explicit legacy deep links stay compatible; the JWT help warns against using
+  them with credentials. Browser tests cover clean navigation by chip and Enter.

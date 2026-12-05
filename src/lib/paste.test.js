@@ -30,7 +30,8 @@ describe('suggest', () => {
 
   it('routes a JWT to the decoder', () => {
     expect(ids(JWT)).toEqual(['jwt']);
-    expect(first(JWT).href).toBe(`/jwt/${JWT}`);
+    expect(first(JWT).href).toBe('/jwt');
+    expect(JSON.stringify(first(JWT))).not.toContain(JWT);
   });
 
   it('does not mistake three dotted words for a JWT', () => {

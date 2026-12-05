@@ -161,7 +161,7 @@ function route(input) {
   const value = subject(raw);
 
   if (isJwt(value)) {
-    return [tool('jwt', 'JWT Decoder', '/jwt', `/jwt/${seg(value)}`, 'JWT')];
+    return [tool('jwt', 'JWT Decoder', '/jwt', '/jwt', 'JWT')];
   }
 
   const cidr = parseIPv4Cidr(value) ?? parseIPv6Cidr(value);

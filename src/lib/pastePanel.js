@@ -8,6 +8,7 @@
  */
 
 import { refine, suggest } from './paste.js';
+import { stageJwtHandoff } from './jwtHandoff.js';
 
 /**
  * Wire up the panel rendered by `shell/PastePanel.astro`.
@@ -28,7 +29,16 @@ export function wirePastePanel({ autofocus = false } = {}) {
   const go = form.querySelector('.rt-jump-go');
   const resting = hint.innerHTML;
 
-  const draw = (matches) => {
+  const open = (match, value) => {
+    if (match.toolId === 'jwt' && input.value === value && stageJwtHandoff(value.trim())) {
+      // Don't leave the original value in the form on back navigation.
+      input.value = '';
+      render();
+    }
+    location.assign(match.href);
+  };
+
+  const draw = (matches, value) => {
     // The tool's own path, not the full href: five chips each repeating
     // `example.com` is five near-identical strings of noise, and the value is
     // already sitting in the field directly above them.
@@ -38,6 +48,15 @@ export function wirePastePanel({ autofocus = false } = {}) {
         link.className = 'rt-kbd';
         link.href = match.href;
         link.title = match.why;
+        if (match.toolId === 'jwt') {
+          link.addEventListener('click', (event) => {
+            // A new tab, copied link or context-menu action gets only /jwt.
+            if (event.defaultPrevented || event.button !== 0 || event.metaKey ||
+                event.ctrlKey || event.shiftKey || event.altKey) return;
+            event.preventDefault();
+            open(match, value);
+          });
+        }
         link.textContent = `${match.label} → ${match.path}`;
         if (i === 0) link.setAttribute('data-first', '');
         return link;
@@ -60,11 +79,11 @@ export function wirePastePanel({ autofocus = false } = {}) {
     }
 
     hint.removeAttribute('data-resting');
-    draw(matches);
+    draw(matches, value);
 
     return refine(value, matches).then((refined) => {
       // Typing carried on while the index loaded: this answer is stale.
-      if (input.value === value && refined !== matches) draw(refined);
+      if (input.value === value && refined !== matches) draw(refined, value);
       return refined;
     });
   };
@@ -76,8 +95,9 @@ export function wirePastePanel({ autofocus = false } = {}) {
     // Recomputed rather than read off the last input event: autofill, a
     // programmatic `.value`, and /404's prefill never fire one. Awaited so
     // that Enter pressed straight after a paste follows the refined order.
+    const value = input.value;
     const matches = await render();
-    if (matches.length) location.assign(matches[0].href);
+    if (matches.length && input.value === value) open(matches[0], value);
   });
 
   form.hidden = false;

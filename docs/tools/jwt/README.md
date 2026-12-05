@@ -56,7 +56,9 @@ A browser may only read another site's response when that site allows it (CORS),
 
 ## Privacy and saved data
 
-Token decoding and signature verification run locally in the browser, and the token never leaves it. The tool makes no network request of its own accord and stores no token history. The one exception is yours to trigger: **Fetch issuer keys** sends two GET requests for the issuer's public keys, described above, and neither contains the token. A token placed in a deep-link URL can still be retained in browser history, logs outside this app, screenshots, or anything you share it with.
+Token decoding and signature verification run locally in the browser. For a direct paste, the decoder keeps the token in page memory. The homepage shortcut passes it to the decoder in temporary storage for the same tab, then removes that copy when the decoder opens. It does not put the token in the URL or save a token history. If your browser blocks that storage, paste directly into the decoder instead.
+
+**Fetch issuer keys** is optional and sends GET requests for the issuer's public keys, not the token. Older token-in-URL links still work for compatibility, but don't use them with real credentials: the URL can be sent to the serving host and retained in logs or browser history.
 
 ## Troubleshooting
 

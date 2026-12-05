@@ -29,6 +29,7 @@ import {
 import { decodeJwt } from 'jose';
 import { copyText, readText } from '@/core';
 import { ValidityBar } from '@/components/ui/validity-bar';
+import { takeJwtHandoff } from '@/lib/jwtHandoff.js';
 import TokenAnatomy from './components/TokenAnatomy';
 import ValidationFlow from './components/ValidationFlow.jsx';
 import SignaturePanel from './components/SignaturePanel.jsx';
@@ -59,12 +60,13 @@ const JWTTool = () => {
   // Get input from URL parameters
   const { token: urlToken } = useParams();
 
-  // Effect to handle URL token parameter
+  // Preserve explicit legacy links. The paste panel now uses the clean route.
   useEffect(() => {
     if (urlToken && urlToken.trim()) {
-      const decodedToken = decodeURIComponent(urlToken);
-      setJwtToken(decodedToken);
-      processJWT(decodedToken);
+      setJwtToken(decodeURIComponent(urlToken));
+    } else {
+      const handedOff = takeJwtHandoff();
+      if (handedOff) setJwtToken(handedOff);
     }
   }, [urlToken]);
 
