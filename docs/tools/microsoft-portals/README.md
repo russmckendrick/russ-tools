@@ -16,6 +16,7 @@ Discover the Microsoft tenant for a domain and generate tenant-scoped links to M
 
 - The lookup resolves public Microsoft tenant metadata from the supplied domain.
 - Portal URLs use the returned tenant ID or domain where that portal supports tenant scoping.
+- Some entries open a shared admin center. Find compliance solutions in Purview, Cloud Apps in Defender, and video sites in SharePoint. For links without tenant scoping, confirm the active directory after opening the portal.
 - The catalogue covers Azure, Microsoft 365, security, Power Platform, partner, and related administration surfaces.
 - Grid and list views show the same generated links; filters only change which entries are visible.
 - A generated link does not grant access. Microsoft still enforces the signed-in account's tenant role, GDAP relationship, and portal permissions.

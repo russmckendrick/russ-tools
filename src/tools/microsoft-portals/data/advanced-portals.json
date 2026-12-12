@@ -78,7 +78,6 @@
   "azureIoTCentral": {
     "name": "Azure IoT Central",
     "url": "https://apps.azureiotcentral.com/",
-    "urlWithDomainOnMicrosoft": "https://apps.azureiotcentral-ppe.com/myapps?tenant={domain}.onmicrosoft.com",
     "description": "IoT application platform",
     "category": "Developer",
     "tags": ["IoT", "Internet of Things", "Device Management", "Applications"]
@@ -132,4 +131,4 @@
     "category": "M365",
     "tags": ["Management", "Demos", "Customer Experience", "Product Showcase"]
   }
-} 
+}

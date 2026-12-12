@@ -38,7 +38,7 @@ export const generateAzurePortalLinks = (tenantId, domain, _options = {}) => {
     } else {
       // No tenant: portal.path already starts with a slash (or is empty),
       // so gluing another one on produced portal.azure.com//blade/…
-      url = `${baseUrl}${portal.path || '/'}`;
+      url = portal.defaultUrl ?? `${baseUrl}/#${portal.path.slice(1)}`;
     }
     
     links[key] = {
@@ -123,10 +123,6 @@ export const generateAdvancedPortalLinks = (tenantId, domain) => {
       url = portal.urlWithTenant.replace('{tenantId}', tenantId);
     } else if (portal.urlWithDomain && domain) {
       url = portal.urlWithDomain.replace('{domain}', domain);
-    } else if (portal.urlWithDomainOnMicrosoft && domain) {
-      // Special case for URLs that need .onmicrosoft.com format
-      const domainPrefix = domain.includes('.') ? domain.split('.')[0] : domain;
-      url = portal.urlWithDomainOnMicrosoft.replace('{domain}', domainPrefix);
     }
     
     links[key] = {

@@ -1,41 +1,38 @@
 # Azure Resource Naming Tool
 
-Generate names for Azure resources and validate them against resource-specific Cloud Adoption Framework constraints.
-
 <!-- help:start -->
 
 ## Quick start
 
-1. In **Name Builder**, search for and select one or more Azure resource types.
-2. Complete the required naming components, including the workload and any fields required by your pattern.
-3. Add optional environment, region, instance, project, owner, or cost information where your convention uses it.
-4. Select **Generate Azure Resource Names**.
-5. Review the generated names and validation messages, then copy or export the results.
+1. Replace **shop** with your workload. Choose the environment and region, then enter an optional instance number. **Reset** restores the example.
+2. Choose **Add resources**. Search for a service, abbreviation or Terraform identifier. Select individual types or choose a workload group and **Add group**. Choose **Done** to return.
+3. Check each name as you type. Remove unwanted rows with the cross, or use **Clear all** to start a new selection.
+4. Copy an individual name or use **Copy all**, **CSV** or **Excel**. When any row has an error, only valid names are copied or exported.
 
-## Resource rules and generated names
+## Naming pattern
 
-- Each Azure resource type has its own length, character, and uniqueness constraints.
-- Region names are abbreviated from the current Azure region data before they enter a generated name.
-- Selecting multiple resource types applies the same naming configuration to a related set of resources.
-- **Generated Names** shows the output and validation status; **Saved Names** shows locally retained history.
+The default example makes `rg-shop-dev-uks-001` for a resource group and `stshopdevuks001` for a storage account. Both names use the same workload, environment, region and instance.
 
-## Naming tips
+- Names use lowercase. Spaces and underscores become hyphens where supported. Types such as storage accounts join the parts without separators.
+- **Instance** accepts up to five digits and preserves leading zeroes. Leave it blank to skip it.
+- Expand **Prefix, suffix and random characters** to put a prefix before the type or a suffix at the end. Random characters go before the suffix and stay the same until you shuffle them or change their count.
+- Use **Omit environment** or **Omit region** to leave a component out of every row. The tool never truncates a long name to fit.
+- Repeated names can be intentional across different scopes. Check where each name must be unique.
 
-- Keep workload and project components short enough to leave room for resource-specific prefixes, suffixes, and instance values.
-- Use the same component order across a deployment so related resources remain easy to scan.
-- Validation confirms the selected resource type's naming rules; it does not confirm that a name is available in an Azure subscription.
-- Use **Copy Configuration Share URL** to share the form state, then check the restored values before generating names.
+## Rules and regions
 
-## Privacy and saved data
+The catalogue combines [Azure CAF provider definitions](https://github.com/aztfmod/terraform-provider-azurecaf) ([MIT licence](/data/azure/azurecaf-LICENSE.txt)) with [Microsoft abbreviation recommendations](https://learn.microsoft.com/azure/cloud-adoption-framework/ready/azure-best-practices/resource-abbreviations) and [Azure naming restrictions](https://learn.microsoft.com/azure/azure-resource-manager/management/resource-name-rules) for mapped services. Some types use community conventions. For virtual machines, check the computer name limit for the chosen operating system.
 
-Name generation and validation run in the browser. Generated-name history is stored locally. The tool loads its Azure resource and region reference data when this page opens, but it does not send your naming values to a service. A share URL contains the configuration you deliberately encode in it.
+The public list comes from [Azure Regions](/azure-regions). The short codes are local conventions. New regions without a short code use their programmatic name. Other and legacy regions remain available for existing configurations.
 
-## Troubleshooting
+Validation checks the bundled patterns and lengths. It cannot establish availability, permission to deploy, reserved words or support for a service in a region.
 
-- For a name that is too long, shorten the workload, project, owner, or other optional components.
-- For invalid characters, follow the rule shown for the selected resource type; Azure services do not all permit the same separators.
-- If generation is unavailable, wait for the resource reference data to finish loading and confirm at least one resource type and a workload are selected.
+## Saved names and privacy
+
+**Save** keeps the most recent ten sets in this browser. Open **Saved** to copy an original set, load its settings under the current rules or delete it. Older configurations can produce different names when abbreviations change.
+
+**Share** copies a link containing your settings, including any random values. Anyone with the link can read the settings. Keep confidential data out of shared names. Generation and exports run locally without an Azure lookup.
 
 <!-- help:end -->
 
-The rules engine and Azure reference data live under `src/utils/azure` and `src/data`. The tool contract is defined in [`src/tools/azure-naming/manifest.mjs`](../../../src/tools/azure-naming/manifest.mjs).
+Run `pnpm refresh:azure-naming` to update the catalogue. The refresh rejects removed identifiers until a maintainer reviews the change. Keep aliases in `src/utils/azure/resource-definitions.js` for renamed identifiers. The provider licence is in `public/data/azure/azurecaf-LICENSE.txt`.

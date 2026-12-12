@@ -29,8 +29,8 @@
     "path": "/blade/Microsoft_Azure_Billing/SubscriptionsBlade"
   },
   "activeDirectory": {
-    "name": "Azure Active Directory",
-    "description": "Azure AD management",
+    "name": "Microsoft Entra ID",
+    "description": "Identity management in the Azure portal",
     "category": "Azure",
     "tags": ["Identity", "Authentication", "Users", "Groups"],
     "path": "/blade/Microsoft_AAD_IAM/ActiveDirectoryMenuBlade/Overview"
@@ -132,6 +132,7 @@
     "category": "Azure",
     "tags": ["Identity", "Entra", "Admin Center", "Modern"],
     "path": "",
+    "defaultUrl": "https://entra.microsoft.com/",
     "urlWithDomain": "https://entra.microsoft.com/{domain}/#home",
     "urlWithTenant": "https://entra.microsoft.com/{tenantId}/#home"
   },
@@ -140,7 +141,7 @@
     "description": "Browse all Azure services",
     "category": "Azure",
     "tags": ["Services", "Browse", "Directory", "All"],
-    "path": "/#allservices"
+    "path": "/allservices"
   },
   "cloudShell": {
     "name": "Azure Cloud Shell",
@@ -224,4 +225,4 @@
     "tags": ["Printing", "Cloud Print", "Management", "Universal Print"],
     "path": "/blade/Universal_Print/MainMenuBlade/Overview"
   }
-} 
+}

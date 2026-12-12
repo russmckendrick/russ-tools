@@ -1,4 +1,5 @@
 import React from 'react';
+import { resolveRegion } from '@/utils/azure/region-parser';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
@@ -11,10 +12,9 @@ function PairValue({ pair }) {
   return `${pair.region.displayName} (${pair.region.name})`;
 }
 
-export function RegionDetail({ region, regions, codes, onSelect }) {
+export function RegionDetail({ region, regions, onSelect }) {
   const pair = pairOf(regions, region);
-  const shortCode = codes?.regionAbbreviations?.[region.name];
-  const geoCode = codes?.geoCodes?.[region.name];
+  const { code: shortCode, geo: geoCode } = resolveRegion(region.name) ?? {};
 
   return (
     <Card emphasis>
@@ -65,7 +65,7 @@ export function RegionDetail({ region, regions, codes, onSelect }) {
             mono={Boolean(shortCode)}
             note={
               shortCode
-                ? 'The abbreviation the Azure Naming tool on this site uses. A convention, not a Microsoft identifier.'
+                ? 'Azure Naming uses this local convention.'
                 : 'The naming tool’s region list has no abbreviation for this region yet.'
             }
           />
@@ -74,7 +74,7 @@ export function RegionDetail({ region, regions, codes, onSelect }) {
               label="Geo code"
               value={geoCode}
               copyValue={geoCode}
-              note="From the same regions file, which records it as the region’s geo code."
+              note="From the shared region code list."
             />
           )}
         </ValueList>

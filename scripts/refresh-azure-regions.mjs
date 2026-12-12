@@ -61,6 +61,7 @@ import {
   stripFrontMatter,
 } from './lib/markdown-tables.mjs';
 
+import { fetchComputeTree } from './lib/github-tree.mjs';
 import { MAP_HEIGHT, MAP_WIDTH, SOUTH_LIMIT, project } from '../src/tools/azure-regions/lib/map.js';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -74,7 +75,6 @@ const COORDINATES_HUMAN = 'https://datacenters.microsoft.com/globe/explore';
 const LAND_URL =
   'https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_110m_land.geojson';
 const COMPUTE_REPO = 'MicrosoftDocs/azure-compute-docs';
-const COMPUTE_TREE = `https://api.github.com/repos/${COMPUTE_REPO}/git/trees/main?recursive=1`;
 const COMPUTE_RAW = `https://raw.githubusercontent.com/${COMPUTE_REPO}/main/articles/virtual-machines`;
 const SIZES_HUMAN = 'https://learn.microsoft.com/azure/virtual-machines/sizes';
 const NAMING_HUMAN = 'https://learn.microsoft.com/azure/virtual-machines/vm-naming-conventions';
@@ -235,8 +235,7 @@ console.log(`Wrote the land outline to src/data/azure/world-land.json (${landPat
 
 /* ----------------------------------------------------------------- vm sizes */
 
-console.log(`Listing ${COMPUTE_TREE}`);
-const tree = JSON.parse(await fetchText(COMPUTE_TREE, { Accept: 'application/vnd.github+json' }));
+const tree = await fetchComputeTree();
 if (tree.truncated) {
   console.error('GitHub truncated the repository tree; the series list would be incomplete.');
   process.exit(1);

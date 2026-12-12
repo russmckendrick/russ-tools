@@ -1,13 +1,3 @@
-/**
- * Azure Resource Naming Tool — ported.
- *
- * Ported (Phase 5). The context provider mounts inside the island, so
- * the CAF region data is fetched only on this page. Rules engine and
- * CAF data stay in src/utils/azure and src/data under Phase 0 tests.
- *
- * Routes this manifest owns (frozen contract #1 — do not rename or drop):
- *   /azure-naming
- */
 export default {
   id: 'azure-naming',
   path: '/azure-naming',
@@ -15,17 +5,16 @@ export default {
 
   // Rendered on the card, so a tool can never ship as a bare icon and a name.
   shortDescription:
-    'Generate and validate names against Microsoft CAF rules.',
+    'Build Azure resource names and check each one as you type.',
   description:
-    'Generate consistent Azure resource names following Cloud Adoption ' +
-    'Framework best practices and your organizational conventions.',
+    'Choose your resources, preview their names and check length and character limits before deployment.',
 
   // Selects the tool's hue everywhere it appears. A tool never picks a colour.
   category: 'azure',
   icon: 'tag',
   badges: [
     'CAF',
-    '200+ types',
+    'Bulk export',
   ],
 
   // Deep-link segments. The generated _redirects turns each into a 200
@@ -35,7 +24,7 @@ export default {
   // Concrete capabilities, rendered into the page's schema.org
   // `featureList`. Migrated off toolsConfig.json, which is retiring.
   features: [
-    'Cloud Adoption Framework compliance',
+    'Cloud Adoption Framework abbreviations',
     'Bulk name generation',
     'Custom naming patterns',
     'Resource type validation',
@@ -44,13 +33,12 @@ export default {
   ],
 
   seo: {
-    title: 'Azure Resource Naming Tool - CAF Compliant Name Generator',
+    title: 'Azure Resource Naming Tool - Name Generator and Validator',
     keywords: [
       'azure naming',
       'cloud adoption framework',
       'azure resources',
       'naming conventions',
-      'caf compliant',
       'azure best practices',
       'resource naming',
       'azure governance',

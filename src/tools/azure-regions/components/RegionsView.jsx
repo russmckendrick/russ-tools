@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useMemo, useRef, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { CopyButton } from '@/components/ui/copy-button';
@@ -7,7 +7,6 @@ import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Switch } from '@/components/ui/switch';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
-import { loadAzureRegionData } from '@/utils/azure/region-parser';
 import { distinct, findRegion, searchRegions } from '../lib/regions.js';
 import { RegionDetail } from './RegionDetail.jsx';
 import { RegionMap } from './RegionMap.jsx';
@@ -21,19 +20,7 @@ export function RegionsView({ data, initialQuery = '' }) {
   const [geography, setGeography] = useState(ALL);
   const [zonesOnly, setZonesOnly] = useState(false);
   const [selectedName, setSelectedName] = useState(() => findRegion(regions, initialQuery)?.name ?? null);
-  const [codes, setCodes] = useState(null);
   const detailRef = useRef(null);
-
-  useEffect(() => {
-    let live = true;
-    loadAzureRegionData().then(
-      (loaded) => live && setCodes(loaded),
-      () => live && setCodes(null)
-    );
-    return () => {
-      live = false;
-    };
-  }, []);
 
   const areas = useMemo(() => distinct(regions, 'area'), [regions]);
   const geographies = useMemo(
@@ -124,7 +111,7 @@ export function RegionsView({ data, initialQuery = '' }) {
       <RegionMap regions={regions} matches={matches} selectedName={selectedName} onSelect={select} />
 
       <div ref={detailRef} className="scroll-mt-4">
-        {selected && <RegionDetail region={selected} regions={regions} codes={codes} onSelect={select} />}
+        {selected && <RegionDetail region={selected} regions={regions} onSelect={select} />}
       </div>
 
       <Card>

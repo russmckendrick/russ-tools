@@ -46,6 +46,7 @@ const data = {
 
 if (existsSync(OUT)) {
   const previous = JSON.parse(readFileSync(OUT, 'utf8'));
+  if (data.changeNumber < previous.changeNumber) throw new Error('Refusing to replace service tags with an older Microsoft release.');
   if (tags.length < (previous.tags?.length ?? 0) * 0.8) throw new Error(`Refusing to write: tag count fell from ${previous.tags.length} to ${tags.length}.`);
 }
 

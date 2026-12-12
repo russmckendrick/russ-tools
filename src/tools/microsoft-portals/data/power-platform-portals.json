@@ -16,10 +16,11 @@
   },
   "powerAppsAdmin": {
     "name": "Power Apps Admin",
-    "url": "https://admin.powerapps.com/",
+    "url": "https://admin.powerplatform.microsoft.com/",
     "description": "Power Apps administration",
     "category": "Power Platform",
-    "tags": ["Power Platform", "Admin", "Management", "Apps Administration"]
+    "tags": ["Power Platform", "Admin", "Management", "Apps Administration"],
+    "urlWithTenant": "https://admin.powerplatform.microsoft.com/account/login/{tenantId}"
   },
   "powerAutomate": {
     "name": "Power Automate",
@@ -44,9 +45,9 @@
     "tags": ["Power Platform", "Admin", "Power BI", "Analytics Administration", "Governance"]
   },
   "powerVirtualAgents": {
-    "name": "Power Virtual Agents",
-    "url": "https://web.powerva.microsoft.com/",
-    "description": "Create and manage chatbots",
+    "name": "Microsoft Copilot Studio",
+    "url": "https://copilotstudio.microsoft.com/",
+    "description": "Create and manage agents, formerly Power Virtual Agents",
     "category": "Power Platform",
     "tags": ["Power Platform", "Chatbots", "AI", "Virtual Agents", "Conversational AI"]
   },
@@ -59,10 +60,11 @@
   },
   "dynamicsAdmin": {
     "name": "Dynamics 365 Admin Center",
-    "url": "https://admin.services.crm.dynamics.com/",
+    "url": "https://admin.powerplatform.microsoft.com/",
     "description": "Dynamics 365 administration",
     "category": "Dynamics 365",
-    "tags": ["Dynamics 365", "Admin Centers", "CRM Administration", "Environment Management"]
+    "tags": ["Dynamics 365", "Admin Centers", "CRM Administration", "Environment Management"],
+    "urlWithTenant": "https://admin.powerplatform.microsoft.com/account/login/{tenantId}"
   },
   "customerEngagement": {
     "name": "Customer Engagement Apps",
@@ -87,4 +89,4 @@
     "category": "Dynamics 365",
     "tags": ["Dynamics 365", "Lifecycle Services", "Implementation", "Project Management", "ALM"]
   }
-} 
+}

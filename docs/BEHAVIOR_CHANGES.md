@@ -1000,3 +1000,17 @@ Called out in the plan so they are not mistaken for regressions when they land:
 - ~~**network-designer subnet colours** (Phase 5)~~ — withdrawn: the tool was
   removed (see *Network Designer removed* above), so the `{name, index}` →
   hex migration and its share-URL shape upgrade are moot.
+
+## 2026-12-12 — Azure names and Microsoft portal destinations
+
+Azure Naming previews each resource independently. Long names keep the requested
+components and explain the excess. Invalid rows stay out of the clipboard and
+downloads. Saved groups retain their original names for copying. Loading a
+configuration uses the current rules, so prefixes can change. Role assignments
+need a GUID and no longer produce a workload-based name. Old region slugs,
+provider identifiers, share encodings and browser storage keys remain readable.
+
+Microsoft Portals retains favourite keys when services move. Compliance opens
+Purview, video management opens SharePoint administration, and several other
+entries now use their shared admin centers. Planner and Sway open the apps
+instead of sending a selected tenant to the Microsoft 365 admin home.

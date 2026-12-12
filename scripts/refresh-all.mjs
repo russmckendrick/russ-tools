@@ -21,45 +21,39 @@ import { spawnSync } from 'node:child_process';
 import { appendFileSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { setTimeout as delay } from 'node:timers/promises';
+import { snapshot, reconcile, failureMessage } from './lib/refresh-files.mjs';
 
-const DATA_DIR = 'src/data';
 const strict = process.argv.includes('--strict');
 
 const scripts = Object.keys(JSON.parse(readFileSync('package.json', 'utf8')).scripts)
   .filter((name) => name.startsWith('refresh:') && name !== 'refresh:all')
   .sort();
 
-const git = (...args) => spawnSync('git', args, { encoding: 'utf8' });
-const changedFiles = () =>
-  git('status', '--porcelain', '--', DATA_DIR)
-    .stdout.split('\n')
-    .filter(Boolean)
-    .map((line) => ({ untracked: line.startsWith('??'), path: line.slice(3) }));
-
 const results = [];
 
 for (const name of scripts) {
-  const before = new Set(changedFiles().map((file) => file.path));
+  const before = snapshot();
   const started = Date.now();
-  const run = spawnSync('pnpm', ['-s', name], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
-  const seconds = Math.round((Date.now() - started) / 1000);
-  const touched = changedFiles().filter((file) => !before.has(file.path));
-  const ok = run.status === 0;
-
-  if (!ok) {
-    for (const file of touched) {
-      if (file.untracked) git('clean', '-fq', '--', file.path);
-      else git('checkout', '-q', '--', file.path);
-    }
+  let run;
+  for (let attempt = 0; attempt < 3; attempt++) {
+    run = spawnSync('pnpm', ['-s', name], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
+    if (run.status === 0 || attempt === 2 || !/(?:Error: |HTTP |returned )(?:429|5\d\d)|fetch failed|ETIMEDOUT|ECONNRESET/.test(run.stderr)) break;
+    reconcile(before, snapshot(), false);
+    console.warn(`Retrying ${name} after a transient error`);
+    await delay(2000 * (attempt + 1));
   }
+  const seconds = Math.round((Date.now() - started) / 1000);
+  const ok = run.status === 0;
+  const touched = reconcile(before, snapshot(), ok);
 
   const output = `${run.stdout ?? ''}${run.stderr ?? ''}`.trim().split('\n');
   results.push({
     name,
     ok,
     seconds,
-    changed: ok ? touched.map((file) => file.path) : [],
-    last: output.at(-1) ?? '',
+    changed: touched,
+    last: run.error?.message ?? failureMessage(output),
   });
   console.log(`${ok ? 'ok    ' : 'FAILED'} ${name} (${seconds}s)${ok && touched.length ? `: ${touched.length} file(s) changed` : ''}`);
   if (!ok) console.log(output.slice(-15).join('\n'));
@@ -78,7 +72,7 @@ const report = [
   '',
   ...(failed.length
     ? [
-        'Failed scripts left their data as it was. Last line of output from each:',
+        'Failed scripts left their data as it was. Reported errors follow.',
         '',
         ...failed.map((result) => `- \`${result.name}\`: ${result.last}`),
         '',

@@ -1,9 +1,5 @@
 name: Refresh data
 
-# Once a week, re-pull every bundled dataset from its Microsoft source and
-# open a pull request with whatever changed. Nothing reaches the site until
-# that pull request is merged.
-#
 # GitHub does not promise to run other workflows on a pull request opened with
 # the workflow token. CI did run on the first one, which a person started by
 # hand; whether it does on a scheduled run is not established. So this job
@@ -34,6 +30,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Install pnpm
         uses: pnpm/action-setup@v4
@@ -47,8 +45,29 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
+      - name: Carry forward pending data from the open refresh PR
+        shell: bash
+        id: pending
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ref="origin/$BRANCH"
+          previous=$(git rev-parse --verify --quiet "$ref" || true)
+          echo "previous=$previous" >> "$GITHUB_OUTPUT"
+          if [ -z "$previous" ]; then exit 0; fi
+          if [ "$(git log -1 --format=%ae "$previous")" != "41898282+github-actions[bot]@users.noreply.github.com" ]; then
+            echo "Refresh branch has manual changes. Review before updating."
+            exit 1
+          fi
+          pending=$(gh pr list --base main --head "$BRANCH" --state open --json headRefOid --jq '.[0].headRefOid // empty')
+          if [ "$pending" != "$previous" ]; then exit 0; fi
+          base=$(git merge-base HEAD "$previous")
+          node scripts/carry-pending-data.mjs "$base" "$previous"
+
       - name: Refresh every dataset
         id: refresh
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
         run: pnpm refresh:all
 
       - name: Regenerate what is derived from the data
@@ -87,10 +106,10 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git switch -C "$BRANCH"
           git commit -m "🔄 chore(data): weekly refresh of bundled datasets"
-          git push --force origin "$BRANCH"
+          git push --force-with-lease="refs/heads/$BRANCH:${{ steps.pending.outputs.previous }}" origin "$BRANCH"
 
           {
-            echo "Weekly refresh of the datasets the tools ship with, pulled from their Microsoft sources by \`pnpm refresh:all\`."
+            echo "Weekly refresh of the datasets the tools ship with, pulled from the published sources by \`pnpm refresh:all\`."
             echo
             cat "$RUNNER_TEMP/refresh-report.md"
             echo

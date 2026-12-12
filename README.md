@@ -26,7 +26,7 @@ documentation states its boundary explicitly.
 | **Azure KQL Query Builder** | Azure | Build Log Analytics queries from scenarios with typed filters. | `/azure-kql` | [Docs](docs/tools/azure-kql/) |
 | **Azure RBAC Role Explorer** | Azure | Search every built-in Azure role by name or by the action they grant. | `/azure-rbac` | [Docs](docs/tools/azure-rbac/) |
 | **Azure Regions and VM Sizes** | Azure | Look up Azure regions, their pairs and zones, and decode VM size names. | `/azure-regions` | [Docs](docs/tools/azure-regions/) |
-| **Azure Resource Naming Tool** | Azure | Generate and validate names against Microsoft CAF rules. | `/azure-naming` | [Docs](docs/tools/azure-naming/) |
+| **Azure Resource Naming Tool** | Azure | Build Azure resource names and check each one as you type. | `/azure-naming` | [Docs](docs/tools/azure-naming/) |
 | **Azure Service Tags** | Azure | Search and compare Microsoft Azure service-tag IP ranges. | `/azure-service-tags` | [Docs](docs/tools/azure-service-tags/) |
 | **Conditional Access Analyser** | Microsoft | Explain exported Conditional Access policies and spot the gaps. | `/conditional-access` | [Docs](docs/tools/conditional-access/) |
 | **Entra ID Lookup** | Microsoft | Identify Entra app IDs, Graph permission IDs, role IDs and AADSTS codes. | `/entra-ids` | [Docs](docs/tools/entra-ids/) |

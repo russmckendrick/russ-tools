@@ -9,9 +9,9 @@
   },
   "azureAD": {
     "name": "Microsoft Entra ID",
-    "url": "https://aad.portal.azure.com/",
-    "urlWithDomain": "https://aad.portal.azure.com/{domain}",
-    "description": "Azure Active Directory management",
+    "url": "https://entra.microsoft.com/",
+    "urlWithDomain": "https://entra.microsoft.com/{domain}/#home",
+    "description": "Microsoft Entra ID and identity management",
     "category": "M365",
     "tags": ["Admin Centers", "Identity", "Azure AD", "Entra"]
   },
@@ -41,8 +41,8 @@
   },
   "intune": {
     "name": "Microsoft Intune",
-    "url": "https://endpoint.microsoft.com/",
-    "urlWithDomain": "https://endpoint.microsoft.com/{domain}",
+    "url": "https://intune.microsoft.com/",
+    "urlWithDomain": "https://intune.microsoft.com/{domain}",
     "description": "Device management and security",
     "category": "M365",
     "tags": ["Admin Centers", "Intune", "Device Management", "MDM", "Security"]
@@ -56,15 +56,15 @@
     "tags": ["Security", "Threat Protection", "Dashboard", "Monitoring"]
   },
   "compliance": {
-    "name": "Microsoft 365 Compliance",
-    "url": "https://compliance.microsoft.com/",
-    "urlWithTenant": "https://compliance.microsoft.com/?tid={tenantId}",
-    "description": "Compliance center and policies",
+    "name": "Microsoft Purview Compliance",
+    "url": "https://purview.microsoft.com/",
+    "urlWithTenant": "https://purview.microsoft.com/homepage?tid={tenantId}",
+    "description": "Compliance solutions and policies in Microsoft Purview",
     "category": "M365",
     "tags": ["Security", "Compliance", "Policies", "Data Governance"]
   },
   "defender": {
-    "name": "Microsoft 365 Defender",
+    "name": "Microsoft Defender XDR",
     "url": "https://security.microsoft.com/homepage",
     "urlWithTenant": "https://security.microsoft.com/?tid={tenantId}",
     "description": "Advanced threat protection",
@@ -73,9 +73,9 @@
   },
   "defenderCloudApps": {
     "name": "Microsoft Defender for Cloud Apps",
-    "url": "https://portal.cloudappsecurity.com/",
-    "urlWithTenant": "https://portal.cloudappsecurity.com/oauth2/authorize?CTID={tenantId}",
-    "description": "Cloud app security and protection",
+    "url": "https://security.microsoft.com/",
+    "urlWithTenant": "https://security.microsoft.com/?tid={tenantId}",
+    "description": "Open Cloud Apps in Microsoft Defender",
     "category": "M365",
     "tags": ["Security", "Cloud Apps", "CASB", "Data Protection"]
   },
@@ -131,8 +131,7 @@
   },
   "planner": {
     "name": "Microsoft 365 Planner",
-    "url": "https://tasks.office.com/",
-    "urlWithTenant": "https://portal.office.com/Partner/BeginClientSession.aspx?CTID={tenantId}&CSDEST=o365admincenter",
+    "url": "https://planner.cloud.microsoft/",
     "description": "Task and project planning",
     "category": "M365",
     "tags": ["Planner", "Tasks", "Project Management", "Collaboration"]
@@ -140,7 +139,6 @@
   "sway": {
     "name": "Sway",
     "url": "https://sway.office.com/",
-    "urlWithTenant": "https://portal.office.com/Partner/BeginClientSession.aspx?CTID={tenantId}&CSDEST=o365admincenter",
     "description": "Digital storytelling app",
     "category": "M365",
     "tags": ["Sway", "Presentations", "Content Creation", "Storytelling"]
@@ -169,11 +167,12 @@
     "tags": ["Security", "Data Governance", "Compliance", "Information Protection"]
   },
   "streamAdmin": {
-    "name": "Microsoft Stream Admin Center",
-    "url": "https://web.microsoftstream.com/admin",
-    "description": "Stream video management",
+    "name": "Video management in SharePoint",
+    "url": "https://admin.microsoft.com/sharepoint",
+    "description": "Manage sites that host Microsoft 365 videos after Stream Classic retirement",
     "category": "M365",
-    "tags": ["Admin Centers", "Stream", "Video", "Content Management"]
+    "tags": ["Admin Centers", "Stream", "Video", "Content Management"],
+    "urlWithTenant": "https://admin.microsoft.com/Partner/beginclientsession.aspx?CTID={tenantId}&CSDEST=SharePoint"
   },
   "teamsRoomsPro": {
     "name": "Teams Rooms Pro Management",
@@ -197,16 +196,17 @@
     "tags": ["Power Platform", "Low-code", "Websites", "Business Apps"]
   },
   "phoneNumberService": {
-    "name": "Phone Number Service Center",
-    "url": "https://pstnsd.powerappsportals.com/",
-    "description": "Manage phone numbers for Teams",
+    "name": "Teams phone numbers",
+    "url": "https://admin.teams.microsoft.com/",
+    "description": "Open Voice in the Teams admin center to manage phone numbers",
     "category": "M365",
-    "tags": ["Admin Centers", "Phone Numbers", "PSTN", "Teams Calling"]
+    "tags": ["Admin Centers", "Phone Numbers", "PSTN", "Teams Calling"],
+    "urlWithDomain": "https://admin.teams.microsoft.com/?delegatedOrg={domain}"
   },
   "yammerAdmin": {
-    "name": "Yammer Admin",
-    "url": "https://www.yammer.com/office365/admin",
-    "description": "Yammer community management",
+    "name": "Viva Engage Admin Center",
+    "url": "https://engage.cloud.microsoft/main/admin",
+    "description": "Manage Viva Engage communities and networks",
     "category": "M365",
     "tags": ["Admin Centers", "Yammer", "Communities", "Social Networking"]
   },
@@ -225,4 +225,4 @@
     "category": "M365",
     "tags": ["Access Management", "Requests", "Approvals", "Governance"]
   }
-} 
+}

@@ -1,107 +1,37 @@
-// Azure Resource Definitions Loader
-import resourceDefinitions from '../../data/azure/azure-name-resourceDefinition.json';
-import outOfDocsDefinitions from '../../data/azure/azure-name-resourceDefinition_out_of_docs.json';
+import catalogue from '../../data/azure/naming.json';
+import legacy from './legacy-slugs.json';
 
-// Convert Go-style regex to JavaScript-compatible regex for validation (full string)
-function goRegexToJsValidation(str, fallback = /.*/) {
-  if (!str || typeof str !== 'string' || str.trim() === '') return fallback;
-  let cleaned = str.trim();
-
-  // Remove leading/trailing quotes (single, double, or backtick)
-  cleaned = cleaned.replace(/^("|'|`)/, '').replace(/("|'|`)$/, '');
-
-  // Unescape double-escaped backslashes (from JSON/Go)
-  cleaned = cleaned.replace(/\\/g, '\\');
-
-  // console.log('goRegexToJsValidation:', { original: str, cleaned }); // Debug log
-
-  try {
-    return new RegExp(cleaned);
-  } catch {
-    // console.warn('Invalid Go regex for JS RegExp (validation):', str, '->', cleaned);
-    return fallback;
-  }
-}
-
-// Convert Go-style regex to JS for cleaning (negated set, global)
-function goRegexToJsCleaning(str, fallback = /[^a-zA-Z0-9-._()]/g) {
-  if (!str || typeof str !== 'string' || str.trim() === '') return fallback;
-  let cleaned = str.trim().replace(/^(["'`])|(["'`])$/g, '');
-  cleaned = cleaned.replace(/\\/g, '\\');
-  if (/^\[\^.*\]$/.test(cleaned)) {
-    // Use as-is, but add global flag
-    try {
-      return new RegExp(cleaned, 'g');
-    } catch {
-      //console.warn('Invalid Go regex for JS RegExp (cleaning):', str, '->', cleaned);
-      return fallback;
-    }
-  }
-  // If not a negated set, invert it for cleaning
-  if (/^\[.*\]$/.test(cleaned)) {
-    const charSet = cleaned.slice(1, -1);
-    cleaned = `[^${charSet}]`;
-    try {
-      return new RegExp(cleaned, 'g');
-    } catch {
-      // console.warn('Invalid Go regex for JS RegExp (cleaning):', str, '->', cleaned);
-      return fallback;
-    }
-  }
-  return fallback;
-}
-
-// Check for duplicate slugs in a definitions array
-function hasDuplicateSlugs(defs) {
-  const seen = new Set();
-  for (const def of defs) {
-    if (seen.has(def.slug)) {
-      return true;
-    }
-    seen.add(def.slug);
-  }
-  return false;
-}
-
-// Merge and process resource definitions
-const processDefinitions = (defs) => {
-  return defs.reduce((acc, def) => {
-    // Convert the definition to our internal format
-    const cleaningRegex = goRegexToJsCleaning(def.regex);
-    const validationRegex = goRegexToJsValidation(def.validation_regex);
-    const processedDef = {
-      name: def.name,
-      type: def.slug,
-      maxLength: def.max_length,
-      minLength: def.min_length,
-      caseSensitive: !def.lowercase,
-      validChars: cleaningRegex, // for cleaning
-      validPattern: validationRegex, // for validation
-      pattern: goRegexToJsValidation(def.validation_regex),
-      format: def.dashes === false ? `[workload][environment][region]` : `[workload]-[environment]-[region]`,
-      dashes: def.dashes,
-      scope: def.scope
-    };
-
-
-    // Store by both the full name and the slug for easy lookup
-    acc[def.name] = processedDef;
-    acc[def.slug] = processedDef;
-    
-    return acc;
-  }, {});
+const aliases = {
+  azurerm_app_service_plan: 'azurerm_service_plan',
+  azurerm_lb_backend_pool: 'azurerm_lb_backend_address_pool',
 };
 
-// Prefer main resourceDefinitions if there are duplicates
-let allDefinitions = [...resourceDefinitions, ...outOfDocsDefinitions];
-if (hasDuplicateSlugs(allDefinitions)) {
-  // console.warn('[Azure Naming] Duplicate slugs detected. Using only azure-name-resourceDefinition.json definitions.');
-  allDefinitions = [...resourceDefinitions];
+const acronyms = new Set(['aks', 'sql', 'api', 'ip', 'dns', 'vm', 'iot', 'id', 'vpn', 'lb', 'cdn', 'http', 'ssh']);
+
+export function displayName(name) {
+  if (name === 'azurerm_service_plan') return 'App Service plan';
+  return name.replace(/^azurerm_/, '').split('_').map(word =>
+    acronyms.has(word) ? word.toUpperCase() : word.charAt(0).toUpperCase() + word.slice(1)
+  ).join(' ');
 }
 
-export const RESOURCE_DEFINITIONS = processDefinitions(allDefinitions);
+export const definitions = catalogue.resources.map(item => ({
+  ...item,
+  label: displayName(item.name),
+  type: item.slug,
+  minLength: item.min,
+  maxLength: item.max,
+  format: item.dashes ? '[workload]-[environment]-[region]' : '[workload][environment][region]',
+  pattern: new RegExp(item.pattern),
+}));
 
-// Helper function to get resource definition by type
-export const getResourceDefinition = (type) => {
-  return RESOURCE_DEFINITIONS[type] || null;
-}; 
+const byName = new Map(definitions.map(def => [def.name, def]));
+const bySlug = new Map(definitions.filter(def => def.slug).map(def => [def.slug, def]));
+export const RESOURCE_DEFINITIONS = Object.fromEntries([...bySlug, ...byName]);
+
+export function getResourceDefinition(value) {
+  if (typeof value !== 'string') return null;
+  const [key, provider] = value.trim().split('|');
+  const id = provider?.startsWith('azurerm_') || byName.has(provider) ? provider.trim() : key;
+  return byName.get(id) ?? byName.get(aliases[id]) ?? bySlug.get(id) ?? byName.get(aliases[legacy[id]] ?? legacy[id]) ?? null;
+}

@@ -274,7 +274,7 @@ const APP_SOURCES = [
   {
     key: 'microsoft-365-clients',
     title: 'Microsoft 365 client application IDs',
-    raw: 'https://raw.githubusercontent.com/MicrosoftDocs/msteams-docs/main/msteams-platform/includes/tabs/microsoft-365-client-application-ids.md',
+    raw: 'https://learn.microsoft.com/en-us/microsoftteams/platform/tabs/how-to/authentication/tab-sso-register-aad',
     human: 'https://learn.microsoft.com/microsoftteams/platform/tabs/how-to/authentication/tab-sso-register-aad',
   },
 ];
@@ -384,11 +384,12 @@ const addApp = (id, name, source) => {
 
 for (const source of APP_SOURCES) {
   console.log(`Fetching ${source.raw}`);
-  const text = await fetchText(source.raw);
+  const text = await fetchText(source.raw, { Accept: 'text/markdown' });
   sourceText.set(source.key, text);
   let found = 0;
 
   for (const table of parseTables(text)) {
+    if (source.key === 'microsoft-365-clients' && cleanCell(table.header[1]) !== 'Client ID') continue;
     for (const row of table.rows) {
       const cells = row.map(cleanCell);
       const idCell = cells.findIndex((cell) => WHOLE_GUID.test(cell));

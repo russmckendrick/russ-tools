@@ -1,6 +1,6 @@
 # Microsoft Portals Data
 
-This directory contains JSON files that define the portal links for the Microsoft Portals Tool, specifically designed for CSP (Cloud Solution Provider) partners.
+The catalogue lives in `src/tools/microsoft-portals/data/`. Keep existing entry keys when a destination moves so that saved favourites still resolve.
 
 ## File Structure
 
@@ -69,6 +69,7 @@ This tool is specifically designed for CSP partners and includes:
 2. Add a new entry with a unique key
 3. Follow the JSON schema above
 4. Use appropriate category from the list above
-5. For Azure portals, use `path` instead of `url`
+5. Use `path` for Azure blades and `url` for standalone services. Set `defaultUrl` for a different fallback without a tenant.
 6. For tenant-specific URLs, use `{tenantId}` placeholder
-7. For domain-specific URLs, use `{domain}` placeholder 
+7. For domain-specific URLs, use `{domain}` placeholder
+8. Extend the retired host checks in `lib/portalLinks.test.js` when a service moves. Test the destination in a delegated session for the chosen customer. A successful redirect to a sign-in page cannot verify tenant selection.

@@ -4191,3 +4191,22 @@ The [browser checks](../../e2e/field-guide.spec.js) cover chapter changes,
 switching motion preferences and the desktop grid. See the
 [motion guide](../FIELD_GUIDE.md#inside-the-svgs) for the drawing list and
 export details.
+
+### 2026-12-12 — Azure Naming and weekly reference updates
+
+Replaced the tabbed naming form with a single pattern and a list of live,
+copyable results. The searchable picker has keyboard controls and workload
+groups. Exports, saved history and validation use the same results. The island
+reads the public Azure Regions dataset and both tools share short codes.
+The old Terraform mapping survives as aliases for saved configurations.
+
+The weekly refresh now combines the Azure CAF provider catalogue with Microsoft
+Learn references for mapped services. It authenticates the GitHub tree request,
+retries transient errors, preserves pending data when a source fails and filters
+out date-only changes. Entra reads the published Teams client table. Updated
+Microsoft Portal destinations and added checks for retired hosts.
+
+Verified the strict refresh locally, the production build, unit tests and the
+Chromium suite. Checked the naming layout at 320px and in both themes.
+See [naming help](../tools/azure-naming/README.md) and the
+[behaviour ledger](../BEHAVIOR_CHANGES.md).

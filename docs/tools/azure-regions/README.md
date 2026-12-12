@@ -17,7 +17,7 @@ A link such as `/azure-regions/uksouth` or `/azure-regions/Standard_D4s_v5` open
 - Search matches the programmatic name, the display name, the geography, the area and the physical location.
 - Filter by area (Americas, Europe, Asia Pacific and so on), by geography, or to regions with availability zones.
 - Selecting a region shows its paired region, how many availability zones it has, and where it is.
-- **Naming short code** is the abbreviation this site's Azure Naming tool uses for the region (`uks` for UK South). It is a naming convention, not a Microsoft identifier, and newer regions may not have one yet.
+- **Naming short code** is the abbreviation this site's Azure Naming tool uses for the region (`uks` for UK South). It is a naming convention, not a Microsoft identifier, and new regions use the programmatic name until a short code is assigned.
 - A pair can be named without being in the list. Sweden South is Sweden Central's pair, but it is not a region you can deploy to, so it has no row of its own.
 - **Restricted access** marks regions Microsoft reserves for specific scenarios, such as disaster recovery within a geography.
 
