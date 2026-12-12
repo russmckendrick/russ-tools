@@ -4,8 +4,7 @@
  * Every glyph sits on a 24px grid and is built from the same few moves:
  * square-cornered boxes, circles, and straight strokes with round caps, at a
  * 1.75px `currentColor` line. Squared boxes rather than Lucide's rounded
- * ones are what make the set read as one family beside Datasheet's ruled
- * rows.
+ * ones are what make the set read as one family.
  *
  * The SVG child markup lives here so Astro and React render exactly the same
  * drawing; the stroke attributes live on the wrapper (`iconSvg` below and

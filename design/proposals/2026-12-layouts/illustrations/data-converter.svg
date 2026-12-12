@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 136" role="img" aria-label="Data Converter">
+<title>Data Converter</title>
+<style>svg{color:#22241e;--paper:#faf6ec;--print:#ef6435}@media(prefers-color-scheme:dark){svg{color:#f8f0da;--paper:#211f1a;--print:#fa7745}}</style>
+<defs>
+ <pattern id="hatch" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(32)"><path d="M0 0V4" stroke="currentColor" stroke-width="1.8"/></pattern>
+ <pattern id="dots" width="4" height="4" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".86" fill="currentColor"/></pattern>
+</defs>
+<circle cx="120" cy="55" r="45" fill="var(--print)" stroke="none" stroke-width="2.4"/><ellipse cx="102" cy="112" rx="77" ry="10" fill="url(#dots)" stroke="none" stroke-width="2.4"/>
+<g stroke-linecap="round" stroke-linejoin="round">
+ <path d="M20 42h12m-6 -6v12" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M165 21h8m-4 -4v8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M174 76h12m-6 -6v12" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="40" cy="18" r="1.8" fill="currentColor" stroke="none" stroke-width="2.4"/><circle cx="22" cy="84" r="1.6" fill="currentColor" stroke="none" stroke-width="2.4"/>
+ <g transform="translate(67 48) rotate(-10) scale(0.72)">
+ <rect x="-29" y="-28" width="62" height="60" rx="4" fill="currentColor" stroke="currentColor" stroke-width="2.4"/>
+ <path d="M-32-32h56l6 6v54h-62z" fill="var(--paper)" stroke="currentColor" stroke-width="2.4"/>
+ <rect x="-20" y="-32" width="35" height="23" rx="1" fill="currentColor" stroke="currentColor" stroke-width="2.4"/>
+ <rect x="-3" y="-28" width="11" height="15" rx="0" fill="var(--paper)" stroke="currentColor" stroke-width="2.4"/>
+ <rect x="-22" y="-3" width="42" height="31" rx="1" fill="var(--paper)" stroke="currentColor" stroke-width="2.4"/>
+ <rect x="-22" y="19" width="42" height="9" rx="0" fill="var(--print)" stroke="currentColor" stroke-width="2.4"/>
+ <g transform="translate(-16 4)">
+ <path d="M0 0h30" fill="none" stroke="currentColor" stroke-width="1.8"/>
+ </g>
+ <g transform="translate(-16 10)">
+ <path d="M0 0h30" fill="none" stroke="currentColor" stroke-width="1.8"/>
+ </g>
+ <circle cx="25" cy="20" r="1.7" fill="currentColor" stroke="none" stroke-width="2.4"/>
+ </g>
+ <path d="M101 39h43v17m-10-9 10 10 10-10M94 101H51V80m-9 9 9-9 9 9" fill="none" stroke="currentColor" stroke-width="4"/>
+ <g transform="translate(128 88) rotate(0) scale(0.98)">
+ <g transform="translate(-25 -16)">
+ <path d="M0 0l10 -5h47l-10 5z" fill="var(--paper)" stroke="currentColor" stroke-width="2.4"/>
+ <path d="M47 0l10 -5v34l-10 5z" fill="var(--paper)" stroke="currentColor" stroke-width="2.4"/>
+ <path d="M47 0l10 -5v34l-10 5z" fill="url(#hatch)" stroke="currentColor" stroke-width="2.4"/>
+ <rect x="0" y="0" width="47" height="34" rx="1" fill="var(--paper)" stroke="currentColor" stroke-width="2.4"/>
+ </g>
+ <rect x="-18" y="-11" width="33" height="23" rx="1" fill="currentColor" stroke="currentColor" stroke-width="2.4"/>
+ <path d="M-13-5l6 5-6 5M-1 5h10" fill="none" stroke="var(--paper)" stroke-width="2.4"/>
+ </g>
+</g>
+</svg>

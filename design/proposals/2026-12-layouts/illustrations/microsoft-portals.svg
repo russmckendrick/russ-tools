@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 136" role="img" aria-label="Microsoft Portals (GDAP)">
+<title>Microsoft Portals (GDAP)</title>
+<style>svg{color:#22241e;--paper:#faf6ec;--print:#ef6435}@media(prefers-color-scheme:dark){svg{color:#f8f0da;--paper:#211f1a;--print:#fa7745}}</style>
+<defs>
+ <pattern id="hatch" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(32)"><path d="M0 0V4" stroke="currentColor" stroke-width="1.8"/></pattern>
+ <pattern id="dots" width="4" height="4" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".86" fill="currentColor"/></pattern>
+</defs>
+<circle cx="129" cy="55" r="45" fill="var(--print)" stroke="none" stroke-width="2.4"/><ellipse cx="102" cy="112" rx="77" ry="10" fill="url(#dots)" stroke="none" stroke-width="2.4"/>
+<g stroke-linecap="round" stroke-linejoin="round">
+ <path d="M20 42h12m-6 -6v12" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M165 21h8m-4 -4v8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M174 76h12m-6 -6v12" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="40" cy="18" r="1.8" fill="currentColor" stroke="none" stroke-width="2.4"/><circle cx="22" cy="84" r="1.6" fill="currentColor" stroke="none" stroke-width="2.4"/>
+ <g transform="translate(67 47) rotate(0) scale(0.78)">
+ <path d="M-41 16a15 15 0 0 1 2-30 19 19 0 0 1 20-13 26 26 0 0 1 49 4 16 16 0 0 1 18 10A15 15 0 0 1 46 16Z" fill="var(--paper)" stroke="currentColor" stroke-width="2.4"/>
+ <path d="M-48 5q2 6 8 6h80M-31-13q2-8 9-8" fill="none" stroke="currentColor" stroke-width="1.6"/>
+ </g>
+ <g transform="translate(63 45)">
+ <path d="M0 0l15 -7.5h76l-15 7.5z" fill="var(--paper)" stroke="currentColor" stroke-width="2.4"/>
+ <path d="M76 0l15 -7.5v65l-15 7.5z" fill="var(--paper)" stroke="currentColor" stroke-width="2.4"/>
+ <path d="M76 0l15 -7.5v65l-15 7.5z" fill="url(#hatch)" stroke="currentColor" stroke-width="2.4"/>
+ <rect x="0" y="0" width="76" height="65" rx="1" fill="var(--paper)" stroke="currentColor" stroke-width="2.4"/>
+ </g>
+ <rect x="72" y="54" width="58" height="56" rx="0" fill="currentColor" stroke="currentColor" stroke-width="2.4"/>
+ <path d="M72 54l35-11v77l-35-10Z" fill="var(--paper)" stroke="currentColor" stroke-width="2.4"/>
+ <path d="M78 58l22-6v23l-22 3ZM78 85l22-1v24l-22-4Z" fill="url(#hatch)" stroke="currentColor" stroke-width="2.4"/>
+ <circle cx="101" cy="80" r="3" fill="var(--print)" stroke="none" stroke-width="2.4"/>
+ <path d="M115 64h9m-9 9h9m-9 9h9m-9 9h9" fill="none" stroke="var(--paper)" stroke-width="2"/>
+</g>
+</svg>

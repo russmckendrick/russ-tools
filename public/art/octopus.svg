@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 122 101" role="img" aria-label="Octopus with a spanner">
+<title>Octopus with a spanner</title>
+<style>
+svg{color:#21231f;--paper:#faf6ec;--orange:#f26330;--edge:#21231f;--steel:#faf6ec}
+@media(prefers-color-scheme:dark){svg{color:#fff3dc;--paper:#211f1a;--orange:#ff7545;--edge:#fff3dc;--steel:#211f1a}}
+</style>
+<style data-motion="">
+@media(prefers-reduced-motion:no-preference){
+  @keyframes turn {
+    25% { transform: rotate(-16deg) }
+    48% { transform: rotate(2deg) }
+    70% { transform: rotate(-12deg) }
+  }
+  @keyframes blink {
+    48% { transform: scaleY(.08) }
+  }
+  #spanner { transform-origin: 88px 56px; animation: turn 980ms ease-in-out 420ms }
+  #eyes { transform-origin: 60px 39px; animation: blink 165ms ease-in-out 1.18s }
+}
+</style>
+<g stroke="var(--edge)" stroke-linecap="round" stroke-linejoin="round" stroke-width="4.2">
+ <g id="spanner">
+ <g transform="rotate(24 95 40)">
+  <path d="M91 29C80 24 80 11 89 5v12l7 4 7-4V5c10 6 10 20-2 24l1 37q-6 11-12 0z" fill="var(--steel)"/>
+  <path d="M96 33v18" stroke-width="2"/>
+ </g>
+ </g>
+ <path d="M24 54C16 23 32 6 53 6c25 0 34 20 31 39-1 10 4 13 8 7 5-9 17-4 13 7-4 14-18 18-30 11 3 7 7 9 14 9 9-1 9 9 0 12-12 4-24-4-29-13 0 11-6 19-16 18-10-1-10-10-4-13 5-2 5-7 3-10C31 93 6 88 4 71 2 57 18 55 17 68c-1 6 9 4 7-14Z" fill="var(--orange)"/>
+</g>
+<g fill="#20211d" stroke="#20211d" stroke-linejoin="round" stroke-linecap="round">
+ <path d="M34 28q-7 9-3 25" fill="none" stroke="#fff4d9" stroke-width="3.4"/>
+ <path d="M44 23q6-7 12-4M65 18q5-1 8 4" stroke-width="3.5" fill="none"/>
+ <g id="eyes">
+ <g transform="rotate(-9 61 39)">
+  <ellipse cx="68" cy="39" rx="10" ry="15" fill="#fff7e6" stroke-width="3.3"/>
+  <ellipse cx="51" cy="39" rx="11" ry="15" fill="#fff7e6" stroke-width="3.3"/>
+  <ellipse cx="55" cy="40" rx="4.6" ry="8.3"/>
+  <ellipse cx="72" cy="40" rx="4.4" ry="8.3"/>
+ </g>
+ <circle cx="55" cy="36" r="1.7" stroke="none" fill="#fff7e6"/>
+ <circle cx="72" cy="34" r="1.7" stroke="none" fill="#fff7e6"/>
+ </g>
+ <path transform="rotate(-9 61 39)" d="M49 60q13 6 22-3-5 18-22 3Z" stroke-width="2.4"/>
+ <path d="M29 63q1 5-2 10M41 57l-4 3m8 1-4 3" stroke-width="2.6" fill="none"/>
+</g>
+</svg>

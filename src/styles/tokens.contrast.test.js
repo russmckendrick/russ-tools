@@ -95,17 +95,6 @@ const contrast = (a, b) => {
 
 const CATEGORIES = ['network', 'azure', 'microsoft', 'security', 'developer', 'content'];
 
-/**
- * The three page grounds any piece of text or control can land on.
- *
- * `nav-active` is deliberately NOT in this list. It is one cell in the header,
- * and the only things that ever sit on it are nav labels — no category hue, no
- * form control, no dim metadata. Measuring every role against it would
- * over-constrain the palette for a ground those roles never touch. What does
- * sit on it is asserted explicitly in NAV_PAIRS below, because DESIGN.md's
- * `nav-item-active` puts `primary-text` there and the handoff's original
- * accent-text value measured 3.82:1 on it while clearing all three grounds.
- */
 const GROUNDS = ['surface', 'surface-raised', 'surface-inset'];
 
 /** [foreground token, background token, minimum ratio, why] */
@@ -123,10 +112,6 @@ const PAIRS = [
   ['destructive-foreground', 'destructive', 4.5, 'label on a destructive button'],
 
   // --- the accent ----------------------------------------------------------
-  // DESIGN.md: `primary` is validated as a FILL and never as text. #c6f232 is
-  // 1.18:1 on the bone ground, so the text role is `primary-text`, which is
-  // the raw accent in dark and an olive derivative in light. The ring alias
-  // points at `primary-text` for exactly this reason.
   ['on-primary', 'primary', 4.5, 'ink on the accent'],
   ['on-primary', 'primary-hover', 4.5, 'ink on the hovered accent'],
 
@@ -175,10 +160,8 @@ const PAIRS = [
   ['rule', 'surface', 3, 'the structural rule against the page'],
   ['rule', 'surface-raised', 3, 'the structural rule against a panel'],
 
-  // --- the active nav cell -------------------------------------------------
-  // The only two inks that land on the `nav-active` ground.
-  ['primary-text', 'nav-active', 4.5, 'the active nav label'],
-  ['on-surface', 'nav-active', 4.5, 'a nav label on the active cell'],
+  ['primary-text', 'primary-subtle', 4.5, 'accent on a tinted node'],
+  ['on-surface', 'primary-subtle', 4.5, 'text on a tinted node'],
 ];
 
 // The text ramp, the accent-as-text and the category hues, over every ground.
@@ -284,10 +267,7 @@ describe('token layer integrity', () => {
     }
   });
 
-  it('keeps the accent out of every text slot', () => {
-    // `primary` is a fill. #c6f232 as text on bone is 1.18:1, so the moment an
-    // alias points a text or ring role at it, the light theme loses that role
-    // entirely. `primary-text` is the value that switches per theme.
+  it('uses the text accent for keyboard focus', () => {
     for (const [mode, tokens] of themes) {
       expect(tokens.ring, `ring resolves in ${mode}`).toBe(tokens['primary-text']);
     }
@@ -299,15 +279,13 @@ describe('token layer integrity', () => {
   });
 
   it('self-hosts the Plex superfamily', () => {
-    // DESIGN.md sets IBM Plex Sans for everything that is read and IBM Plex
-    // Mono for data — both self-hosted so first paint makes no third-party
-    // request.
     expect(css).toMatch(/--font-mono:\s*"IBM Plex Mono"/);
     expect(css).toMatch(/--font-sans:\s*"IBM Plex Sans Variable"/);
+    expect(css).toMatch(/--font-editorial:\s*Georgia/);
     expect(css).toMatch(/--font-display:\s*"IBM Plex Sans Variable"/);
   });
 
-  it('carries the Datasheet shape scale and the flat lip', () => {
+  it('carries the Field Guide shape scale and press shadows', () => {
     // Radius is a token, so one wrong step here reshapes the whole app. The
     // scale is 4/6/8/12 — badge, control, panel, sheet — and `full` is for
     // pills: filter chips, the toggle knob, status dots.
@@ -315,8 +293,6 @@ describe('token layer integrity', () => {
       expect(generated, `--radius-${step}`).toContain(`--radius-${step}: ${value};`);
     }
 
-    // Datasheet is flat. What is left of the press shadow is a 1–2px lip
-    // straight down, with no horizontal offset and no blur, in `shadow-ink`.
     // The exporter drops `shadow`, so the steps are hand-transcribed into
     // globals.css.
     expect(generated, 'the exporter emits no shadow scale').not.toMatch(/--shadow-press/);
@@ -337,20 +313,18 @@ describe('token layer integrity', () => {
     }
   });
 
-  it('keeps the ink band legible in both themes', () => {
-    // The band is the same ground in light and dark, so its inks are measured
-    // once, against it and against the raised well the paste box sits in.
+  it('keeps the diagram canvas legible in both themes', () => {
     for (const [mode, tokens] of themes) {
-      for (const ground of ['band', 'band-raised']) {
-        for (const ink of ['on-band', 'on-band-muted', 'accent-bright']) {
+      for (const ground of ['surface', 'surface-raised', 'primary-subtle']) {
+        for (const ink of ['on-surface', 'on-surface-muted', 'primary-text', 'success', 'warning', 'error']) {
           expect(
             contrast(tokens[ink], tokens[ground]),
             `${ink} on ${ground} in ${mode}`
           ).toBeGreaterThanOrEqual(4.5);
         }
       }
-      expect(contrast(tokens['on-accent-bright'], tokens['accent-bright'])).toBeGreaterThanOrEqual(4.5);
-      expect(contrast(tokens.band, tokens['on-band']), 'the paste field').toBeGreaterThanOrEqual(4.5);
+      expect(contrast(tokens['on-primary'], tokens.primary), 'CIDR result text').toBeGreaterThanOrEqual(4.5);
+      expect(contrast(tokens['on-accent-bright'], tokens['accent-bright']), 'selection').toBeGreaterThanOrEqual(4.5);
     }
   });
 

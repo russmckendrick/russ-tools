@@ -1,33 +1,9 @@
 #!/usr/bin/env node
 
-/**
- * Open Graph cards — one per tool, plus a site-wide default.
- *
- * Run on demand (`pnpm generate:og`), not on every build, and the PNGs are
- * committed. That is deliberate: a card only changes when a tool's title,
- * short description, icon or category hue changes, which is roughly never,
- * and the alternative put a font pipeline on the critical path of every
- * production deploy.
- *
- * Why Playwright rather than sharp or satori: the fontsource packages ship
- * **woff2 only**. Satori cannot read woff2 and resvg/sharp need a TTF handed
- * to them, so build-time rasterising meant either three more packages to
- * decompress the font or trusting whatever fonts happen to exist on the build
- * image — an environment-dependent difference that renders as a silent
- * fallback typeface rather than an error. Chromium reads the same woff2 the
- * site does, so a card is drawn with the real families by the same engine
- * that draws the page.
- *
- * The card is drawn on Datasheet's ink band — the same ground as the site
- * header — with every value read out of the generated token layer rather than
- * retyped, so `pnpm generate:tokens` followed by this stays consistent with
- * DESIGN.md.
- */
-
 import { readFileSync, mkdirSync } from 'node:fs';
+import { stillArt } from '../src/shell/artwork.mjs';
 import { chromium } from '@playwright/test';
 import { loadManifests } from '../src/tools/loadManifests.mjs';
-import { iconSvg } from '../src/shell/icons.mjs';
 import { categoryLabel } from '../src/shell/categories.mjs';
 import { SITE_NAME, SITE_DESCRIPTION } from '../src/shell/site.mjs';
 
@@ -44,20 +20,6 @@ const token = (name) => {
   return found;
 };
 
-const C = {
-  band: token('color-band'),
-  raised: token('color-band-raised'),
-  outline: token('color-band-outline'),
-  text: token('color-on-band'),
-  muted: token('color-on-band-muted'),
-  accent: token('color-accent-bright'),
-  onAccent: token('color-on-accent-bright'),
-};
-
-/**
- * Both families, inlined. Datasheet reads in IBM Plex Sans and sets data and
- * small labels in IBM Plex Mono, so a card drawn with one face is drawn wrong.
- */
 const sansData = readFileSync(
   'node_modules/@fontsource-variable/ibm-plex-sans/files/ibm-plex-sans-latin-wght-normal.woff2'
 ).toString('base64');
@@ -65,105 +27,49 @@ const monoData = readFileSync(
   'node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff2'
 ).toString('base64');
 
-// The hex-key mark, lifted from SiteMark.astro: the inner markup of its one
-// <svg>. The key draws in currentColor and the bolt in --rt-mark-bolt, which
-// the card sets to white and the bright accent.
-const siteMark = readFileSync('src/shell/SiteMark.astro', 'utf8')
-  .match(/<svg[^>]*>([\s\S]*?)<\/svg>/)[1];
+const image = (name) =>
+  `data:image/svg+xml;base64,${Buffer.from(stillArt(name)).toString('base64')}`;
+const escapeHtml = (text) => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
 
-/** @param {{title: string, sub: string, icon: string|null, category: string|null, path: string}} card */
-const cardHtml = ({ title, sub, icon, category, path }) => {
+function cardHtml({ name, title, sub, category, path }) {
   return `<!doctype html>
 <meta charset="utf-8">
 <style>
-  @font-face {
-    font-family: 'IBM Plex Sans Variable';
-    src: url(data:font/woff2;base64,${sansData}) format('woff2');
-    font-weight: 100 700;
-    font-display: block;
-  }
-  @font-face {
-    font-family: 'IBM Plex Mono';
-    src: url(data:font/woff2;base64,${monoData}) format('woff2');
-    font-weight: 400;
-    font-display: block;
-  }
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  /*
-    Datasheet: the card is the site's ink band — the deep green ground with
-    its faint grid, the tool's glyph on the one bright tile, and type in
-    white. No frame and no shadow.
-  */
+  @font-face { font-family: Plex; src: url(data:font/woff2;base64,${sansData}); font-weight: 100 700; }
+  @font-face { font-family: Mono; src: url(data:font/woff2;base64,${monoData}); }
+  * { margin: 0; box-sizing: border-box; }
   body {
-    width: ${WIDTH}px; height: ${HEIGHT}px;
-    font-family: 'IBM Plex Sans Variable', sans-serif;
-    background-color: ${C.band};
-    background-image:
-      linear-gradient(rgba(255, 255, 255, 0.04) 2px, transparent 2px),
-      linear-gradient(90deg, rgba(255, 255, 255, 0.04) 2px, transparent 2px);
-    background-size: 60px 60px;
-    color: ${C.text};
-    position: relative; overflow: hidden;
-    -webkit-font-smoothing: antialiased;
-    display: flex; flex-direction: column;
-    padding: 56px 72px 48px;
+    height: 100vh; padding: 36px 64px;
+    display: grid; grid-template-rows: auto 1fr auto;
+    background: ${token('color-surface-light')}; color: ${token('color-on-surface-light')};
   }
-  header {
-    display: flex; align-items: center; gap: 14px;
-    font-size: 28px; font-weight: 600; letter-spacing: -0.01em;
-  }
-  header svg {
-    width: 34px; height: 34px; color: ${C.text};
-    --rt-mark-bolt: ${C.accent};
-  }
-  main { margin-top: auto; }
-  .mark { display: flex; align-items: center; gap: 22px; margin-bottom: 34px; }
-  .tile {
-    display: flex; align-items: center; justify-content: center;
-    width: 92px; height: 92px;
-    background: ${C.accent}; color: ${C.onAccent};
-    border-radius: 20px;
-  }
-  .badge {
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 21px; letter-spacing: 0.06em; text-transform: uppercase;
-    color: ${C.accent}; white-space: nowrap;
-  }
-  h1 {
-    font-size: ${title.length > 26 ? 64 : 78}px; font-weight: 500;
-    letter-spacing: -0.03em; line-height: 1.04;
-  }
-  p { margin-top: 22px; font-size: 30px; line-height: 1.4; color: ${C.muted}; max-width: 940px; font-weight: 400; }
-  footer {
-    margin-top: 40px; padding-top: 24px;
-    border-top: 2px solid ${C.outline};
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 20px; letter-spacing: 0.04em;
-    color: ${C.muted};
-  }
+  header, main { display: flex; align-items: center; gap: 12px; }
+  header { padding-bottom: 22px; border-bottom: 2px solid; }
+  main { justify-content: space-between; gap: 32px; }
+  main img { width: 410px; }
+  h1 { font: 74px/1 Georgia, serif; letter-spacing: -.05em; text-wrap: balance; }
+  p { font: 26px/1.35 Plex, sans-serif; margin-top: 20px; }
+  footer { padding-top: 18px; border-top: 1px solid; font: 21px Mono, monospace; }
+  span { margin-left: auto; color: ${token('color-primary-text-light')}; font: 26px Plex, sans-serif; }
 </style>
 <header>
-  <svg viewBox="0 0 24 24">${siteMark}</svg>
-  <span>${SITE_NAME}</span>
+  <img height="80" src="${image('octopus')}">
+  <img width="248" src="${image('wordmark')}">
+  <span>${category ? escapeHtml(categoryLabel(category)) : ''}</span>
 </header>
 <main>
-  <div class="mark">
-    ${icon ? `<span class="tile">${iconSvg(icon, 52)}</span>` : ''}
-    ${category ? `<span class="badge">${categoryLabel(category)}</span>` : ''}
-  </div>
-  <h1>${title}</h1>
-  <p>${sub}</p>
+  <div><h1>${escapeHtml(title)}</h1><p>${escapeHtml(sub)}</p></div>
+  <img src="${image(name === 'default' ? 'index' : name)}">
 </main>
-<footer>russ.tools${path}</footer>`;
-};
+<footer>${SITE_NAME}${escapeHtml(path)}</footer>`;
+}
 
 const tools = await loadManifests();
 const cards = [
   {
     name: 'default',
-    title: 'russ.tools',
+    title: 'Tool index',
     sub: SITE_DESCRIPTION.split('. ')[0] + '.',
-    icon: null,
     category: null,
     path: '',
   },
@@ -171,7 +77,6 @@ const cards = [
     name: tool.id,
     title: tool.title,
     sub: tool.shortDescription,
-    icon: tool.icon,
     category: tool.category,
     path: tool.path,
   })),
@@ -180,11 +85,22 @@ const cards = [
 mkdirSync(OUT_DIR, { recursive: true });
 
 const browser = await chromium.launch();
-const page = await browser.newPage({ viewport: { width: WIDTH, height: HEIGHT } });
+const page = await browser.newPage({ viewport: { width: WIDTH, height: HEIGHT }, reducedMotion: 'reduce' });
 
 for (const card of cards) {
   await page.setContent(cardHtml(card), { waitUntil: 'load' });
   await page.evaluate(() => document.fonts.ready);
+  const fits = await page.evaluate(() => {
+    const heading = document.querySelector('h1');
+    const content = heading.parentElement;
+    while (content.offsetHeight > 350 || content.offsetWidth > 630) {
+      const size = parseFloat(getComputedStyle(heading).fontSize);
+      if (size <= 46) return false;
+      heading.style.fontSize = `${size - 2}px`;
+    }
+    return document.body.scrollHeight <= innerHeight;
+  });
+  if (!fits) throw new Error(`Oversized social card: ${card.name}`);
   await page.screenshot({ path: `${OUT_DIR}/${card.name}.png` });
 }
 

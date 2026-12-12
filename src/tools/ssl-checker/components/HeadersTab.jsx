@@ -69,7 +69,7 @@ const HeadersTab = ({ data }) => {
               <div className="bg-muted p-3 rounded font-mono text-data-sm space-y-1 max-h-96 overflow-y-auto">
                 {httpTransaction.responseHeaders?.map((header, index) => (
                   <div key={index} className="break-all">
-                    <span className="text-primary font-medium">{header.name}:</span> {header.value}
+                    <span className="text-primary-text font-medium">{header.name}:</span> {header.value}
                   </div>
                 ))}
               </div>

@@ -58,7 +58,7 @@ test.describe('home and shell pages', () => {
   test('home page serves the tool index', async ({ page }) => {
     const response = await page.goto('/');
     expect(response.status()).toBe(200);
-    await expect(page.locator('h1')).toHaveText('Tools');
+    await expect(page.locator('h1')).toHaveText('Tool index');
     for (const href of ['/subnet-calculator', '/jwt', '/base64']) {
       await expect(page.locator(`a[href="${href}"]`).first()).toBeVisible();
     }
@@ -95,13 +95,13 @@ test.describe('home and shell pages', () => {
     await expect(page.locator('.rt-card:visible')).toHaveCount(35);
   });
 
-  test('the catalogue rows sit in two flush columns', async ({ page }) => {
+  test('the catalogue rows sit in three flush columns', async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 900 });
     await page.goto('/');
     // The sections rise in on a stagger; measure where they land.
     await page.waitForTimeout(1400);
 
-    // Every row is the same width and starts on one of exactly two left
+    // Every row is the same width and starts on one of exactly three left
     // edges. A regression to a single column, or to rows sized by their own
     // text, would pass every other assertion here.
     const { lefts, widths, total } = await page.evaluate(() => {
@@ -116,14 +116,14 @@ test.describe('home and shell pages', () => {
     });
 
     expect(total).toBe(35);
-    expect(lefts, `row left edges: ${lefts}`).toHaveLength(2);
+    expect(lefts, `row left edges: ${lefts}`).toHaveLength(3);
     expect(widths, `row widths: ${widths}`).toHaveLength(1);
   });
 
   test('the name filter narrows the index and is readable off the URL', async ({ page }) => {
     await page.goto('/');
 
-    const find = page.getByRole('searchbox', { name: 'Filter tools by name' });
+    const find = page.getByRole('searchbox', { name: 'Find a tool or paste a value' });
     await expect(find).toBeVisible();
 
     await find.fill('subnet');
@@ -416,7 +416,7 @@ test.describe('the index remembers', () => {
       const chip = document.querySelector('.rt-chip').getBoundingClientRect();
       return Math.round(chip.top - band.bottom);
     });
-    expect(gap).toBe(36);
+    expect(gap).toBe(1);
     // Looking at the catalogue is not a visit.
     expect(await stored(page)).toEqual({ pinned: null, recent: null });
   });
@@ -518,7 +518,7 @@ test.describe('the index remembers', () => {
     await seed(page, { recent: ['base64'] });
     await page.getByRole('button', { name: 'Clear recent tools' }).click();
     await expect(page.locator('#rt-mine')).toBeHidden();
-    await expect(page.getByRole('radio', { name: 'All 35' })).toBeFocused();
+    await expect(page.getByRole('radio', { name: 'All tools 35' })).toBeFocused();
   });
 
   test('a stored id the registry no longer has is ignored', async ({ page }) => {
@@ -547,7 +547,7 @@ test.describe('the index remembers', () => {
     await page.reload();
     await expect(page.locator('#rt-mine')).toBeHidden();
     await expect(page.locator('.rt-card:visible')).toHaveCount(35);
-    await expect(page.getByRole('searchbox', { name: 'Filter tools by name' })).toBeVisible();
+    await expect(page.getByRole('searchbox', { name: 'Find a tool or paste a value' })).toBeVisible();
   });
 
   test('the filters leave the strip alone', async ({ page }) => {
@@ -558,7 +558,7 @@ test.describe('the index remembers', () => {
     await expect(page).toHaveURL(/#network$/);
     await expect(strip(page).getByRole('link')).toHaveCount(3);
 
-    await page.getByRole('searchbox', { name: 'Filter tools by name' }).fill('zzzz');
+    await page.getByRole('searchbox', { name: 'Find a tool or paste a value' }).fill('zzzz');
     await expect(page.locator('.rt-card:visible')).toHaveCount(0);
     await expect(strip(page).getByRole('link')).toHaveCount(3);
 
@@ -751,7 +751,7 @@ test.describe('param deep links — rewrite + island application', () => {
   test('/azure-kql/:service', async ({ page }) => {
     await expectRewrite(page, '/azure-kql/azure-firewall', 'Azure KQL Query Builder');
     await expect(page.getByText('Azure Firewall').first()).toBeVisible();
-    await expect(page.getByLabel('KQL query')).toContainText('AZFWNetworkRule');
+    await expect(page.getByRole('group', { name: 'KQL query', exact: true })).toContainText('AZFWNetworkRule');
   });
 
   test('/azure-kql/:service/:template', async ({ page }) => {
@@ -761,12 +761,12 @@ test.describe('param deep links — rewrite + island application', () => {
       'Azure KQL Query Builder'
     );
     await expect(page.getByText('Application rule log').first()).toBeVisible();
-    await expect(page.getByLabel('KQL query')).toContainText('AZFWApplicationRule');
+    await expect(page.getByRole('group', { name: 'KQL query', exact: true })).toContainText('AZFWApplicationRule');
   });
 
   test('/azure-kql restores a share link made before the rebuild', async ({ page }) => {
     await page.goto(`/azure-kql?config=${KQL_LEGACY_SHARE}`);
-    const query = page.getByLabel('KQL query');
+    const query = page.getByRole('group', { name: 'KQL query', exact: true });
     await expect(query).toContainText('ipv4_is_in_range(SourceIp, "10.0.0.0/8")');
     await expect(query).toContainText('DestinationPort == 443');
     await expect(query).toContainText('top 1000 by TimeGenerated desc');
@@ -774,7 +774,7 @@ test.describe('param deep links — rewrite + island application', () => {
 
   test('/azure-kql opens on a query and finds a scenario by search', async ({ page }) => {
     await page.goto('/azure-kql');
-    const query = page.getByLabel('KQL query');
+    const query = page.getByRole('group', { name: 'KQL query', exact: true });
     await expect(query).toContainText('SigninLogs');
     await page.keyboard.press('/');
     await page.getByRole('combobox', { name: 'Search scenarios' }).fill('secret reads');
@@ -792,7 +792,7 @@ test.describe('param deep links — rewrite + island application', () => {
     }, KQL_LEGACY_STORE);
     await page.goto('/azure-kql');
     await page.getByRole('button', { name: 'Open' }).first().click();
-    await expect(page.getByLabel('KQL query')).toContainText('DestinationIp == "8.8.8.8"');
+    await expect(page.getByRole('group', { name: 'KQL query', exact: true })).toContainText('DestinationIp == "8.8.8.8"');
     expect(await page.evaluate(() => localStorage.getItem('rt:azure-kql:store'))).toBe(KQL_LEGACY_STORE);
   });
 

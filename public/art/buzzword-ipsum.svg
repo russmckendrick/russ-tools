@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 136" role="img" aria-label="Buzzword Ipsum">
+<title>Buzzword Ipsum</title>
+<style>svg{color:#22241e;--paper:#faf6ec;--print:#ef6435}@media(prefers-color-scheme:dark){svg{color:#f8f0da;--paper:#211f1a;--print:#fa7745}}</style>
+<defs>
+ <pattern id="hatch" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(32)"><path d="M0 0V4" stroke="currentColor" stroke-width="1.8"/></pattern>
+ <pattern id="dots" width="4" height="4" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".86" fill="currentColor"/></pattern>
+</defs>
+<circle cx="109" cy="55" r="45" fill="var(--print)" stroke="none" stroke-width="2.4"/><ellipse cx="102" cy="112" rx="77" ry="10" fill="url(#dots)" stroke="none" stroke-width="2.4"/>
+<g stroke-linecap="round" stroke-linejoin="round">
+ <path d="M20 42h12m-6 -6v12" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M165 21h8m-4 -4v8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M174 76h12m-6 -6v12" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="40" cy="18" r="1.8" fill="currentColor" stroke="none" stroke-width="2.4"/><circle cx="22" cy="84" r="1.6" fill="currentColor" stroke="none" stroke-width="2.4"/>
+ <g transform="translate(92 68) rotate(-17) scale(1.03)">
+ <rect x="-22" y="8" width="15" height="40" rx="4" fill="var(--paper)" stroke="currentColor" stroke-width="2.4"/>
+ <rect x="-43" y="-15" width="40" height="30" rx="6" fill="var(--print)" stroke="currentColor" stroke-width="2.4"/>
+ <path d="M-36 -8v16" fill="none" stroke="currentColor" stroke-width="1.5"/>
+ <path d="M-32 -8v16" fill="none" stroke="currentColor" stroke-width="1.5"/>
+ <path d="M-28 -8v16" fill="none" stroke="currentColor" stroke-width="1.5"/>
+ <path d="M-24 -8v16" fill="none" stroke="currentColor" stroke-width="1.5"/>
+ <path d="M-20 -8v16" fill="none" stroke="currentColor" stroke-width="1.5"/>
+ <path d="M-16 -8v16" fill="none" stroke="currentColor" stroke-width="1.5"/>
+ <path d="M-4-15Q21-22 43-42v84Q21 22-4 15Z" fill="var(--paper)" stroke="currentColor" stroke-width="2.4"/>
+ <path d="M1-9Q24-16 36-26M3 9q24 12 33 18" fill="none" stroke="currentColor" stroke-width="1.7"/>
+ <ellipse cx="44" cy="0" rx="11" ry="42" fill="currentColor" stroke="currentColor" stroke-width="2.4"/>
+ <ellipse cx="44" cy="0" rx="6" ry="34" fill="var(--print)" stroke="currentColor" stroke-width="2.4"/>
+ <path d="M64-15l14-9M66 0h18M64 15l14 9" fill="none" stroke="currentColor" stroke-width="4"/>
+ </g>
+ <path d="M26 49q6-8 14-4t13-5M30 38q6-8 14-4t13-5" fill="none" stroke="currentColor" stroke-width="2.4"/>
+</g>
+</svg>

@@ -73,11 +73,12 @@ clears it, per tool or all at once.
 - **[Astro](https://astro.build)** — static shell; every page is prerendered HTML
 - **React 19** — one island per tool, hydrated only on pages that need it
 - **Tailwind CSS 4** with Radix primitives — the shared component layer in `src/components/ui/`
-- **Cloudflare Pages** for hosting, with **Pages Functions** at `/api/*` for three proxied lookups
+- **Cloudflare Pages** for hosting, with **Pages Functions** at `/api/*` for four proxied lookups
 - **Vitest** and **Playwright** for unit and deep-link coverage
 
-Design is governed by [`DESIGN.md`](DESIGN.md) in the repo root — colour, type, layout,
-shape and components, with the token layer generated from it.
+[Field Guide](docs/FIELD_GUIDE.md) covers the illustrated catalogue, bookmarks,
+keyboard navigation, artwork and motion. [DESIGN.md](DESIGN.md) defines the
+theme and supplies the generated design tokens.
 
 ## Development
 

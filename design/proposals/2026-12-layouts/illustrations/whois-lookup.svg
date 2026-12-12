@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 136" role="img" aria-label="WHOIS Lookup Tool">
+<title>WHOIS Lookup Tool</title>
+<style>svg{color:#22241e;--paper:#faf6ec;--print:#ef6435}@media(prefers-color-scheme:dark){svg{color:#f8f0da;--paper:#211f1a;--print:#fa7745}}</style>
+<defs>
+ <pattern id="hatch" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(32)"><path d="M0 0V4" stroke="currentColor" stroke-width="1.8"/></pattern>
+ <pattern id="dots" width="4" height="4" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".86" fill="currentColor"/></pattern>
+</defs>
+<circle cx="121" cy="55" r="45" fill="var(--print)" stroke="none" stroke-width="2.4"/><ellipse cx="102" cy="112" rx="77" ry="10" fill="url(#dots)" stroke="none" stroke-width="2.4"/>
+<g stroke-linecap="round" stroke-linejoin="round">
+ <path d="M20 42h12m-6 -6v12" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M165 21h8m-4 -4v8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M174 76h12m-6 -6v12" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="40" cy="18" r="1.8" fill="currentColor" stroke="none" stroke-width="2.4"/><circle cx="22" cy="84" r="1.6" fill="currentColor" stroke="none" stroke-width="2.4"/>
+ <g transform="rotate(-6 96.5 74.5)">
+ <rect x="48" y="46" width="103" height="65" rx="4" fill="currentColor" stroke="currentColor" stroke-width="2.4"/>
+ <rect x="45" y="42" width="103" height="65" rx="4" fill="var(--paper)" stroke="currentColor" stroke-width="2.4"/>
+ <rect x="54" y="52" width="39" height="43" rx="2" fill="var(--print)" stroke="currentColor" stroke-width="2.4"/>
+ <g transform="translate(74 74) rotate(0) scale(0.94)">
+ <circle cx="0" cy="-7" r="8" fill="var(--paper)" stroke="currentColor" stroke-width="2.4"/>
+ <path d="M-15 15q4-23 15-12 11-11 15 12Z" fill="currentColor" stroke="currentColor" stroke-width="2.4"/>
+ </g>
+ <g transform="translate(102 61)">
+ <path d="M0 0h35" fill="none" stroke="currentColor" stroke-width="1.8"/>
+ </g>
+ <g transform="translate(102 67)">
+ <path d="M0 0h35" fill="none" stroke="currentColor" stroke-width="1.8"/>
+ </g>
+ <g transform="translate(102 73)">
+ <path d="M0 0h25" fill="none" stroke="currentColor" stroke-width="1.8"/>
+ </g>
+ <g transform="translate(102 79)">
+ <path d="M0 0h35" fill="none" stroke="currentColor" stroke-width="1.8"/>
+ </g>
+ <g transform="translate(102 85)">
+ <path d="M0 0h35" fill="none" stroke="currentColor" stroke-width="1.8"/>
+ </g>
+ </g>
+ <path d="M78 47V29q0-17 12-17t12 17v16" fill="none" stroke="currentColor" stroke-width="6"/>
+ <rect x="77" y="34" width="26" height="14" rx="4" fill="var(--paper)" stroke="currentColor" stroke-width="2.4"/>
+ <g transform="translate(132 80) rotate(-42) scale(0.9)">
+ <circle cx="3" cy="4" r="25" fill="currentColor" stroke="currentColor" stroke-width="2.4"/>
+ <rect x="-5" y="22" width="10" height="40" rx="4" fill="currentColor" stroke="currentColor" stroke-width="2.4"/>
+ <rect x="-3" y="29" width="6" height="29" rx="2" fill="var(--print)" stroke="currentColor" stroke-width="2.4"/>
+ <circle cx="0" cy="0" r="25" fill="var(--paper)" stroke="currentColor" stroke-width="2.4"/>
+ <circle cx="0" cy="0" r="19" fill="var(--paper)" stroke="currentColor" stroke-width="2.4"/>
+ <path d="M-13 0q1-11 12-13" fill="none" stroke="currentColor" stroke-width="2"/>
+ </g>
+ <path d="M128 77a5 5 0 1 1 7 4l-3 2v1" fill="none" stroke="currentColor" stroke-width="2.6"/>
+ <circle cx="132" cy="89" r="1.6" fill="currentColor" stroke="none" stroke-width="2.4"/>
+</g>
+</svg>

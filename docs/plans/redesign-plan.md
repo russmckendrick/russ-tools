@@ -4099,3 +4099,95 @@ stay as the guarantee, and the wording now says what was observed.
   on same-tab activation. The decoder consumes and removes the tab-local copy.
 - Explicit legacy deep links stay compatible; the JWT help warns against using
   them with credentials. Browser tests cover clean navigation by chip and Enter.
+
+### 2026-12-12 — Catalogue and tool layout proposals
+
+Reviewed the local build of the index, Subnet Calculator, Base64, DNS Lookup and
+Azure RBAC. At a desktop width of 1360px the first catalogue row starts roughly
+620px down. A visitor who knows the tool name has to look past a large paste
+field to find the smaller name filter. The two fields can share one entry point
+if tool names take priority over the paste dispatcher's plain-text Base64 fallback.
+
+The [interactive comparison](../../design/proposals/2026-12-layouts/index.html)
+uses a snapshot of the manifests and sample pins and history. Directory keeps
+categories beside the active tool. Field Guide gives categories parallel columns
+and reserves its illustration for the index. Patchbay gives each tool a key and
+puts the subnet result above the controls. The calculator and text converter
+are working examples. Other tools have a short description and a link to the
+existing site. Inputs stay in the preview.
+
+Checked the layouts in Chromium on desktop and phone widths. Field Guide is the
+recommended direction for its compact index and readable results. No direction
+has been chosen and the production site is unchanged.
+
+The owner preferred Field Guide and asked for illustrated sections and tools.
+The comparison now opens on that proposal. Selecting a category shows an
+illustrated list, and opening a tool puts its drawing beside the title. The
+[SVG gallery](../../design/proposals/2026-12-layouts/illustrations.html) includes
+the index, pinned tools, search results, every category and every tool in the
+manifest snapshot. The illustrations adapt to the page colour scheme.
+
+After feedback on the logo and Microsoft & Azure artwork, Field Guide now
+uses a spanner-carrying octopus and bold lettering with a hex nut for the
+dot. The gallery includes separate SVGs for the mascot, lettering and full
+logo. A vintage window frames a mountain scene in Microsoft & Azure. The
+section pages now put the name and search field together beside the drawing.
+Checked the revised header in both themes and at phone and desktop widths.
+The proposal remains separate from the production site mark and generated icons.
+
+### 2026-12-12 — Field Guide in the Astro site
+
+The owner approved the octopus, wordmark and new Microsoft & Azure illustration
+and requested the working site, motion and maintenance notes. Field Guide now
+supersedes Datasheet in the shell and shared UI. The original alternatives remain
+in the proposal directory. Production assets live under `public/art/`.
+
+The index uses illustrated chapter headings, a compact directory, one field for
+search and pasted values, and the existing local shortcuts. Opening a chapter
+reveals the tool drawings and descriptions. The same drawings appear on the tool,
+its Help page and the generated social card. The page header now offers a bookmark
+beside Help. The Subnet Calculator carries over the prefix slider, and the shared
+statistics strip keeps long IPv4 values together.
+
+Added optional entrance, hover, focus and pin feedback, a short cursor blink and
+native transitions for list changes. Reduced motion and ordinary static links have
+separate browser checks. Updated [DESIGN.md](../../DESIGN.md), the
+[maintenance guide](../FIELD_GUIDE.md), architecture, development notes and
+[behaviour ledger](../BEHAVIOR_CHANGES.md). Regenerated tokens, browser icons,
+home-screen assets and the social previews.
+
+The browser pass caught a long operation string overflowing the Azure RBAC guide
+and a hidden selected chapter on small screens. The Help article now wraps inline
+identifiers and the horizontal row keeps the selected category in view. Checked
+the built pages at 320px and the full directory with JavaScript disabled.
+
+### 2026-12-12 — SVG charts follow the page theme
+
+Feedback on CIDR Workbench and BGP & ASN Explorer identified the remaining fixed
+dark panels. Replaced the shared Pele band palette with the page’s semantic
+surface, foreground, outline and status colours. The active tint now has the
+`primary-subtle` role. Charts have a faint dot grid, a separate caption and
+outlined nodes. Range maps distinguish input bars from orange results.
+
+Pele marks labels that fit inside a bar with a fill attribute. Even external
+labels can be centre-anchored, so applying dark ink to every centred label
+lost short CIDRs in dark mode. [Diagram tests](../../e2e/diagrams.spec.js)
+check actual bar and label positions, manual and system theme changes, a
+fixture-backed BGP tree and phone scrolling. Also checked CRON flow and
+keyboard activation on the Subnet Calculator split tree. See the
+[SVG chart guide](../FIELD_GUIDE.md#svg-charts) for renderer details.
+
+### 2026-12-12 — Motion inside the illustrations
+
+Added short CSS sequences to the octopus, index computer, chapter drawings,
+BGP & ASN Explorer and CIDR Workbench. The artwork returns to its original
+pose. Browser icons and social cards use the static artwork.
+
+Chromium could animate external images under an emulated reduced-motion
+preference and reuse a still frame when only the fragment changed. Astro
+now generates files without animation rules from the same SVG sources.
+The picture element selects those files when reduced motion is on.
+The [browser checks](../../e2e/field-guide.spec.js) cover chapter changes,
+switching motion preferences and the desktop grid. See the
+[motion guide](../FIELD_GUIDE.md#inside-the-svgs) for the drawing list and
+export details.

@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 136" role="img" aria-label="Content">
+<title>Content</title>
+<style>svg{color:#22241e;--paper:#faf6ec;--print:#ef6435}@media(prefers-color-scheme:dark){svg{color:#f8f0da;--paper:#211f1a;--print:#fa7745}}</style>
+<defs>
+ <pattern id="hatch" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(32)"><path d="M0 0V4" stroke="currentColor" stroke-width="1.8"/></pattern>
+ <pattern id="dots" width="4" height="4" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".86" fill="currentColor"/></pattern>
+</defs>
+<circle cx="129" cy="55" r="45" fill="var(--print)" stroke="none" stroke-width="2.4"/><ellipse cx="102" cy="112" rx="77" ry="10" fill="url(#dots)" stroke="none" stroke-width="2.4"/>
+<g stroke-linecap="round" stroke-linejoin="round">
+ <path d="M20 42h12m-6 -6v12" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M165 21h8m-4 -4v8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M174 76h12m-6 -6v12" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="40" cy="18" r="1.8" fill="currentColor" stroke="none" stroke-width="2.4"/><circle cx="22" cy="84" r="1.6" fill="currentColor" stroke="none" stroke-width="2.4"/>
+ <g transform="rotate(-4 99.5 52)">
+ <rect x="65" y="18" width="75" height="76" rx="4" fill="currentColor" stroke="currentColor" stroke-width="2.4"/>
+ <rect x="62" y="14" width="75" height="76" rx="4" fill="var(--paper)" stroke="currentColor" stroke-width="2.4"/>
+ <g transform="translate(75 27)">
+ <path d="M0 0h48" fill="none" stroke="currentColor" stroke-width="1.8"/>
+ </g>
+ <g transform="translate(75 33)">
+ <path d="M0 0h48" fill="none" stroke="currentColor" stroke-width="1.8"/>
+ </g>
+ <g transform="translate(75 39)">
+ <path d="M0 0h38" fill="none" stroke="currentColor" stroke-width="1.8"/>
+ </g>
+ <g transform="translate(75 45)">
+ <path d="M0 0h48" fill="none" stroke="currentColor" stroke-width="1.8"/>
+ </g>
+ <g transform="translate(75 51)">
+ <path d="M0 0h48" fill="none" stroke="currentColor" stroke-width="1.8"/>
+ </g>
+ </g>
+ <g transform="translate(38 62)">
+ <path d="M0 0l10 -5h112l-10 5z" fill="var(--paper)" stroke="currentColor" stroke-width="2.4"/>
+ <path d="M112 0l10 -5v30l-10 5z" fill="var(--paper)" stroke="currentColor" stroke-width="2.4"/>
+ <path d="M112 0l10 -5v30l-10 5z" fill="url(#hatch)" stroke="currentColor" stroke-width="2.4"/>
+ <rect x="0" y="0" width="112" height="30" rx="1" fill="var(--paper)" stroke="currentColor" stroke-width="2.4"/>
+ </g>
+ <rect x="31" y="57" width="135" height="9" rx="4" fill="currentColor" stroke="currentColor" stroke-width="2.4"/>
+ <path d="M51 77h89l17 31H33Z" fill="var(--paper)" stroke="currentColor" stroke-width="2.4"/>
+ <rect x="33" y="106" width="124" height="10" rx="2" fill="currentColor" stroke="currentColor" stroke-width="2.4"/>
+ <g transform="translate(63 81) rotate(0) scale(1)">
+ <rect x="0" y="0" width="6" height="5" rx="1" fill="var(--paper)" stroke="currentColor" stroke-width="1.5"/>
+ <rect x="8" y="0" width="6" height="5" rx="1" fill="var(--paper)" stroke="currentColor" stroke-width="1.5"/>
+ <rect x="16" y="0" width="6" height="5" rx="1" fill="var(--paper)" stroke="currentColor" stroke-width="1.5"/>
+ <rect x="24" y="0" width="6" height="5" rx="1" fill="var(--paper)" stroke="currentColor" stroke-width="1.5"/>
+ <rect x="32" y="0" width="6" height="5" rx="1" fill="var(--paper)" stroke="currentColor" stroke-width="1.5"/>
+ <rect x="40" y="0" width="6" height="5" rx="1" fill="var(--paper)" stroke="currentColor" stroke-width="1.5"/>
+ <rect x="48" y="0" width="6" height="5" rx="1" fill="var(--paper)" stroke="currentColor" stroke-width="1.5"/>
+ <rect x="56" y="0" width="6" height="5" rx="1" fill="var(--paper)" stroke="currentColor" stroke-width="1.5"/>
+ <rect x="0" y="7" width="6" height="5" rx="1" fill="var(--paper)" stroke="currentColor" stroke-width="1.5"/>
+ <rect x="8" y="7" width="6" height="5" rx="1" fill="var(--paper)" stroke="currentColor" stroke-width="1.5"/>
+ <rect x="16" y="7" width="6" height="5" rx="1" fill="var(--paper)" stroke="currentColor" stroke-width="1.5"/>
+ <rect x="24" y="7" width="6" height="5" rx="1" fill="var(--paper)" stroke="currentColor" stroke-width="1.5"/>
+ <rect x="32" y="7" width="6" height="5" rx="1" fill="var(--paper)" stroke="currentColor" stroke-width="1.5"/>
+ <rect x="40" y="7" width="6" height="5" rx="1" fill="var(--paper)" stroke="currentColor" stroke-width="1.5"/>
+ <rect x="48" y="7" width="6" height="5" rx="1" fill="var(--paper)" stroke="currentColor" stroke-width="1.5"/>
+ <rect x="56" y="7" width="6" height="5" rx="1" fill="var(--paper)" stroke="currentColor" stroke-width="1.5"/>
+ <rect x="0" y="14" width="6" height="5" rx="1" fill="var(--paper)" stroke="currentColor" stroke-width="1.5"/>
+ <rect x="8" y="14" width="6" height="5" rx="1" fill="var(--paper)" stroke="currentColor" stroke-width="1.5"/>
+ <rect x="16" y="14" width="6" height="5" rx="1" fill="var(--paper)" stroke="currentColor" stroke-width="1.5"/>
+ <rect x="24" y="14" width="6" height="5" rx="1" fill="var(--paper)" stroke="currentColor" stroke-width="1.5"/>
+ <rect x="32" y="14" width="6" height="5" rx="1" fill="var(--paper)" stroke="currentColor" stroke-width="1.5"/>
+ <rect x="40" y="14" width="6" height="5" rx="1" fill="var(--paper)" stroke="currentColor" stroke-width="1.5"/>
+ <rect x="48" y="14" width="6" height="5" rx="1" fill="var(--paper)" stroke="currentColor" stroke-width="1.5"/>
+ <rect x="56" y="14" width="6" height="5" rx="1" fill="var(--paper)" stroke="currentColor" stroke-width="1.5"/>
+ </g>
+ <rect x="77" y="96" width="36" height="5" rx="0" fill="var(--print)" stroke="currentColor" stroke-width="2.4"/>
+ <path d="M41 59H32V42H17" fill="none" stroke="currentColor" stroke-width="4"/>
+ <rect x="23" y="48" width="14" height="18" rx="2" fill="var(--print)" stroke="currentColor" stroke-width="2.4"/>
+ <rect x="162" y="48" width="12" height="18" rx="2" fill="var(--paper)" stroke="currentColor" stroke-width="2.4"/>
+ <path d="M78 53l8 12h19l9-12" fill="var(--print)" stroke="currentColor" stroke-width="2.4"/>
+</g>
+</svg>

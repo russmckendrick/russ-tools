@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 136" role="img" aria-label="Network">
+<title>Network</title>
+<style>svg{color:#22241e;--paper:#faf6ec;--print:#ef6435}@media(prefers-color-scheme:dark){svg{color:#f8f0da;--paper:#211f1a;--print:#fa7745}}
+</style>
+<style data-motion="">
+@media(prefers-reduced-motion:no-preference){
+  @keyframes signal {
+    0%,100% { opacity:1 }
+    22% { opacity:.08; transform:scale(.78) }
+    54% { opacity:1; transform:scale(1.08) }
+  }
+  @keyframes transmit { 25%,60% { fill:var(--print) } }
+  .wave { transform-origin:93px 56px; animation:signal 1.1s ease-out 930ms 2 }
+  .outer { animation-delay:1.08s }
+  #port { animation:transmit 1.1s ease 840ms 2 }
+}
+</style>
+<defs>
+ <pattern id="hatch" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(32)"><path d="M0 0V4" stroke="currentColor" stroke-width="1.8"/></pattern>
+ <pattern id="dots" width="4" height="4" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".86" fill="currentColor"/></pattern>
+</defs>
+<circle cx="105" cy="53" r="44" fill="var(--print)" stroke="none" stroke-width="2.4"/><ellipse cx="102" cy="112" rx="77" ry="10" fill="url(#dots)" stroke="none" stroke-width="2.4"/>
+<g stroke-linecap="round" stroke-linejoin="round">
+ <path d="M20 42h12m-6 -6v12" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M165 21h8m-4 -4v8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M174 76h12m-6 -6v12" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="40" cy="18" r="1.8" fill="currentColor" stroke="none" stroke-width="2.4"/><circle cx="22" cy="84" r="1.6" fill="currentColor" stroke="none" stroke-width="2.4"/>
+ <path d="M146 93q31 3 21 13t-59 5" fill="none" stroke="currentColor" stroke-width="6"/>
+ <path d="M146 93q31 3 21 13t-59 5" fill="none" stroke="var(--paper)" stroke-width="2"/>
+ <path d="M49 72L42 32M135 74l9-47" fill="none" stroke="currentColor" stroke-width="7"/>
+ <path d="M49 72L42 32M135 74l9-47" fill="none" stroke="var(--paper)" stroke-width="2"/>
+ <g transform="translate(32 77)">
+ <path d="M0 0l19 -9.5h106l-19 9.5z" fill="var(--paper)" stroke="currentColor" stroke-width="2.4"/>
+ <path d="M106 0l19 -9.5v29l-19 9.5z" fill="var(--paper)" stroke="currentColor" stroke-width="2.4"/>
+ <path d="M106 0l19 -9.5v29l-19 9.5z" fill="url(#hatch)" stroke="currentColor" stroke-width="2.4"/>
+ <rect x="0" y="0" width="106" height="29" rx="1" fill="var(--paper)" stroke="currentColor" stroke-width="2.4"/>
+ </g>
+ <path d="M41 85v13" fill="none" stroke="currentColor" stroke-width="1.5"/>
+ <path d="M45 85v13" fill="none" stroke="currentColor" stroke-width="1.5"/>
+ <path d="M49 85v13" fill="none" stroke="currentColor" stroke-width="1.5"/>
+ <path d="M53 85v13" fill="none" stroke="currentColor" stroke-width="1.5"/>
+ <path d="M57 85v13" fill="none" stroke="currentColor" stroke-width="1.5"/>
+ <path d="M61 85v13" fill="none" stroke="currentColor" stroke-width="1.5"/>
+ <rect x="76" y="87" width="10" height="8" rx="0" fill="currentColor" stroke="currentColor" stroke-width="2.4"/>
+ <rect id="port" x="90" y="87" width="10" height="8" rx="0" fill="currentColor" stroke="currentColor" stroke-width="2.4"/>
+ <rect x="104" y="87" width="10" height="8" rx="0" fill="var(--print)" stroke="currentColor" stroke-width="2.4"/>
+ <rect x="118" y="87" width="10" height="8" rx="0" fill="currentColor" stroke="currentColor" stroke-width="2.4"/>
+ <path d="M70 38q23-22 46 0" class="wave outer" fill="none" stroke="currentColor" stroke-width="4"/>
+ <path class="wave" d="M79 47q14-13 28 0" fill="none" stroke="currentColor" stroke-width="4"/>
+ <circle cx="93" cy="56" r="4" fill="currentColor" stroke="none" stroke-width="2.4"/>
+</g>
+</svg>

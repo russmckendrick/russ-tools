@@ -1,28 +1,7 @@
 ---
-/**
- * ToolLayout — every tool page, derived entirely from its manifest.
- *
- * This is what the redesign buys, and the reason Phase 2 exists. Today each
- * tool hand-rolls its own header, its own SEO ritual and its own idea of
- * hierarchy, and the crawler receives an empty div with no h1. Here the tool
- * supplies a manifest and gets: a real prerendered h1, its description,
- * schema.org markup, its category hue carried through the breadcrumb and icon.
- *
- * A tool renders into one slot, full width, and composes its own body. It
- * cannot reach the head, cannot set its own colour, and cannot invent its own
- * page furniture. There was a `controls` slot here for a 320px control column;
- * it is gone. Two reasons, and the second is the one that settles it: a slot
- * is filled at build time, so it could never hold controls that share React
- * state with the results beside them — and the fixed proportion was wrong for
- * most of the fifteen tools anyway. See the plan's Session 6.
- *
- * The header is deliberately three lines and no more: breadcrumb, icon +
- * h1, one factual sentence. No capability pills, no route-pattern badge, no
- * blurb — the tool itself is the content, and anything above it that is not
- * navigation is in the way.
- */
 import BaseLayout from './BaseLayout.astro';
-import ToolIcon from '../shell/ToolIcon.astro';
+import PinButton from '../shell/PinButton.astro';
+import Illustration from '../shell/Illustration.astro';
 import { categoryGroupId, categoryLabel, categorySchema } from '../shell/categories.mjs';
 import { PERSON_SCHEMA, SITE_NAME, SITE_URL, WEBSITE_SCHEMA } from '../shell/site.mjs';
 
@@ -94,9 +73,7 @@ const schema = [
   image={`/og/${tool.id}.png`}
   schema={schema}
 >
-  <!-- The head sits on the ink band and is drawn in band tokens. The
-       category hue is set once on the body wrapper below it: `--cat` is the
-       text hue, `--cat-fill` the solid badge block. -->
+
   <div slot="band" class="rt-tool-head" data-tool-id={tool.id}>
       <div class="rt-tool-top rt-rise">
         <nav class="rt-crumb" aria-label="Breadcrumb">
@@ -104,6 +81,7 @@ const schema = [
         </nav>
         <div class="rt-tool-acts" data-tool-actions>
           <span class="rt-tool-acts-slot" data-tool-actions-slot></span>
+          <PinButton tool={tool} />
           <a class="rt-tool-help" href={`${tool.path}/help`}>
             <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <circle cx="12" cy="12" r="10" />
@@ -115,17 +93,13 @@ const schema = [
         </div>
       </div>
 
-      <div class="rt-tool-id rt-rise" style="--rt-i: 1">
-        <ToolIcon icon={tool.icon} size={30} />
-        <h1>{tool.title}</h1>
+      <div class="rt-tool-id rt-rise">
+        <div>
+          <h1>{tool.title}</h1>
+          <p>{tool.shortDescription}</p>
+        </div>
+        <Illustration id={tool.id} eager />
       </div>
-
-      <!--
-        The one-line `shortDescription`, not the long `description`. The long
-        one is written for a SERP snippet and reads like a brochure on the
-        page; it stays as the meta description above and nowhere else.
-      -->
-      <p class="rt-rise" style="--rt-i: 2">{tool.shortDescription}</p>
   </div>
 
   <div style={`--cat: var(--color-category-${tool.category}); --cat-fill: var(--color-category-fill-${tool.category})`}>
@@ -137,6 +111,8 @@ const schema = [
 
 <script>
   import { noteVisit } from '../shell/yourTools.js';
+  import { wireYourTools } from '../shell/yourToolsStrip.js';
 
+  wireYourTools();
   noteVisit(document.querySelector('[data-tool-id]')?.dataset.toolId);
 </script>

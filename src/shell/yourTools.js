@@ -106,9 +106,13 @@ export function noteVisit(id, { backend } = {}) {
   writeIds(store, RECENT_KEY, recordVisit(readIds(store, RECENT_KEY), id));
 }
 
+export function pinnedIds({ backend } = {}) {
+  return readIds(backend ?? defaultBackend(), PINNED_KEY);
+}
+
 export function flipPin(id, { backend } = {}) {
   const store = backend ?? defaultBackend();
-  const next = togglePin(readIds(store, PINNED_KEY), id);
+  const next = togglePin(pinnedIds({ backend: store }), id);
   writeIds(store, PINNED_KEY, next);
   return next.includes(id);
 }

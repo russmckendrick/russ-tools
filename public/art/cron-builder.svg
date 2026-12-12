@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 136" role="img" aria-label="CRON Expression Builder">
+<title>CRON Expression Builder</title>
+<style>svg{color:#22241e;--paper:#faf6ec;--print:#ef6435}@media(prefers-color-scheme:dark){svg{color:#f8f0da;--paper:#211f1a;--print:#fa7745}}</style>
+<defs>
+ <pattern id="hatch" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(32)"><path d="M0 0V4" stroke="currentColor" stroke-width="1.8"/></pattern>
+ <pattern id="dots" width="4" height="4" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".86" fill="currentColor"/></pattern>
+</defs>
+<circle cx="121" cy="55" r="45" fill="var(--print)" stroke="none" stroke-width="2.4"/><ellipse cx="102" cy="112" rx="77" ry="10" fill="url(#dots)" stroke="none" stroke-width="2.4"/>
+<g stroke-linecap="round" stroke-linejoin="round">
+ <path d="M20 42h12m-6 -6v12" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M165 21h8m-4 -4v8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M174 76h12m-6 -6v12" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="40" cy="18" r="1.8" fill="currentColor" stroke="none" stroke-width="2.4"/><circle cx="22" cy="84" r="1.6" fill="currentColor" stroke="none" stroke-width="2.4"/>
+ <g transform="rotate(-8 92 70.5)">
+ <rect x="51" y="39" width="88" height="71" rx="4" fill="currentColor" stroke="currentColor" stroke-width="2.4"/>
+ <rect x="48" y="35" width="88" height="71" rx="4" fill="var(--paper)" stroke="currentColor" stroke-width="2.4"/>
+ <rect x="48" y="35" width="88" height="18" rx="2" fill="var(--print)" stroke="currentColor" stroke-width="2.4"/>
+ <rect x="59" y="25" width="6" height="18" rx="3" fill="var(--paper)" stroke="currentColor" stroke-width="2.4"/>
+ <rect x="77" y="25" width="6" height="18" rx="3" fill="var(--paper)" stroke="currentColor" stroke-width="2.4"/>
+ <rect x="95" y="25" width="6" height="18" rx="3" fill="var(--paper)" stroke="currentColor" stroke-width="2.4"/>
+ <rect x="113" y="25" width="6" height="18" rx="3" fill="var(--paper)" stroke="currentColor" stroke-width="2.4"/>
+ <rect x="57" y="61" width="8" height="7" rx="0" fill="var(--paper)" stroke="currentColor" stroke-width="1.6"/>
+ <rect x="71" y="61" width="8" height="7" rx="0" fill="var(--paper)" stroke="currentColor" stroke-width="1.6"/>
+ <rect x="85" y="61" width="8" height="7" rx="0" fill="var(--paper)" stroke="currentColor" stroke-width="1.6"/>
+ <rect x="99" y="61" width="8" height="7" rx="0" fill="var(--paper)" stroke="currentColor" stroke-width="1.6"/>
+ <rect x="113" y="61" width="8" height="7" rx="0" fill="var(--paper)" stroke="currentColor" stroke-width="1.6"/>
+ <rect x="57" y="74" width="8" height="7" rx="0" fill="var(--paper)" stroke="currentColor" stroke-width="1.6"/>
+ <rect x="71" y="74" width="8" height="7" rx="0" fill="var(--print)" stroke="currentColor" stroke-width="1.6"/>
+ <rect x="85" y="74" width="8" height="7" rx="0" fill="var(--paper)" stroke="currentColor" stroke-width="1.6"/>
+ <rect x="99" y="74" width="8" height="7" rx="0" fill="var(--paper)" stroke="currentColor" stroke-width="1.6"/>
+ <rect x="113" y="74" width="8" height="7" rx="0" fill="var(--paper)" stroke="currentColor" stroke-width="1.6"/>
+ <rect x="57" y="87" width="8" height="7" rx="0" fill="var(--paper)" stroke="currentColor" stroke-width="1.6"/>
+ <rect x="71" y="87" width="8" height="7" rx="0" fill="var(--paper)" stroke="currentColor" stroke-width="1.6"/>
+ <rect x="85" y="87" width="8" height="7" rx="0" fill="var(--paper)" stroke="currentColor" stroke-width="1.6"/>
+ <rect x="99" y="87" width="8" height="7" rx="0" fill="var(--paper)" stroke="currentColor" stroke-width="1.6"/>
+ <rect x="113" y="87" width="8" height="7" rx="0" fill="var(--paper)" stroke="currentColor" stroke-width="1.6"/>
+ </g>
+ <g transform="translate(137 89) rotate(0) scale(0.83)">
+ <circle cx="0" cy="0" r="34" fill="var(--paper)" stroke="currentColor" stroke-width="2.4"/>
+ <g transform="rotate(0)">
+ <path d="M0-29v4" fill="none" stroke="currentColor" stroke-width="2.3"/>
+ </g>
+ <g transform="rotate(30)">
+ <path d="M0-29v4" fill="none" stroke="currentColor" stroke-width="2.3"/>
+ </g>
+ <g transform="rotate(60)">
+ <path d="M0-29v4" fill="none" stroke="currentColor" stroke-width="2.3"/>
+ </g>
+ <g transform="rotate(90)">
+ <path d="M0-29v4" fill="none" stroke="currentColor" stroke-width="2.3"/>
+ </g>
+ <g transform="rotate(120)">
+ <path d="M0-29v4" fill="none" stroke="currentColor" stroke-width="2.3"/>
+ </g>
+ <g transform="rotate(150)">
+ <path d="M0-29v4" fill="none" stroke="currentColor" stroke-width="2.3"/>
+ </g>
+ <g transform="rotate(180)">
+ <path d="M0-29v4" fill="none" stroke="currentColor" stroke-width="2.3"/>
+ </g>
+ <g transform="rotate(210)">
+ <path d="M0-29v4" fill="none" stroke="currentColor" stroke-width="2.3"/>
+ </g>
+ <g transform="rotate(240)">
+ <path d="M0-29v4" fill="none" stroke="currentColor" stroke-width="2.3"/>
+ </g>
+ <g transform="rotate(270)">
+ <path d="M0-29v4" fill="none" stroke="currentColor" stroke-width="2.3"/>
+ </g>
+ <g transform="rotate(300)">
+ <path d="M0-29v4" fill="none" stroke="currentColor" stroke-width="2.3"/>
+ </g>
+ <g transform="rotate(330)">
+ <path d="M0-29v4" fill="none" stroke="currentColor" stroke-width="2.3"/>
+ </g>
+ <path d="M0-20V0l17 8" fill="none" stroke="currentColor" stroke-width="4"/>
+ <circle cx="0" cy="0" r="4" fill="var(--print)" stroke="none" stroke-width="2.4"/>
+ </g>
+</g>
+</svg>

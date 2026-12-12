@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 252" role="img" aria-label="Tool index">
+<title>Tool index</title>
+<style>svg{color:#22241e;--paper:#faf6ec;--print:#ef6435}@media(prefers-color-scheme:dark){svg{color:#f8f0da;--paper:#211f1a;--print:#fa7745}}</style>
+<g fill="none">
+ <defs>
+  <pattern id="etch" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(32)"><path d="M0 0V4" stroke="currentColor" stroke-width="1.7"/></pattern>
+  <pattern id="halftone" width="4" height="4" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".85" fill="currentColor"/></pattern>
+  <pattern id="keys" width="11" height="8" patternUnits="userSpaceOnUse" patternTransform="matrix(1 .11 -.63 .72 0 0)"><rect width="9" height="6" rx="1" fill="currentColor"/><rect x="1" y=".7" width="7" height="3.5" rx=".6" fill="var(--paper)"/></pattern>
+ </defs>
+ <circle cx="259" cy="103" r="83" fill="var(--print)"/>
+ <path d="m65 185 176-20 136 30-176 35-164-19z" fill="url(#halftone)"/>
+ <g stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+ <path d="M254 162c62 7 45 32 82 28s44 24-12 23c-40-1-34-14-65-10M142 159c-30 1-69-8-73 11-4 20 63 2 66 18" stroke-width="4"/>
+ <path d="M254 162c62 7 45 32 82 28s44 24-12 23c-40-1-34-14-65-10M142 159c-30 1-69-8-73 11-4 20 63 2 66 18" stroke="var(--paper)" stroke-width="1"/>
+ <g fill="var(--paper)">
+ <path d="m135 149 90 3 47-9v23l-51 15-86-9z" fill="currentColor"/>
+ <path d="m132 146 89 6v22l-89-8z"/>
+ <path d="m221 152 48-13v22l-48 13z" fill="url(#etch)"/>
+ <path d="M128 58q0-7 7-8l42-10q5-1 11-1l88 3q8 0 8 8v89q0 5-6 7l-45 15-100-9q-5 0-5-6z"/>
+ <path d="M231 53l47-10q6 0 6 8v88q0 5-6 7l-47 15z" fill="url(#etch)"/>
+ <path d="m135 50 93 3q8 .2 8 8v93q0 8-8 7l-94-8q-7-.5-7-8V58q0-8 8-8z"/>
+ <path d="m141 59 79 3q7 .5 7 7v53q0 7-7 7l-79-6q-6-.5-6-7V65q0-6 6-6Z" fill="url(#halftone)"/>
+ <path d="M149 65q30-1 63 3 8 1 9 9l-1 36q-.5 9-8 9l-61-5q-9-1-10-9l1-35q0-8 7-8Z" fill="currentColor"/>
+ <path d="m154 81 9 8-9 6m14 1 13 1" stroke="var(--paper)" stroke-width="3.6"/>
+ <path d="M208 72q9 0 8 11" stroke="var(--paper)" stroke-width="1.3"/>
+ <path d="m177 139 47 4" stroke-width="4"/>
+ <path d="m136 132 9 1v10l-9-1z" fill="var(--print)"/>
+ <path d="m217 151 6 .5M246 70l29-7m-29 12 29-7m-29 12 29-7m-29 12 29-7m-29 12 29-7m-29 12 29-7m-29 12 29-7m-29 12 29-7" stroke-width="2.7"/>
+ <path d="m104 206 29-23 120 10v9l-36 25-114-13z" fill="currentColor"/>
+ <path d="m103 205 30-25 120 12-36 28z"/>
+ <path d="m113 202 23-18 106 11-26 21z" fill="url(#keys)" stroke-width=".8"/>
+ <path d="m144 207 6-4 40 4-6 5z"/>
+ <path d="m103 205 114 15v7l-114-14z" fill="url(#etch)"/>
+ <path d="M290 205c19 4 8 21-9 25-23 5-35-4-24-15 7-7 18-14 33-10Z" fill="currentColor"/>
+ <path d="M289 204c19 4 6 17-10 21-22 5-32-2-22-11 7-7 18-14 32-10Z"/>
+ <path d="m265 208 26 5m-12-3 7-6"/>
+ <path d="M84 127c-7-23 0-45 16-55-2 19-4 33-16 55ZM84 130c4-17 13-28 34-30q-5 16-34 30Z"/>
+ <path d="M82 131c-3-31-16-46-32-50-1 23 13 39 32 50Zm-5-1c-5-21-27-26-40-19 11 11 18 14 40 19Z" fill="url(#etch)"/>
+ <path d="M81 135q-12-31-24-45m24 43 12-47m-7 43 22-23m-31 24-28-15"/>
+ <path d="m61 132 5 28q15 6 32 0l6-28z" fill="var(--print)"/>
+ <path d="m60 127q22 6 45 0v8q-21 7-45 0z"/>
+ <path d="m86 139-1 24q8 0 13-3l4-24z" fill="url(#etch)" stroke="none"/>
+ <path d="m33 183 38-6 38 8v15l-43 9-33-10z" fill="currentColor"/>
+ <path d="m33 183 39-7 37 8-43 8zM33 188l33 9 43-9M33 193l33 9 43-9"/>
+ <path d="m43 183 24 6 28-6-22-5z" fill="var(--print)" stroke-width="1"/>
+ <path d="M100 36v18m-9-9h18m206 103v18m-9-9h18m22-49v12m-6-6h12M73 63h4m-2-2v4M324 58h5m-2-3v6"/>
+ </g></g>
+</g>
+</svg>

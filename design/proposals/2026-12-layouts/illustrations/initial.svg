@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 60" role="img" aria-label="r.">
+<title>r.</title>
+<style>svg{color:#24251f;--paper:#faf6ec;--print:#e95627}@media(prefers-color-scheme:dark){svg{color:#f8f0da;--paper:#211f1a;--print:#ff7848}}</style>
+<path fill="currentColor" d="M1 22C5 14 12 8 19 8c6 0 8 4 6 12l-1 5C30 13 35 7 41 7c5 0 8 3 7 8-1 6-5 9-10 9-2 0-4-1-5-3-6 5-10 14-12 23l-3 11H4l9-34q1-5-2-4-3 1-7 7Z"/>
+<circle cx="41" cy="47" r="9" fill="var(--print)"/>
+</svg>

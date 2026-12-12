@@ -11,6 +11,7 @@
  * riding on it — so `/subnet-calcualtor` names the tool that was meant and
  * `/whois/example.com` arrives with the domain already in the dispatcher.
  */
+import Illustration from '../shell/Illustration.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PastePanel from '../shell/PastePanel.astro';
 import ToolCard from '../shell/ToolCard.astro';
@@ -37,20 +38,16 @@ const catalogue = TOOLS.map((t) => ({ id: t.id, path: t.path, title: t.title }))
   canonical={null}
   noindex
 >
-  <div slot="band" class="rt-hero-stack">
-    <div class="rt-notfound">
-      <h1>That page does not exist.</h1>
-      <p class="rt-notfound-path" id="rt-404-path" hidden></p>
+  <div slot="band" class="rt-hero">
+    <div class="rt-hero-stack">
+      <div class="rt-notfound">
+        <h1>That page does not exist.</h1>
+        <p class="rt-notfound-path" id="rt-404-path" hidden></p>
+      </div>
+      <PastePanel label="What were you looking for?" />
     </div>
-    <PastePanel label="What were you looking for?" />
+    <Illustration id="matches" eager />
   </div>
-
-  <!--
-    The page's one emphasis panel. The index asks what you arrived with; here
-    the URL has already failed, so it asks what you were actually after — and
-    if the failed path carried a value, that value is already in the field.
-  -->
-  
 
   <script type="application/json" id="rt-404-catalogue" set:html={JSON.stringify(catalogue)} />
 

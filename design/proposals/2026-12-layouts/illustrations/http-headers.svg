@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 136" role="img" aria-label="HTTP Security Headers">
+<title>HTTP Security Headers</title>
+<style>svg{color:#22241e;--paper:#faf6ec;--print:#ef6435}@media(prefers-color-scheme:dark){svg{color:#f8f0da;--paper:#211f1a;--print:#fa7745}}</style>
+<defs>
+ <pattern id="hatch" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(32)"><path d="M0 0V4" stroke="currentColor" stroke-width="1.8"/></pattern>
+ <pattern id="dots" width="4" height="4" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".86" fill="currentColor"/></pattern>
+</defs>
+<circle cx="121" cy="55" r="45" fill="var(--print)" stroke="none" stroke-width="2.4"/><ellipse cx="102" cy="112" rx="77" ry="10" fill="url(#dots)" stroke="none" stroke-width="2.4"/>
+<g stroke-linecap="round" stroke-linejoin="round">
+ <path d="M20 42h12m-6 -6v12" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M165 21h8m-4 -4v8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M174 76h12m-6 -6v12" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="40" cy="18" r="1.8" fill="currentColor" stroke="none" stroke-width="2.4"/><circle cx="22" cy="84" r="1.6" fill="currentColor" stroke="none" stroke-width="2.4"/>
+ <g transform="translate(35 30)">
+ <path d="M0 0l10 -5h98l-10 5z" fill="var(--paper)" stroke="currentColor" stroke-width="2.4"/>
+ <path d="M98 0l10 -5v76l-10 5z" fill="var(--paper)" stroke="currentColor" stroke-width="2.4"/>
+ <path d="M98 0l10 -5v76l-10 5z" fill="url(#hatch)" stroke="currentColor" stroke-width="2.4"/>
+ <rect x="0" y="0" width="98" height="76" rx="1" fill="var(--paper)" stroke="currentColor" stroke-width="2.4"/>
+ </g>
+ <rect x="35" y="30" width="98" height="17" rx="1" fill="currentColor" stroke="currentColor" stroke-width="2.4"/>
+ <circle cx="44" cy="38" r="3" fill="var(--print)" stroke="none" stroke-width="2.4"/>
+ <circle cx="54" cy="38" r="3" fill="var(--paper)" stroke="none" stroke-width="2.4"/>
+ <circle cx="64" cy="38" r="3" fill="var(--paper)" stroke="none" stroke-width="2.4"/>
+ <g transform="translate(49 60)">
+ <path d="M0 0h53" fill="none" stroke="currentColor" stroke-width="1.8"/>
+ </g>
+ <g transform="translate(49 66)">
+ <path d="M0 0h53" fill="none" stroke="currentColor" stroke-width="1.8"/>
+ </g>
+ <g transform="translate(49 72)">
+ <path d="M0 0h43" fill="none" stroke="currentColor" stroke-width="1.8"/>
+ </g>
+ <g transform="translate(49 85)">
+ <path d="M0 0h40" fill="none" stroke="currentColor" stroke-width="1.8"/>
+ </g>
+ <g transform="translate(49 91)">
+ <path d="M0 0h40" fill="none" stroke="currentColor" stroke-width="1.8"/>
+ </g>
+ <g transform="translate(137 80) rotate(0) scale(0.84)">
+ <path d="M0-41q15 12 35 12V1q0 24-35 44Q-35 25-35 1v-30q20 0 35-12Z" fill="var(--paper)" stroke="currentColor" stroke-width="2.4"/>
+ <path d="M0-32q13 9 27 10V2q0 16-27 34Z" fill="url(#hatch)" stroke="currentColor" stroke-width="2.4"/>
+ <g transform="translate(0 1) rotate(0) scale(1.55)">
+ <path d="M-9 0l6 6 13-14" fill="none" stroke="currentColor" stroke-width="3.6"/>
+ </g>
+ </g>
+</g>
+</svg>

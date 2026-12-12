@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 136" role="img" aria-label="Azure KQL Query Builder">
+<title>Azure KQL Query Builder</title>
+<style>svg{color:#22241e;--paper:#faf6ec;--print:#ef6435}@media(prefers-color-scheme:dark){svg{color:#f8f0da;--paper:#211f1a;--print:#fa7745}}</style>
+<defs>
+ <pattern id="hatch" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(32)"><path d="M0 0V4" stroke="currentColor" stroke-width="1.8"/></pattern>
+ <pattern id="dots" width="4" height="4" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".86" fill="currentColor"/></pattern>
+</defs>
+<circle cx="125" cy="55" r="45" fill="var(--print)" stroke="none" stroke-width="2.4"/><ellipse cx="102" cy="112" rx="77" ry="10" fill="url(#dots)" stroke="none" stroke-width="2.4"/>
+<g stroke-linecap="round" stroke-linejoin="round">
+ <path d="M20 42h12m-6 -6v12" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M165 21h8m-4 -4v8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M174 76h12m-6 -6v12" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="40" cy="18" r="1.8" fill="currentColor" stroke="none" stroke-width="2.4"/><circle cx="22" cy="84" r="1.6" fill="currentColor" stroke="none" stroke-width="2.4"/>
+ <g transform="translate(74 69) rotate(0) scale(1.08)">
+ <g transform="translate(-44 -32)">
+ <path d="M0 0l15 -7.5h84l-15 7.5z" fill="var(--paper)" stroke="currentColor" stroke-width="2.4"/>
+ <path d="M84 0l15 -7.5v64l-15 7.5z" fill="var(--paper)" stroke="currentColor" stroke-width="2.4"/>
+ <path d="M84 0l15 -7.5v64l-15 7.5z" fill="url(#hatch)" stroke="currentColor" stroke-width="2.4"/>
+ <rect x="0" y="0" width="84" height="64" rx="1" fill="var(--paper)" stroke="currentColor" stroke-width="2.4"/>
+ </g>
+ <rect x="-37" y="-25" width="69" height="43" rx="5" fill="currentColor" stroke="currentColor" stroke-width="2.4"/>
+ <path d="M-33-11q0-8 7-8" fill="none" stroke="var(--paper)" stroke-width="1.6"/>
+ <rect x="-36" y="23" width="7" height="4" rx="0" fill="var(--print)" stroke="currentColor" stroke-width="2.4"/>
+ <path d="M7 25h25" fill="none" stroke="currentColor" stroke-width="3"/>
+ <path d="M-22 32v8h32v-8M-35 41h58v6h-58z" fill="var(--paper)" stroke="currentColor" stroke-width="2.4"/>
+ <path d="M-23-11V2M-15-11l-8 7 8 6M-6-11q-5 0-5 6.5T-6 2t5-6.5T-6-11ZM-6-3l6 7M5-11V2h8" fill="none" stroke="var(--paper)" stroke-width="2.3"/>
+ </g>
+ <g transform="translate(123 46) rotate(0) scale(0.72)">
+ <path d="M-41 16a15 15 0 0 1 2-30 19 19 0 0 1 20-13 26 26 0 0 1 49 4 16 16 0 0 1 18 10A15 15 0 0 1 46 16Z" fill="var(--paper)" stroke="currentColor" stroke-width="2.4"/>
+ <path d="M-48 5q2 6 8 6h80M-31-13q2-8 9-8" fill="none" stroke="currentColor" stroke-width="1.6"/>
+ </g>
+ <g transform="translate(132 80) rotate(-49) scale(0.86)">
+ <circle cx="3" cy="4" r="25" fill="currentColor" stroke="currentColor" stroke-width="2.4"/>
+ <rect x="-5" y="22" width="10" height="40" rx="4" fill="currentColor" stroke="currentColor" stroke-width="2.4"/>
+ <rect x="-3" y="29" width="6" height="29" rx="2" fill="var(--print)" stroke="currentColor" stroke-width="2.4"/>
+ <circle cx="0" cy="0" r="25" fill="var(--paper)" stroke="currentColor" stroke-width="2.4"/>
+ <circle cx="0" cy="0" r="19" fill="var(--paper)" stroke="currentColor" stroke-width="2.4"/>
+ <path d="M-13 0q1-11 12-13" fill="none" stroke="currentColor" stroke-width="2"/>
+ </g>
+ <path d="M121 77h23M121 83h15" fill="none" stroke="currentColor" stroke-width="2.4"/>
+</g>
+</svg>

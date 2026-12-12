@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 136" role="img" aria-label="URL Parser &amp; Encoder">
+<title>URL Parser &amp; Encoder</title>
+<style>svg{color:#22241e;--paper:#faf6ec;--print:#ef6435}@media(prefers-color-scheme:dark){svg{color:#f8f0da;--paper:#211f1a;--print:#fa7745}}</style>
+<defs>
+ <pattern id="hatch" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(32)"><path d="M0 0V4" stroke="currentColor" stroke-width="1.8"/></pattern>
+ <pattern id="dots" width="4" height="4" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".86" fill="currentColor"/></pattern>
+</defs>
+<circle cx="116" cy="55" r="45" fill="var(--print)" stroke="none" stroke-width="2.4"/><ellipse cx="102" cy="112" rx="77" ry="10" fill="url(#dots)" stroke="none" stroke-width="2.4"/>
+<g stroke-linecap="round" stroke-linejoin="round">
+ <path d="M20 42h12m-6 -6v12" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M165 21h8m-4 -4v8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M174 76h12m-6 -6v12" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="40" cy="18" r="1.8" fill="currentColor" stroke="none" stroke-width="2.4"/><circle cx="22" cy="84" r="1.6" fill="currentColor" stroke="none" stroke-width="2.4"/>
+ <g transform="translate(66 58) rotate(0) scale(1)">
+ <g transform="rotate(-40)">
+ <rect x="-14" y="-33" width="28" height="66" rx="14" fill="currentColor" stroke="currentColor" stroke-width="2.4"/>
+ <rect x="-6" y="-24" width="12" height="48" rx="6" fill="var(--paper)" stroke="currentColor" stroke-width="2.4"/>
+ </g>
+ </g>
+ <g transform="translate(134 81) rotate(0) scale(1)">
+ <g transform="rotate(-40)">
+ <rect x="-14" y="-33" width="28" height="66" rx="14" fill="currentColor" stroke="currentColor" stroke-width="2.4"/>
+ <rect x="-6" y="-24" width="12" height="48" rx="6" fill="var(--paper)" stroke="currentColor" stroke-width="2.4"/>
+ </g>
+ </g>
+ <path d="M72 63q-6 14 13 16l23 3q12 1 19-8" fill="none" stroke="currentColor" stroke-width="10"/>
+ <path d="M72 63q-6 14 13 16l23 3q12 1 19-8" fill="none" stroke="var(--paper)" stroke-width="3"/>
+ <g transform="translate(103 48) rotate(0) scale(1)">
+ <path d="M-12 3l-9-4M-7-4l-7-10M1-6l1-12" fill="none" stroke="currentColor" stroke-width="2.4"/>
+ </g>
+ <path d="M92 96l-3 12m-8-17-12 9m31-2 5 11" fill="none" stroke="currentColor" stroke-width="2.4"/>
+</g>
+</svg>

@@ -15,7 +15,7 @@
  * swallowed by /ssl-checker/:domain. See scripts/generate-redirects.mjs.
  */
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import ToolIcon from '../../shell/ToolIcon.astro';
+import Illustration from '../../shell/Illustration.astro';
 import HelpArticle from '../../bridge/HelpArticle.jsx';
 import { TOOLS } from '../../tools/registry.mjs';
 import { extractHelpMarkdown, helpHeadings } from '../../lib/helpMarkdown.js';
@@ -73,12 +73,12 @@ const schema = [
         </nav>
       </div>
 
-      <div class="rt-tool-id rt-rise" style="--rt-i: 1">
-        <ToolIcon icon={tool.icon} size={30} />
-        <h1>{tool.title} help</h1>
+      <div class="rt-tool-id rt-rise">
+        <div>
+          <h1>{tool.title} help</h1>
+        </div>
+        <Illustration id={tool.id} eager />
       </div>
-
-      <p class="rt-rise" style="--rt-i: 2">Guidance from this tool's documentation.</p>
   </div>
 
   <div style={`--cat: var(--color-category-${tool.category}); --cat-fill: var(--color-category-fill-${tool.category})`}>

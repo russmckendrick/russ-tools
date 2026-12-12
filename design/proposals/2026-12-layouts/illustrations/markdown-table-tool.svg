@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 136" role="img" aria-label="Markdown Table Tool">
+<title>Markdown Table Tool</title>
+<style>svg{color:#22241e;--paper:#faf6ec;--print:#ef6435}@media(prefers-color-scheme:dark){svg{color:#f8f0da;--paper:#211f1a;--print:#fa7745}}</style>
+<defs>
+ <pattern id="hatch" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(32)"><path d="M0 0V4" stroke="currentColor" stroke-width="1.8"/></pattern>
+ <pattern id="dots" width="4" height="4" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".86" fill="currentColor"/></pattern>
+</defs>
+<circle cx="121" cy="55" r="45" fill="var(--print)" stroke="none" stroke-width="2.4"/><ellipse cx="102" cy="112" rx="77" ry="10" fill="url(#dots)" stroke="none" stroke-width="2.4"/>
+<g stroke-linecap="round" stroke-linejoin="round">
+ <path d="M20 42h12m-6 -6v12" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M165 21h8m-4 -4v8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M174 76h12m-6 -6v12" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="40" cy="18" r="1.8" fill="currentColor" stroke="none" stroke-width="2.4"/><circle cx="22" cy="84" r="1.6" fill="currentColor" stroke="none" stroke-width="2.4"/>
+ <g transform="translate(88 67) rotate(-6) scale(1)">
+ <g transform="rotate(0 0 0)">
+ <rect x="-45" y="-31" width="96" height="70" rx="4" fill="currentColor" stroke="currentColor" stroke-width="2.4"/>
+ <rect x="-48" y="-35" width="96" height="70" rx="4" fill="var(--paper)" stroke="currentColor" stroke-width="2.4"/>
+ <rect x="-48" y="-35" width="96" height="16" rx="2" fill="var(--print)" stroke="currentColor" stroke-width="2.4"/>
+ <path d="M-20-34v68M13-34v68M-48-2h96M-48 16h96" fill="none" stroke="currentColor" stroke-width="2.4"/>
+ <path d="M-42 -13v6" fill="none" stroke="currentColor" stroke-width="1.5"/>
+ <path d="M-38 -13v6" fill="none" stroke="currentColor" stroke-width="1.5"/>
+ <path d="M-34 -13v6" fill="none" stroke="currentColor" stroke-width="1.5"/>
+ <path d="M-30 -13v6" fill="none" stroke="currentColor" stroke-width="1.5"/>
+ <path d="M-12 7H3M-12 26H6M20 26h17" fill="none" stroke="currentColor" stroke-width="2.4"/>
+ </g>
+ </g>
+ <g transform="translate(144 70) rotate(28) scale(1.08)">
+ <path d="M-6-44h12v76L0 47l-6-15z" fill="var(--paper)" stroke="currentColor" stroke-width="2.4"/>
+ <path d="M-6-44h12v76L0 47l-6-15z" fill="url(#hatch)" stroke="currentColor" stroke-width="2.4"/>
+ <rect x="-6" y="-44" width="12" height="10" rx="1" fill="var(--print)" stroke="currentColor" stroke-width="2.4"/>
+ <rect x="-6" y="-30" width="8" height="60" rx="0" fill="var(--print)" stroke="currentColor" stroke-width="2.4"/>
+ <path d="M-6 31H6L0 47z" fill="var(--paper)" stroke="currentColor" stroke-width="2.4"/>
+ <path d="M-2 41h4l-2 6z" fill="currentColor" stroke="currentColor" stroke-width="2.4"/>
+ </g>
+</g>
+</svg>

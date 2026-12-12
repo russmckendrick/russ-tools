@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 136" role="img" aria-label="Microsoft &amp; Azure">
+<title>Microsoft &amp; Azure</title>
+<style>
+svg{color:#21231f;--paper:#faf6ec;--orange:#f26330;--edge:#21231f;--steel:#faf6ec}
+@media(prefers-color-scheme:dark){svg{color:#fff3dc;--paper:#211f1a;--orange:#ff7545;--edge:#fff3dc;--steel:#211f1a}}
+</style>
+<defs>
+ <pattern id="shade" width="4.2" height="4.2" patternUnits="userSpaceOnUse" patternTransform="rotate(31)"><path stroke="currentColor" stroke-width="2.2" d="M0 0v5"/></pattern>
+ <pattern id="grain" width="4" height="4" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".9" fill="currentColor"/></pattern>
+</defs>
+<ellipse cx="98" cy="116" rx="84" ry="8" fill="url(#grain)"/>
+<g stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">
+ <path d="M9 55h13m-6.5-6.5v13m158-23h13m-6.5-6.5v13M146 8v9m-4.5-4.5h9" stroke-width="2"/>
+ <path d="M47 23h107l8 7v81l-5 5H39l-5-6z" fill="currentColor"/>
+ <rect x="31" y="21" width="124" height="89" rx="4" fill="var(--paper)"/>
+ <path d="M32 38h122M37 27h7v5h-7zm105 0h7v5h-7z" fill="currentColor"/>
+ <path d="M50 27h86M50 31.5h86" stroke-width="1.7"/>
+ <path fill="var(--paper)" d="M38 44h110v59H38z"/>
+ <circle cx="114" cy="68" r="21" stroke="none" fill="var(--orange)"/>
+ <path d="M10 74q0-8 10-9c1-9 10-14 20-10q11-10 20 4 11-1 12 15Z" fill="var(--paper)"/>
+ <path d="M26 65q3-7 9-6m-22 21h14" stroke-width="1.7"/>
+ <path d="m53 103 14-23 8 8 24-41 36 56Z" fill="var(--paper)"/>
+ <path d="M53 103l14-23 7 8-10 15zm11 0 35-56-14 36-9 7-7 13z" fill="url(#shade)"/>
+ <path d="m99 47 37 56h-29L94 87l16 4-15-23z" fill="currentColor"/>
+ <path d="m99 47-16 24 13-9 5 9 1-8 12 10z" stroke="none" fill="var(--paper)"/>
+ <path d="m85 67 14-20 16 24" fill="none"/>
+ <path d="M52 103h96m-67-7h18" fill="none"/>
+ <path d="M122 90q0-7 10-9c1-11 13-19 25-12q5 3 6 8 15-2 17 13Z" fill="var(--paper)"/>
+ <path d="M140 77q3-7 11-5m-4 24h25m-9 5h15M65 54q4-1 7 4 3-6 9-6" fill="none" stroke-width="1.9"/>
+ <path d="M37 118v-8H22l10-12h-6l11-19 11 19h-6l10 12H37M16 118v-6H7l9-17 8 17h-8" fill="currentColor" stroke-width="2"/>
+ <path d="M37 88l-4 8h5l-9 11h7" fill="none" stroke="var(--paper)" stroke-width="1.6"/>
+ <path d="M8 118h51" stroke-width="2"/>
+</g>
+</svg>

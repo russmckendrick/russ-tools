@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 136" role="img" aria-label="DNS Zone File Linter">
+<title>DNS Zone File Linter</title>
+<style>svg{color:#22241e;--paper:#faf6ec;--print:#ef6435}@media(prefers-color-scheme:dark){svg{color:#f8f0da;--paper:#211f1a;--print:#fa7745}}</style>
+<defs>
+ <pattern id="hatch" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(32)"><path d="M0 0V4" stroke="currentColor" stroke-width="1.8"/></pattern>
+ <pattern id="dots" width="4" height="4" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".86" fill="currentColor"/></pattern>
+</defs>
+<circle cx="125" cy="55" r="45" fill="var(--print)" stroke="none" stroke-width="2.4"/><ellipse cx="102" cy="112" rx="77" ry="10" fill="url(#dots)" stroke="none" stroke-width="2.4"/>
+<g stroke-linecap="round" stroke-linejoin="round">
+ <path d="M20 42h12m-6 -6v12" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M165 21h8m-4 -4v8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M174 76h12m-6 -6v12" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="40" cy="18" r="1.8" fill="currentColor" stroke="none" stroke-width="2.4"/><circle cx="22" cy="84" r="1.6" fill="currentColor" stroke="none" stroke-width="2.4"/>
+ <g transform="translate(83 68) rotate(-8) scale(1)">
+ <path d="M-31-41h57v86h-57z" fill="url(#dots)" stroke="currentColor" stroke-width="2.4"/>
+ <g transform="translate(0 0) rotate(0) scale(1)">
+ <path d="M-31-42h47l15 15v69h-62z" fill="var(--paper)" stroke="currentColor" stroke-width="2.4"/>
+ <path d="M16-42v15h15" fill="url(#dots)" stroke="currentColor" stroke-width="2.4"/>
+ <g transform="translate(-21 -14)">
+ <path d="M0 0h40" fill="none" stroke="currentColor" stroke-width="1.8"/>
+ </g>
+ <g transform="translate(-21 -8)">
+ <path d="M0 0h40" fill="none" stroke="currentColor" stroke-width="1.8"/>
+ </g>
+ <g transform="translate(-21 -2)">
+ <path d="M0 0h30" fill="none" stroke="currentColor" stroke-width="1.8"/>
+ </g>
+ <g transform="translate(-21 4)">
+ <path d="M0 0h40" fill="none" stroke="currentColor" stroke-width="1.8"/>
+ </g>
+ <g transform="translate(-21 17)">
+ <path d="M0 0h30" fill="none" stroke="currentColor" stroke-width="1.8"/>
+ </g>
+ <g transform="translate(-21 23)">
+ <path d="M0 0h30" fill="none" stroke="currentColor" stroke-width="1.8"/>
+ </g>
+ </g>
+ <path d="M-21-30h23" fill="none" stroke="currentColor" stroke-width="4"/>
+ </g>
+ <g transform="translate(139 66) rotate(20) scale(1.05)">
+ <path d="M-6-44h12v76L0 47l-6-15z" fill="var(--paper)" stroke="currentColor" stroke-width="2.4"/>
+ <path d="M-6-44h12v76L0 47l-6-15z" fill="url(#hatch)" stroke="currentColor" stroke-width="2.4"/>
+ <rect x="-6" y="-44" width="12" height="10" rx="1" fill="var(--print)" stroke="currentColor" stroke-width="2.4"/>
+ <rect x="-6" y="-30" width="8" height="60" rx="0" fill="var(--print)" stroke="currentColor" stroke-width="2.4"/>
+ <path d="M-6 31H6L0 47z" fill="var(--paper)" stroke="currentColor" stroke-width="2.4"/>
+ <path d="M-2 41h4l-2 6z" fill="currentColor" stroke="currentColor" stroke-width="2.4"/>
+ </g>
+ <g transform="translate(107 92) rotate(0) scale(1.12)">
+ <g transform="rotate(0)">
+ <circle cx="0" cy="-13" r="5" fill="var(--print)" stroke="currentColor" stroke-width="1.4"/>
+ </g>
+ <g transform="rotate(36)">
+ <circle cx="0" cy="-13" r="5" fill="var(--print)" stroke="currentColor" stroke-width="1.4"/>
+ </g>
+ <g transform="rotate(72)">
+ <circle cx="0" cy="-13" r="5" fill="var(--print)" stroke="currentColor" stroke-width="1.4"/>
+ </g>
+ <g transform="rotate(108)">
+ <circle cx="0" cy="-13" r="5" fill="var(--print)" stroke="currentColor" stroke-width="1.4"/>
+ </g>
+ <g transform="rotate(144)">
+ <circle cx="0" cy="-13" r="5" fill="var(--print)" stroke="currentColor" stroke-width="1.4"/>
+ </g>
+ <g transform="rotate(180)">
+ <circle cx="0" cy="-13" r="5" fill="var(--print)" stroke="currentColor" stroke-width="1.4"/>
+ </g>
+ <g transform="rotate(216)">
+ <circle cx="0" cy="-13" r="5" fill="var(--print)" stroke="currentColor" stroke-width="1.4"/>
+ </g>
+ <g transform="rotate(252)">
+ <circle cx="0" cy="-13" r="5" fill="var(--print)" stroke="currentColor" stroke-width="1.4"/>
+ </g>
+ <g transform="rotate(288)">
+ <circle cx="0" cy="-13" r="5" fill="var(--print)" stroke="currentColor" stroke-width="1.4"/>
+ </g>
+ <g transform="rotate(324)">
+ <circle cx="0" cy="-13" r="5" fill="var(--print)" stroke="currentColor" stroke-width="1.4"/>
+ </g>
+ <circle cx="0" cy="0" r="14" fill="var(--print)" stroke="none" stroke-width="2.4"/>
+ <circle cx="0" cy="0" r="12" fill="var(--print)" stroke="currentColor" stroke-width="1.6"/>
+ <g transform="translate(0 0) rotate(0) scale(0.82)">
+ <path d="M-9 0l6 6 13-14" fill="none" stroke="currentColor" stroke-width="3.6"/>
+ </g>
+ </g>
+</g>
+</svg>

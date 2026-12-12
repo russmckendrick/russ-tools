@@ -1,4 +1,32 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
-  <rect width="24" height="24" rx="5" fill="#0b1f16"/>
-  <g transform="translate(1.815 1.815) scale(0.84)"><path fill="#ffffff" d="M5 20.75V10.25A6.75 6.75 0 0 1 11.75 3.5h7.5V7h-7.5A3.25 3.25 0 0 0 8.5 10.25v10.5z" /> <path fill="#6ee787" d="M10.25 16.853l2.25-3.897h4.5l2.25 3.897-2.25 3.897h-4.5z" /></g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <rect width="100%" height="100%" rx="26" fill="#faf6ec"/>
+  <g transform="translate(3 13.5)"
+    style="--steel:#faf6ec;--paper:#faf6ec;--edge:#262620;--orange:#ef6435">
+
+<g stroke="var(--edge)" stroke-linecap="round" stroke-linejoin="round" stroke-width="4.2">
+ <g id="spanner">
+ <g transform="rotate(24 95 40)">
+  <path d="M91 29C80 24 80 11 89 5v12l7 4 7-4V5c10 6 10 20-2 24l1 37q-6 11-12 0z" fill="var(--steel)"/>
+  <path d="M96 33v18" stroke-width="2"/>
+ </g>
+ </g>
+ <path d="M24 54C16 23 32 6 53 6c25 0 34 20 31 39-1 10 4 13 8 7 5-9 17-4 13 7-4 14-18 18-30 11 3 7 7 9 14 9 9-1 9 9 0 12-12 4-24-4-29-13 0 11-6 19-16 18-10-1-10-10-4-13 5-2 5-7 3-10C31 93 6 88 4 71 2 57 18 55 17 68c-1 6 9 4 7-14Z" fill="var(--orange)"/>
+</g>
+<g fill="#20211d" stroke="#20211d" stroke-linejoin="round" stroke-linecap="round">
+ <path d="M34 28q-7 9-3 25" fill="none" stroke="#fff4d9" stroke-width="3.4"/>
+ <path d="M44 23q6-7 12-4M65 18q5-1 8 4" stroke-width="3.5" fill="none"/>
+ <g id="eyes">
+ <g transform="rotate(-9 61 39)">
+  <ellipse cx="68" cy="39" rx="10" ry="15" fill="#fff7e6" stroke-width="3.3"/>
+  <ellipse cx="51" cy="39" rx="11" ry="15" fill="#fff7e6" stroke-width="3.3"/>
+  <ellipse cx="55" cy="40" rx="4.6" ry="8.3"/>
+  <ellipse cx="72" cy="40" rx="4.4" ry="8.3"/>
+ </g>
+ <circle cx="55" cy="36" r="1.7" stroke="none" fill="#fff7e6"/>
+ <circle cx="72" cy="34" r="1.7" stroke="none" fill="#fff7e6"/>
+ </g>
+ <path transform="rotate(-9 61 39)" d="M49 60q13 6 22-3-5 18-22 3Z" stroke-width="2.4"/>
+ <path d="M29 63q1 5-2 10M41 57l-4 3m8 1-4 3" stroke-width="2.6" fill="none"/>
+</g>
+</g>
 </svg>

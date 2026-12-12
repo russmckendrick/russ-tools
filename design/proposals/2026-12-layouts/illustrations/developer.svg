@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 136" role="img" aria-label="Developer">
+<title>Developer</title>
+<style>svg{color:#22241e;--paper:#faf6ec;--print:#ef6435}@media(prefers-color-scheme:dark){svg{color:#f8f0da;--paper:#211f1a;--print:#fa7745}}</style>
+<defs>
+ <pattern id="hatch" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(32)"><path d="M0 0V4" stroke="currentColor" stroke-width="1.8"/></pattern>
+ <pattern id="dots" width="4" height="4" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".86" fill="currentColor"/></pattern>
+</defs>
+<circle cx="121" cy="55" r="45" fill="var(--print)" stroke="none" stroke-width="2.4"/><ellipse cx="102" cy="112" rx="77" ry="10" fill="url(#dots)" stroke="none" stroke-width="2.4"/>
+<g stroke-linecap="round" stroke-linejoin="round">
+ <path d="M20 42h12m-6 -6v12" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M165 21h8m-4 -4v8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M174 76h12m-6 -6v12" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="40" cy="18" r="1.8" fill="currentColor" stroke="none" stroke-width="2.4"/><circle cx="22" cy="84" r="1.6" fill="currentColor" stroke="none" stroke-width="2.4"/>
+ <path d="M124 80c43-20 56 17 38 25q-10 4-29-7" fill="none" stroke="currentColor" stroke-width="6"/>
+ <path d="M124 80c43-20 56 17 38 25q-10 4-29-7" fill="none" stroke="var(--paper)" stroke-width="2"/>
+ <g transform="translate(95 57) rotate(0) scale(1.08)">
+ <g transform="translate(-44 -32)">
+ <path d="M0 0l15 -7.5h84l-15 7.5z" fill="var(--paper)" stroke="currentColor" stroke-width="2.4"/>
+ <path d="M84 0l15 -7.5v64l-15 7.5z" fill="var(--paper)" stroke="currentColor" stroke-width="2.4"/>
+ <path d="M84 0l15 -7.5v64l-15 7.5z" fill="url(#hatch)" stroke="currentColor" stroke-width="2.4"/>
+ <rect x="0" y="0" width="84" height="64" rx="1" fill="var(--paper)" stroke="currentColor" stroke-width="2.4"/>
+ </g>
+ <rect x="-37" y="-25" width="69" height="43" rx="5" fill="currentColor" stroke="currentColor" stroke-width="2.4"/>
+ <path d="M-33-11q0-8 7-8" fill="none" stroke="var(--paper)" stroke-width="1.6"/>
+ <rect x="-36" y="23" width="7" height="4" rx="0" fill="var(--print)" stroke="currentColor" stroke-width="2.4"/>
+ <path d="M7 25h25" fill="none" stroke="currentColor" stroke-width="3"/>
+ <path d="M-22 32v8h32v-8M-35 41h58v6h-58z" fill="var(--paper)" stroke="currentColor" stroke-width="2.4"/>
+ </g>
+ <path d="M78 44l-11 8 11 8m26-16 11 8-11 8M96 39l-10 26" fill="none" stroke="var(--paper)" stroke-width="3.5"/>
+ <g transform="translate(55 94) rotate(0) scale(1.04)">
+ <g transform="matrix(1 .04 -.55 .72 0 0)">
+ <rect x="0" y="4" width="76" height="30" rx="2" fill="currentColor" stroke="currentColor" stroke-width="2.4"/>
+ <rect x="0" y="0" width="76" height="30" rx="2" fill="var(--paper)" stroke="currentColor" stroke-width="2.4"/>
+ <g transform="translate(6 4) rotate(0) scale(1)">
+ <rect x="0" y="0" width="6" height="5" rx="1" fill="var(--paper)" stroke="currentColor" stroke-width="1.5"/>
+ <rect x="8" y="0" width="6" height="5" rx="1" fill="var(--paper)" stroke="currentColor" stroke-width="1.5"/>
+ <rect x="16" y="0" width="6" height="5" rx="1" fill="var(--paper)" stroke="currentColor" stroke-width="1.5"/>
+ <rect x="24" y="0" width="6" height="5" rx="1" fill="var(--paper)" stroke="currentColor" stroke-width="1.5"/>
+ <rect x="32" y="0" width="6" height="5" rx="1" fill="var(--paper)" stroke="currentColor" stroke-width="1.5"/>
+ <rect x="40" y="0" width="6" height="5" rx="1" fill="var(--paper)" stroke="currentColor" stroke-width="1.5"/>
+ <rect x="48" y="0" width="6" height="5" rx="1" fill="var(--paper)" stroke="currentColor" stroke-width="1.5"/>
+ <rect x="56" y="0" width="6" height="5" rx="1" fill="var(--paper)" stroke="currentColor" stroke-width="1.5"/>
+ <rect x="0" y="7" width="6" height="5" rx="1" fill="var(--paper)" stroke="currentColor" stroke-width="1.5"/>
+ <rect x="8" y="7" width="6" height="5" rx="1" fill="var(--paper)" stroke="currentColor" stroke-width="1.5"/>
+ <rect x="16" y="7" width="6" height="5" rx="1" fill="var(--paper)" stroke="currentColor" stroke-width="1.5"/>
+ <rect x="24" y="7" width="6" height="5" rx="1" fill="var(--paper)" stroke="currentColor" stroke-width="1.5"/>
+ <rect x="32" y="7" width="6" height="5" rx="1" fill="var(--paper)" stroke="currentColor" stroke-width="1.5"/>
+ <rect x="40" y="7" width="6" height="5" rx="1" fill="var(--paper)" stroke="currentColor" stroke-width="1.5"/>
+ <rect x="48" y="7" width="6" height="5" rx="1" fill="var(--paper)" stroke="currentColor" stroke-width="1.5"/>
+ <rect x="56" y="7" width="6" height="5" rx="1" fill="var(--paper)" stroke="currentColor" stroke-width="1.5"/>
+ <rect x="0" y="14" width="6" height="5" rx="1" fill="var(--paper)" stroke="currentColor" stroke-width="1.5"/>
+ <rect x="8" y="14" width="6" height="5" rx="1" fill="var(--paper)" stroke="currentColor" stroke-width="1.5"/>
+ <rect x="16" y="14" width="6" height="5" rx="1" fill="var(--paper)" stroke="currentColor" stroke-width="1.5"/>
+ <rect x="24" y="14" width="6" height="5" rx="1" fill="var(--paper)" stroke="currentColor" stroke-width="1.5"/>
+ <rect x="32" y="14" width="6" height="5" rx="1" fill="var(--paper)" stroke="currentColor" stroke-width="1.5"/>
+ <rect x="40" y="14" width="6" height="5" rx="1" fill="var(--paper)" stroke="currentColor" stroke-width="1.5"/>
+ <rect x="48" y="14" width="6" height="5" rx="1" fill="var(--paper)" stroke="currentColor" stroke-width="1.5"/>
+ <rect x="56" y="14" width="6" height="5" rx="1" fill="var(--paper)" stroke="currentColor" stroke-width="1.5"/>
+ </g>
+ <rect x="25" y="18" width="28" height="5" rx="1" fill="var(--print)" stroke="currentColor" stroke-width="1.5"/>
+ </g>
+ </g>
+ <ellipse cx="149" cy="108" rx="12" ry="7" fill="var(--paper)" stroke="currentColor" stroke-width="2.4"/>
+ <path d="M145 103l9 8" fill="none" stroke="currentColor" stroke-width="2.4"/>
+</g>
+</svg>

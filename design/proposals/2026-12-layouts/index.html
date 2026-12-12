@@ -1,0 +1,789 @@
+<!doctype html>
+<html lang="en-GB">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>russ.tools · Layout proposals</title>
+<style>
+body {margin:0;background:#e7e8ec;color:#25262c;font:14px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+#comparison {max-width:1480px;margin:auto;padding:0 20px 18px}
+header,nav {display:flex;gap:6px;align-items:center}
+header {justify-content:space-between;padding:14px 0;flex-wrap:wrap}
+nav {padding:4px;background:#d9dbe0;border-radius:11px}
+nav button {background:none;border:0;font:550 14px -apple-system,BlinkMacSystemFont,sans-serif;letter-spacing:-.18px;padding:9px 15px;border-radius:8px;color:#484951}
+nav button[aria-pressed=true]{background:white;color:#121316;box-shadow:0 1px 4px #0002}
+button,a,input[type=range] {cursor:pointer}
+header span {font-size:13px;font-weight:500;color:#51545c}
+#comparison #rt-explore {--height:calc(100dvh - 92px)}
+.concepts {box-shadow:0 2px 16px #0000000c;border-radius:12px}
+@media(max-width:700px){header span{display:none}header{justify-content:center;padding:8px 0}nav{gap:2px}nav button{padding:9px;font-size:13px}#comparison{padding:0 5px 4px}#comparison #rt-explore{--height:calc(100dvh - 63px)}}
+#comparison {display:flex;flex-direction:column;height:100dvh;box-sizing:border-box}
+#comparison #rt-explore {flex:1;min-height:0;container:frame / size;--height:100cqh}
+#comparison #rt-explore .desk .rail {height:100cqh}
+@media(max-width:1050px){header span{display:none}}
+@media(max-width:640px){header{gap:5px}nav button{padding:9px 10px}}
+#identity {display:flex;gap:14px;align-items:center;font-size:13px}
+#identity a {color:#3e4147;text-underline-offset:3px}
+#identity select {border:1px solid #c6c9d0;border-radius:7px;background:#f8f8fa;color:#26282c;font:inherit;padding:7px}
+#identity[hidden]{display:none}
+@media(max-width:1090px){header{justify-content:center;gap:7px 16px}#identity{order:3}}
+@media(max-width:655px){nav{padding:2px}nav button{font-size:12px;padding:7px 9px}#identity select{padding:5px}#identity{font-size:12px}}
+</style>
+<div id="comparison">
+<header><div id="identity"><select aria-label="Field Guide logo"><option value="logo">Octopus</option><option value="wordmark">Lettering</option></select><a href="illustrations.html" target="_blank">SVG gallery ↗</a></div><nav aria-label="Layout"><button>Directory</button><button>Field Guide</button><button>Patchbay</button></nav><nav aria-label="Screen"><button>Catalogue</button><button>Subnet Calculator</button><button>Base64</button></nav></header>
+<script>
+{
+ const icons={"network":"<rect x=\"16\" y=\"16\" width=\"6\" height=\"6\" rx=\"1\"/><rect x=\"2\" y=\"16\" width=\"6\" height=\"6\" rx=\"1\"/><rect x=\"9\" y=\"2\" width=\"6\" height=\"6\" rx=\"1\"/><path d=\"M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3\"/><path d=\"M12 12V8\"/>","globe":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20\"/><path d=\"M2 12h20\"/>","combine":"<path d=\"M10 18H5a3 3 0 0 1-3-3v-1\"/><path d=\"M14 2a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2\"/><path d=\"M20 2a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2\"/><path d=\"m7 21 3-3-3-3\"/><rect x=\"14\" y=\"14\" width=\"8\" height=\"8\" rx=\"2\"/><rect x=\"2\" y=\"2\" width=\"8\" height=\"8\" rx=\"2\"/>","route":"<circle cx=\"6\" cy=\"19\" r=\"3\"/><path d=\"M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15\"/><circle cx=\"18\" cy=\"5\" r=\"3\"/>","mail-check":"<path d=\"M22 13V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v12c0 1.1.9 2 2 2h8\"/><path d=\"m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7\"/><path d=\"m16 19 2 2 4-4\"/>","id-card":"<path d=\"M16 10h2\"/><path d=\"M16 14h2\"/><path d=\"M6.17 15a3 3 0 0 1 5.66 0\"/><circle cx=\"9\" cy=\"11\" r=\"2\"/><rect x=\"2\" y=\"5\" width=\"20\" height=\"14\" rx=\"2\"/>","file-diff":"<path d=\"M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z\"/><path d=\"M9 10h6\"/><path d=\"M12 13V7\"/><path d=\"M9 17h6\"/>","binary":"<rect x=\"14\" y=\"14\" width=\"4\" height=\"6\" rx=\"2\"/><rect x=\"6\" y=\"4\" width=\"4\" height=\"6\" rx=\"2\"/><path d=\"M6 20h4\"/><path d=\"M14 10h4\"/><path d=\"M6 14h2v6\"/><path d=\"M14 4h2v6\"/>","diff":"<path d=\"M12 3v14\"/><path d=\"M5 10h14\"/><path d=\"M5 21h14\"/>","arrow-right-left":"<path d=\"m16 3 4 4-4 4\"/><path d=\"M20 7H4\"/><path d=\"m8 21-4-4 4-4\"/><path d=\"M4 17h16\"/>","regex":"<path d=\"M17 3v10\"/><path d=\"m12.67 5.5 8.66 5\"/><path d=\"m12.67 10.5 8.66-5\"/><path d=\"M9 17a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v2a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2v-2z\"/>","link":"<path d=\"M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71\"/><path d=\"M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71\"/>","hourglass":"<path d=\"M5 22h14\"/><path d=\"M5 2h14\"/><path d=\"M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22\"/><path d=\"M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2\"/>","dices":"<rect width=\"12\" height=\"12\" x=\"2\" y=\"10\" rx=\"2\" ry=\"2\"/><path d=\"m17.92 14 3.5-3.5a2.24 2.24 0 0 0 0-3l-5-4.92a2.24 2.24 0 0 0-3 0L10 6\"/><path d=\"M6 18h.01\"/><path d=\"M10 14h.01\"/><path d=\"M15 6h.01\"/><path d=\"M18 9h.01\"/>","hash":"<line x1=\"4\" x2=\"20\" y1=\"9\" y2=\"9\"/><line x1=\"4\" x2=\"20\" y1=\"15\" y2=\"15\"/><line x1=\"10\" x2=\"8\" y1=\"3\" y2=\"21\"/><line x1=\"16\" x2=\"14\" y1=\"3\" y2=\"21\"/>","calendar-clock":"<path d=\"M16 14v2.2l1.6 1\"/><path d=\"M16 2v4\"/><path d=\"M21 7.5V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3.5\"/><path d=\"M3 10h5\"/><path d=\"M8 2v4\"/><circle cx=\"16\" cy=\"16\" r=\"6\"/>","table":"<path d=\"M12 3v18\"/><rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\"/><path d=\"M3 9h18\"/><path d=\"M3 15h18\"/>","shield-check":"<path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\"/><path d=\"m9 12 2 2 4-4\"/>","braces":"<path d=\"M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5c0 1.1.9 2 2 2h1\"/><path d=\"M16 21h1a2 2 0 0 0 2-2v-5c0-1.1.9-2 2-2a2 2 0 0 1-2-2V5a2 2 0 0 0-2-2h-1\"/>","key-round":"<path d=\"M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z\"/><circle cx=\"16.5\" cy=\"7.5\" r=\".5\" fill=\"currentColor\"/>","file-badge":"<path d=\"M12 22h6a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v3.072\"/><path d=\"M14 2v4a2 2 0 0 0 2 2h4\"/><path d=\"m6.69 16.479 1.29 4.88a.5.5 0 0 1-.698.591l-1.843-.849a1 1 0 0 0-.88.001l-1.846.85a.5.5 0 0 1-.693-.593l1.29-4.88\"/><circle cx=\"5\" cy=\"14\" r=\"3\"/>","list-checks":"<path d=\"m3 17 2 2 4-4\"/><path d=\"m3 7 2 2 4-4\"/><path d=\"M13 6h8\"/><path d=\"M13 12h8\"/><path d=\"M13 18h8\"/>","code-xml":"<path d=\"m18 16 4-4-4-4\"/><path d=\"m6 8-4 4 4 4\"/><path d=\"m14.5 4-5 16\"/>","globe-lock":"<path d=\"M15.686 15A14.5 14.5 0 0 1 12 22a14.5 14.5 0 0 1 0-20 10 10 0 1 0 9.542 13\"/><path d=\"M2 12h8.5\"/><path d=\"M20 6V4a2 2 0 1 0-4 0v2\"/><rect width=\"8\" height=\"5\" x=\"14\" y=\"6\" rx=\"1\"/>","search-code":"<path d=\"m13 13.5 2-2.5-2-2.5\"/><path d=\"m21 21-4.3-4.3\"/><path d=\"M9 8.5 7 11l2 2.5\"/><circle cx=\"11\" cy=\"11\" r=\"8\"/>","tag":"<path d=\"M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z\"/><circle cx=\"7.5\" cy=\"7.5\" r=\".5\" fill=\"currentColor\"/>","shield-user":"<path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\"/><path d=\"M6.376 18.91a6 6 0 0 1 11.249.003\"/><circle cx=\"12\" cy=\"11\" r=\"4\"/>","map-pinned":"<path d=\"M18 8c0 3.613-3.869 7.429-5.393 8.795a1 1 0 0 1-1.214 0C9.87 15.429 6 11.613 6 8a6 6 0 0 1 12 0\"/><circle cx=\"12\" cy=\"8\" r=\"2\"/><path d=\"M8.714 14h-3.71a1 1 0 0 0-.948.683l-2.004 6A1 1 0 0 0 3 22h18a1 1 0 0 0 .948-1.316l-2-6a1 1 0 0 0-.949-.684h-3.712\"/>","tags":"<path d=\"M13.172 2a2 2 0 0 1 1.414.586l6.71 6.71a2.4 2.4 0 0 1 0 3.408l-4.592 4.592a2.4 2.4 0 0 1-3.408 0l-6.71-6.71A2 2 0 0 1 6 9.172V3a1 1 0 0 1 1-1z\"/><path d=\"M2 7v6.172a2 2 0 0 0 .586 1.414l6.71 6.71a2.4 2.4 0 0 0 3.191.193\"/><circle cx=\"10.5\" cy=\"6.5\" r=\".5\" fill=\"currentColor\"/>","megaphone":"<path d=\"M11 6a13 13 0 0 0 8.4-2.8A1 1 0 0 1 21 4v12a1 1 0 0 1-1.6.8A13 13 0 0 0 11 14H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z\"/><path d=\"M6 14a12 12 0 0 0 2.4 7.2 2 2 0 0 0 3.2-2.4A8 8 0 0 1 10 14\"/><path d=\"M8 6v8\"/>","file-lock-2":"<path d=\"M4 22h14a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v1\"/><path d=\"M14 2v4a2 2 0 0 0 2 2h4\"/><rect width=\"8\" height=\"5\" x=\"2\" y=\"13\" rx=\"1\"/><path d=\"M8 13v-2a2 2 0 1 0-4 0v2\"/>","scan-text":"<path d=\"M3 7V5a2 2 0 0 1 2-2h2\"/><path d=\"M17 3h2a2 2 0 0 1 2 2v2\"/><path d=\"M21 17v2a2 2 0 0 1-2 2h-2\"/><path d=\"M7 21H5a2 2 0 0 1-2-2v-2\"/><path d=\"M7 8h8\"/><path d=\"M7 12h10\"/><path d=\"M7 16h6\"/>","receipt-text":"<path d=\"M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z\"/><path d=\"M14 8H8\"/><path d=\"M16 12H8\"/><path d=\"M13 16H8\"/>","layout-grid":"<rect width=\"7\" height=\"7\" x=\"3\" y=\"3\" rx=\"1\"/><rect width=\"7\" height=\"7\" x=\"14\" y=\"3\" rx=\"1\"/><rect width=\"7\" height=\"7\" x=\"14\" y=\"14\" rx=\"1\"/><rect width=\"7\" height=\"7\" x=\"3\" y=\"14\" rx=\"1\"/>","building-2":"<path d=\"M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z\"/><path d=\"M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2\"/><path d=\"M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2\"/><path d=\"M10 6h4\"/><path d=\"M10 10h4\"/><path d=\"M10 14h4\"/><path d=\"M10 18h4\"/>","moon":"<path d=\"M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401\"/>","sun":"<circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v2\"/><path d=\"M12 20v2\"/><path d=\"m4.93 4.93 1.41 1.41\"/><path d=\"m17.66 17.66 1.41 1.41\"/><path d=\"M2 12h2\"/><path d=\"M20 12h2\"/><path d=\"m6.34 17.66-1.41 1.41\"/><path d=\"m19.07 4.93-1.41 1.41\"/>","x":"<path d=\"M18 6 6 18\"/><path d=\"m6 6 12 12\"/>","arrow-right":"<path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/>","arrow-up-right":"<path d=\"M7 7h10v10\"/><path d=\"M7 17 17 7\"/>","corner-down-left":"<path d=\"M20 4v7a4 4 0 0 1-4 4H4\"/><path d=\"m9 10-5 5 5 5\"/>","history":"<path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\"/><path d=\"M3 3v5h5\"/><path d=\"M12 7v5l4 2\"/>","pin":"<path d=\"M12 17v5\"/><path d=\"M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z\"/>","bookmark":"<path d=\"m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z\"/>","menu":"<path d=\"M4 12h16\"/><path d=\"M4 18h16\"/><path d=\"M4 6h16\"/>","list":"<path d=\"M3 12h.01\"/><path d=\"M3 18h.01\"/><path d=\"M3 6h.01\"/><path d=\"M8 12h13\"/><path d=\"M8 18h13\"/><path d=\"M8 6h13\"/>","search":"<path d=\"m21 21-4.34-4.34\"/><circle cx=\"11\" cy=\"11\" r=\"8\"/>","notebook-pen":"<path d=\"M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4\"/><path d=\"M2 6h4\"/><path d=\"M2 10h4\"/><path d=\"M2 14h4\"/><path d=\"M2 18h4\"/><path d=\"M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z\"/>","copy":"<rect width=\"14\" height=\"14\" x=\"8\" y=\"8\" rx=\"2\" ry=\"2\"/><path d=\"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2\"/>","check":"<path d=\"M20 6 9 17l-5-5\"/>","arrow-left":"<path d=\"m12 19-7-7 7-7\"/><path d=\"M19 12H5\"/>","cloud":"<path d=\"M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z\"/>"}
+ globalThis.lucide={createIcons(){
+  for(const i of document.querySelectorAll('i[data-lucide]')){
+   const name=i.dataset.lucide
+   i.outerHTML=`<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">${icons[name]||''}</svg>`
+  }
+ }}
+}
+</script>
+<div id="rt-explore">
+  <div class="concepts" aria-label="russ.tools designs">
+    <section data-variant="Directory" aria-label="Directory" class="desk" data-mode="light"></section>
+    <section data-variant="Field Guide" aria-label="Field Guide" class="book" data-mode="light" hidden></section>
+    <section data-variant="Patchbay" aria-label="Patchbay" class="rack" data-mode="dark" hidden></section>
+  </div>
+</div>
+<style>
+#rt-explore {
+  --mono: "SFMono-Regular", Menlo, Consolas, monospace;
+  --sans: -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+  --serif: Georgia,"Times New Roman",serif;
+  --height: 686px;
+}
+#rt-explore [data-variant] {
+  container: product / inline-size;
+  color:var(--ink);
+  font:14px/1.38 var(--sans);
+  background:var(--paper);
+  position:relative;
+  isolation:isolate;
+  text-align:left;
+  overflow:auto;
+  scrollbar-width:thin;
+  scrollbar-color:var(--rule) transparent;
+  height:var(--height);
+  overscroll-behavior:contain;
+  border-radius:12px;
+  box-shadow:inset 0 0 0 1px var(--rule);
+}
+#rt-explore [data-mode=light]{color-scheme:light}
+#rt-explore [data-mode=dark]{color-scheme:dark}
+#rt-explore [data-variant] * {box-sizing:border-box}
+#rt-explore [hidden] {display:none!important}
+#rt-explore :is(h1,h2,h3,p,button,input,textarea,select) {margin:0;letter-spacing:normal;color:inherit}
+#rt-explore :is(input,textarea,select,button,a) {font:inherit;border:none;background:none;box-shadow:none;min-width:0;padding:0;min-height:0;width:auto;height:auto;border-radius:0}
+#rt-explore :is(button,a){display:inline-flex;align-items:center;justify-content:center;gap:8px;text-align:inherit;text-decoration:none;white-space:normal;line-height:1.3}
+#rt-explore svg {flex:none;width:18px;height:18px;stroke-width:1.8}
+#rt-explore .row {display:flex;align-items:center;gap:10px}
+#rt-explore .grow {flex:1;min-width:0}
+#rt-explore .logo {font-size:23px;font-weight:730;letter-spacing:-1.05px;gap:9px}
+#rt-explore .logo img {width:30px;display:block}
+#rt-explore .switch {width:36px;height:36px;border-radius:50%}
+#rt-explore .switch:hover,#rt-explore .back:hover {background:var(--wash)}
+#rt-explore .search {border:1px solid var(--rule);display:flex;align-items:center;gap:12px;background:var(--field);padding:0 14px;height:47px;color:var(--dim);border-radius:11px}
+#rt-explore .search:focus-within {border-color:var(--accent);box-shadow:0 0 0 3px var(--wash)}
+#rt-explore .search input {color:var(--ink);font-size:15px;flex:1;height:100%;outline-offset:3px}
+#rt-explore input::placeholder {color:var(--dim);opacity:1}
+#rt-explore .search kbd {font:13px var(--mono);color:var(--dim);background:none;border:1px solid var(--rule);border-radius:5px;padding:2px 7px}
+#rt-explore .clear {width:26px;height:32px}
+#rt-explore h1 {font:680 28px/1.16 var(--sans);letter-spacing:-1px}
+#rt-explore h2 {font:650 17px/1.25 var(--sans);letter-spacing:-.35px}
+#rt-explore .muted {color:var(--dim)}
+#rt-explore .pin {width:32px;flex:none;height:34px;color:var(--dim);opacity:.65;border-radius:7px}
+#rt-explore .pin svg {width:16px;height:16px}
+#rt-explore .pin.on {color:var(--accent);opacity:1}
+#rt-explore .pin.on svg {fill:currentColor}
+#rt-explore .pin:hover {background:var(--wash);opacity:1}
+#rt-explore .back {padding:8px 10px;font-size:13px;border-radius:6px}
+#rt-explore .empty {padding:40px 0;color:var(--dim);text-align:center}
+#rt-explore .desk {--paper:light-dark(#fff,#181b22);--field:light-dark(#fff,#222731);--rail:light-dark(#f5f7fb,#101319);--rule:light-dark(#e2e6ed,#333a48);--ink:light-dark(#161d2b,#eff4fc);--dim:light-dark(#616d81,#abb6c7);--accent:light-dark(#325bd5,#94afff);--wash:light-dark(#e6edff,#23355b);--round:13px}
+#rt-explore .layout {display:grid;grid-template-columns:clamp(185px,22cqw,244px) minmax(0,1fr);min-height:100%}
+#rt-explore .rail {background:var(--rail);border-right:1px solid var(--rule);padding:22px 13px;position:sticky;top:0;height:var(--height);display:flex;flex-direction:column;overflow:auto;gap:24px}
+#rt-explore .rail .logo {align-self:start;margin:1px 10px 8px}
+#rt-explore .navset {display:grid;gap:3px}
+#rt-explore .rail .navset button {font-size:14px;justify-content:flex-start;padding:10px 12px;border-radius:8px;gap:11px;color:var(--dim);font-weight:500}
+#rt-explore .rail .navset button:is(:hover,.active) {color:var(--accent);background:var(--wash)}
+#rt-explore .rail .navset button.active {font-weight:630}
+#rt-explore .rail h2 {font:600 12px var(--sans);color:var(--dim);margin:0 12px 9px;letter-spacing:.2px}
+#rt-explore .rail .navset .quick {color:var(--ink);font-size:13px}
+#rt-explore .rail .appearance {font-size:13px;color:var(--dim);justify-content:start;padding:10px 12px;margin-top:auto}
+#rt-explore .workspace {width:100%;max-width:1060px;margin:auto;padding:24px clamp(22px,3.6cqw,62px) 38px;align-self:start;margin-top:0}
+#rt-explore .desk .search {box-shadow:0 2px 5px #20355908;border-color:light-dark(#cfd6e1,#454e61)}
+#rt-explore .desk .recent {margin:27px 0 32px}
+#rt-explore .recent-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:13px}
+#rt-explore .recent-grid button {display:grid;grid-template-columns:1fr auto;gap:13px 2px;align-items:start;background:var(--soft);padding:16px;border-radius:var(--round);font-weight:620;letter-spacing:-.28px;position:relative;transition:transform .16s}
+#rt-explore .recent-grid button:hover {transform:translateY(-2px)}
+#rt-explore .recent-grid button>svg {color:var(--hue);width:16px}
+#rt-explore .recent-grid strong {grid-column:1/-1;font-size:15px;font-weight:630}
+#rt-explore .network {--hue:light-dark(#295fc8,#9fbaff);--soft:light-dark(#eaf1ff,#212f4b);--cap:#b8cafa}
+#rt-explore .developer {--hue:light-dark(#7940ad,#d5acff);--soft:light-dark(#f3edff,#35284c);--cap:#cdb2f3}
+#rt-explore .security {--hue:light-dark(#a3560d,#ffc887);--soft:light-dark(#fff1db,#47331d);--cap:#ffaf79}
+#rt-explore .cloud {--hue:light-dark(#08775f,#92e5ce);--soft:light-dark(#dff6ef,#183931);--cap:#9fdbc4}
+#rt-explore .content {--hue:light-dark(#a23569,#ffadde);--soft:light-dark(#ffebf3,#472438);--cap:#ffadcb}
+#rt-explore .badge {border-radius:9px;display:inline-grid;place-items:center;width:35px;height:35px;color:var(--hue);background:var(--soft);flex:none}
+#rt-explore .recent-grid .badge {color:var(--hue);background:var(--field);width:40px;height:40px;box-shadow:0 2px 3px #19274f0d;border-radius:12px}
+#rt-explore .recent-grid .badge svg {width:23px;height:23px}
+#rt-explore .desk .heading {margin:27px 0 15px}
+#rt-explore .recent+.heading {margin-top:0}
+#rt-explore .heading .modes {display:flex;padding:3px;background:var(--rail);border-radius:9px;border:1px solid var(--rule)}
+#rt-explore .modes button {border-radius:6px;color:var(--dim);width:34px;height:26px}
+#rt-explore .modes .active {background:var(--field);box-shadow:0 1px 5px #19274f22;color:var(--ink)}
+#rt-explore .modes svg {width:16px}
+#rt-explore .desk .group h2 {font-size:13px;letter-spacing:.05px;color:var(--dim);margin:19px 0 3px;padding-bottom:10px;border-bottom:1px solid var(--rule)}
+#rt-explore .desk .item {display:flex;align-items:center;gap:4px;border-bottom:1px solid var(--rule)}
+#rt-explore .desk .item:hover {background:var(--rail)}
+#rt-explore .desk .open {justify-content:start;gap:13px;padding:12px 0;font-size:15px;font-weight:600;letter-spacing:-.23px}
+#rt-explore .desk .open small {font-size:13px;font-weight:400;letter-spacing:normal;display:block;margin-top:3px;color:var(--dim)}
+#rt-explore .compact .items {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:18px}
+#rt-explore .compact .open small {display:none}
+#rt-explore .mobile {display:none}
+#rt-explore .book {--paper:light-dark(#faf6ec,#211f1a);--field:light-dark(#fffcf5,#302d27);--ink:light-dark(#262620,#fff8e6);--rule:light-dark(#cdc6b6,#595449);--dim:light-dark(#696355,#c4bda9);--accent:light-dark(#b94019,#ff9365);--wash:light-dark(#f4e3d2,#483023);--round:4px;--art:light-dark(#21251f,#f1e7ce);--print:#ef6435}
+#rt-explore .paper {margin:auto;max-width:1280px;padding:0 5.3cqw 45px}
+#rt-explore .mast {display:flex;align-items:center;justify-content:space-between;border-bottom:1.5px solid currentColor;padding:15px 0 13px;gap:8px}
+#rt-explore .book .logo {font:italic bold 30px/1 var(--serif);letter-spacing:-1.6px}
+#rt-explore .book .logo img {width:28px}
+#rt-explore .mast .row {gap:20px}
+#rt-explore .book .mast button:not(.logo) {font-size:14px;font-weight:550}
+#rt-explore .book .mast .active {color:var(--accent)}
+#rt-explore .mast .switch {border:1px solid var(--rule)}
+#rt-explore .illustrated {display:grid;grid-template-columns:57% 43%;align-items:center;min-height:244px}
+#rt-explore .book h1 {font:normal clamp(45px,7.6cqw,86px)/1.03 var(--serif);letter-spacing:-.06em}
+#rt-explore .book h1 em {color:var(--accent);font-weight:normal}
+#rt-explore .illustrated h1 {margin:0 0 24px}
+#rt-explore .heroart {width:100%;height:auto;max-height:285px;stroke-width:initial;display:block;color:var(--art)}
+#rt-explore .book .search {border-color:var(--ink);border-radius:5px;height:53px;box-shadow:0 3px 0 var(--ink);padding:0 6px 0 15px;gap:10px}
+#rt-explore .book .search input {font-size:16px}
+#rt-explore .book .enter {background:var(--print);color:#211e18;height:38px;width:45px;border-radius:3px}
+#rt-explore .book .enter:hover {background:#ff8456}
+#rt-explore .shelf {display:flex;gap:12px;align-items:center;border-block:1px solid var(--ink);padding:12px 0;flex-wrap:wrap}
+#rt-explore .shelf>span {display:flex;align-items:center;gap:6px;color:var(--accent);font:550 12px var(--mono);text-transform:uppercase;letter-spacing:.08em;margin-right:5px}
+#rt-explore .shelf button {font:550 14px var(--sans);gap:7px;border-left:1px solid var(--rule);padding:3px 0 3px 16px}
+#rt-explore .shelf svg {width:16px;height:16px}
+#rt-explore .book :is(.open,.shelf button):hover {color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+#rt-explore .columns {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:31px 4cqw;margin-top:26px}
+#rt-explore .book .group h2 {display:flex;align-items:center;gap:10px;font:normal clamp(22px,3cqw,33px)/1.2 var(--serif);letter-spacing:-.045em;padding-bottom:11px;border-bottom:1px solid var(--ink)}
+#rt-explore .book .group h2 svg {color:var(--accent);width:24px;height:24px}
+#rt-explore .book .group .item {display:flex;align-items:center;border-bottom:1px solid var(--rule)}
+#rt-explore .book .group .open {justify-content:start;font-size:14px;font-weight:480;padding:12px 0;letter-spacing:-.15px}
+#rt-explore .book .pin {width:26px}
+#rt-explore .book .pin:not(.on) {opacity:.5}
+#rt-explore .book .pin svg {width:14px;height:14px}
+#rt-explore .book .heading {margin:25px 0 0}
+#rt-explore .book .heading h2 {font:normal 27px var(--serif);letter-spacing:-1px}
+</style>
+<style>
+#rt-explore .rack {--paper:light-dark(#e3e1d9,#292b2e);--field:light-dark(#f5f3ea,#17181a);--ink:light-dark(#222326,#f4f2e8);--rule:light-dark(#b9b6af,#484a4b);--dim:light-dark(#595959,#babbbd);--accent:light-dark(#91370c,#ff9763);--wash:light-dark(#d1cfc9,#404043);--round:9px;--led:#c9ff91;--lcd:#151c18;--lift:5px;background-image:linear-gradient(113deg,#ffffff0b,transparent 43%,#0000000d),repeating-linear-gradient(0deg,#00000005 0 1px,transparent 1px 3px)}
+#rt-explore .panel {max-width:1220px;margin:auto;padding:23px 3.9cqw 44px;position:relative}
+#rt-explore .machine {display:flex;align-items:center;gap:18px;margin-bottom:23px}
+#rt-explore .machine .logo {font:italic 950 31px/.94 Arial,sans-serif;letter-spacing:-2px;transform:scaleX(1.17);transform-origin:left;margin-right:25px;gap:10px}
+#rt-explore .machine .logo img {width:27px;transform:scaleX(.86)}
+#rt-explore .vent {height:23px;flex:1;background:repeating-linear-gradient(108deg,transparent 0 5px,light-dark(#999892,#111214) 5px 8px,transparent 8px 9px);filter:drop-shadow(0 1px 0 #ffffff30)}
+#rt-explore .bolt {width:13px;height:13px;border-radius:50%;background:linear-gradient(45deg,#6f6f70 43%,#29292a 44% 53%,#a0a0a1 54%,#626262);box-shadow:0 0 0 2px #0005,0 1px 2px 1px #fff6;flex:none}
+#rt-explore .machine .switch {border:1px solid var(--rule);box-shadow:0 2px 0 #0005;background:var(--paper);width:32px;height:32px}
+#rt-explore .rack .console {display:flex;gap:10px;background:#101113;border-radius:14px;box-shadow:0 1px 1px #fff4,inset 0 2px 4px #0009;padding:9px}
+#rt-explore .rack .search {flex:1;min-width:0;height:68px;background:repeating-linear-gradient(0deg,#0001 0 1px,transparent 1px 3px),linear-gradient(155deg,#28392d,var(--lcd));box-shadow:inset 0 3px 8px #0008;color:var(--led);border:1px solid #444f41;padding:0 22px;border-radius:7px}
+#rt-explore .rack .search input {font:500 18px var(--mono);letter-spacing:-.6px;color:var(--led);caret-color:var(--led)}
+#rt-explore .rack .search input::placeholder {color:#c6efa7}
+#rt-explore .rack .enter,#rt-explore .rack .action {font:700 14px var(--mono);color:#271c16;background:linear-gradient(#ff9465,#fa7138);border-radius:8px;box-shadow:0 4px 0 #a6401b,inset 0 1px 1px #ffdbc4;align-self:stretch;padding:0 21px;margin-bottom:5px}
+#rt-explore .rack .enter svg {width:21px;height:21px}
+#rt-explore .banks {display:flex;gap:8px;flex-wrap:wrap;margin:22px 0}
+#rt-explore .banks button,#rt-explore .rack .back,#rt-explore .rack .mode,#rt-explore .step {flex:auto;background:linear-gradient(light-dark(#f8f7f0,#4a4c4e),light-dark(#d4d3cb,#3b3e42));border-radius:6px;box-shadow:0 2px 0 #131516,0 3px 4px #0004,inset 0 1px 0 #ffffff4d;font:550 12px var(--mono);letter-spacing:-.35px;padding:10px 8px;border:1px solid #12121244}
+#rt-explore .banks button::before {content:"";background:#212225;box-shadow:0 1px 0 #fff3,inset 0 1px 3px #0004;border-radius:5px;width:7px;height:7px}
+#rt-explore .banks .active::before {background:var(--led);box-shadow:0 0 6px #bfff6da6}
+#rt-explore .banks .active,#rt-explore .rack .mode.active {background:#202124;color:#f6f6ed;box-shadow:inset 0 2px 4px #0006,0 1px #fff3}
+#rt-explore .pads {background:#141416;border-radius:15px;padding:10px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;box-shadow:inset 0 3px 4px #0006,0 1px 1px #fff4}
+#rt-explore .pads .item {position:relative;color:#222328;background:linear-gradient(130deg,#fff3,transparent 60%,#00000009),var(--cap);border-radius:9px;box-shadow:inset 0 2px 1px #ffffff7d,inset -2px -1px 2px #0001,0 var(--lift) 0 color-mix(in srgb,var(--cap) 69%,#151515),0 7px 3px #0008;margin-bottom:var(--lift);transition:transform .12s,filter .12s;display:grid}
+#rt-explore .pads .item:hover {filter:brightness(1.07)}
+#rt-explore .pads .item:has(.open:active),#rt-explore .rack .enter:active {transform:translateY(3px);box-shadow:inset 0 1px 1px #fffa,0 2px 0 #0003}
+#rt-explore .pads .open {padding:15px;gap:14px;min-height:110px;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;font:670 15px/1.15 var(--sans);letter-spacing:-.45px;text-wrap:balance}
+#rt-explore .pads .open svg {width:25px;height:25px;stroke-width:1.85}
+#rt-explore .pads .pin {position:absolute;right:3px;top:5px;color:inherit;opacity:.52;width:34px}
+#rt-explore .pads .pin.on {opacity:1}
+#rt-explore .pads .pin:hover {background:#0001}
+#rt-explore .rack .empty {color:#e2e2e2;grid-column:1/-1}
+#rt-explore .tool {max-width:930px;margin:auto}
+#rt-explore .toolnav {margin:0 0 18px;justify-content:space-between}
+#rt-explore .book .toolnav {margin:17px 0 12px}
+#rt-explore .toolnav .back {flex:none}
+#rt-explore .toolnav .pin {width:auto;padding:0 8px;opacity:1;font-size:13px}
+#rt-explore .tool h1 {margin:0 0 25px;display:flex;align-items:center;gap:12px}
+#rt-explore .book .tool h1 {font-size:clamp(34px,5.9cqw,62px);margin-bottom:26px}
+#rt-explore .rack h1 {font:750 28px/1.1 var(--sans);letter-spacing:-1.3px}
+#rt-explore .tool .action {background:light-dark(#325bd5,#99b8ff);color:var(--paper);font-weight:600;font-size:14px;padding:12px 17px;border-radius:9px;min-height:44px}
+#rt-explore .book .tool .action {background:var(--print);color:#211610;box-shadow:0 2px 0 var(--ink);border-radius:4px;border:1px solid var(--ink)}
+#rt-explore .tool .action:hover {filter:brightness(1.1)}
+#rt-explore .tool p {margin-bottom:20px;line-height:1.6}
+#rt-explore .fields {display:flex;align-items:end;gap:12px;flex-wrap:wrap}
+#rt-explore .fields label {display:grid;gap:7px;font-size:13px;font-weight:550;flex:1 1 200px}
+#rt-explore .tool :is(input[type=text],textarea) {padding:11px 13px;width:100%;border:1px solid var(--rule);background:var(--field);border-radius:min(8px,var(--round));font:16px/1.4 var(--mono);min-height:44px}
+#rt-explore .tool textarea {resize:vertical;min-height:132px}
+#rt-explore .rack .tool .action {background:linear-gradient(#ff9465,#fa7138);color:#271c16;align-self:end;margin-bottom:4px}
+#rt-explore .range {display:flex;align-items:center;gap:13px;margin:20px 0;font:13px var(--mono);color:var(--dim)}
+#rt-explore .range input {flex:1;accent-color:var(--accent);height:24px}
+#rt-explore .range output {font-weight:bold;color:var(--ink)}
+#rt-explore .result {margin-top:20px}
+#rt-explore .stats {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 18px}
+#rt-explore .stat {display:grid;gap:6px;align-content:start}
+#rt-explore .data {font:500 14px/1.4 var(--mono);overflow-wrap:anywhere}
+#rt-explore .stat .data {font-size:clamp(15px,1.9cqw,21px);letter-spacing:-.04em;font-weight:600}
+#rt-explore .tag {font-size:13px;color:var(--dim)}
+#rt-explore .summary {border-radius:var(--round);background:var(--wash);padding:22px;color:var(--ink)}
+#rt-explore .divider {display:flex;gap:10px 22px;font:12px var(--mono);flex-wrap:wrap;margin-top:11px}
+#rt-explore .divider span {display:flex;gap:6px;align-items:center}
+#rt-explore .bits {display:grid;grid-template-columns:repeat(32,minmax(0,1fr));gap:3px;margin-top:22px}
+#rt-explore .bits i,#rt-explore .divider i {height:21px;background:var(--accent);border-radius:3px}
+#rt-explore .divider i {height:9px;width:9px}
+#rt-explore :is(.bits,.divider) .host {background:var(--accent);opacity:.25}
+#rt-explore .results {margin-top:17px}
+#rt-explore .value {border-bottom:1px solid var(--rule);padding:8px 0;gap:8px;display:grid;grid-template-columns:minmax(110px,1fr) minmax(0,1.6fr) auto;align-items:center}
+#rt-explore .copy {padding:7px;color:var(--dim);border-radius:5px}
+#rt-explore .copy:hover {color:var(--accent);background:var(--wash)}
+#rt-explore .copy svg {width:16px;height:16px}
+#rt-explore .book .summary {background:none;border-block:1px solid var(--ink);border-radius:0;padding:22px 0}
+#rt-explore .book .tag {font:normal 17px var(--serif)}
+#rt-explore .book .stat .data {font-weight:500;font-size:clamp(17px,2.4cqw,24px)}
+#rt-explore .book .results {columns:2;column-gap:36px}
+#rt-explore .book .value {break-inside:avoid}
+#rt-explore .rack .summary {background:repeating-linear-gradient(0deg,#0001 0 1px,transparent 1px 3px),#1c2920;color:var(--led);--accent:var(--led);--dim:#b0c7ac;box-shadow:0 0 0 6px #121314,inset 0 2px 6px #000a;margin:30px 6px 23px}
+#rt-explore .rack .tag {font:12px var(--mono);text-transform:uppercase;letter-spacing:.07em}
+#rt-explore .rack .range {margin:16px 0;order:3}
+#rt-explore .tool .action:disabled {opacity:.55}
+#rt-explore .rack .subwork {display:flex;flex-direction:column}
+#rt-explore .rack .result {display:contents}
+#rt-explore .rack .summary {order:1;margin-top:4px}
+#rt-explore .rack .fields {order:2}
+#rt-explore .rack .results {order:5;margin-top:20px}
+#rt-explore .rack .message {order:6}
+#rt-explore .rack .invalid .invalid-hint {order:1;margin:4px 6px 23px;display:grid;place-items:center;min-height:155px;background:var(--lcd);box-shadow:0 0 0 6px #121314;color:var(--led);font:14px/1.55 var(--mono);padding:20px;border-radius:9px}
+@container product (max-width:700px) {
+ #rt-explore .rack .invalid .invalid-hint {min-height:201px}
+}
+#rt-explore .rack .presets {order:4;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));background:#141416;padding:7px;border-radius:9px;gap:6px}
+#rt-explore .rack .presets button {font:600 14px var(--mono);background:linear-gradient(#56585a,#44474a);color:#fafaf7;min-height:36px;border-radius:5px;box-shadow:inset 0 1px #fff3,0 3px #292a2c;margin-bottom:3px}
+#rt-explore .rack .presets button:hover {filter:brightness(1.25)}
+#rt-explore .rack .presets button.active {background:var(--led);color:#202624;box-shadow:inset 0 2px 3px #0004}
+@container product (min-width:701px) {
+ #rt-explore .book .columns .group:nth-child(4) {grid-column:span 2}
+ #rt-explore .book .columns .group:nth-child(4) .items {display:grid;grid-template-columns:1fr 1fr;column-gap:4cqw}
+}
+@container product (max-width:530px) {
+ #rt-explore .rack .presets {grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@container product (max-width:365px) {
+ #rt-explore .book .mast button[data-go=all]:not(.logo) {display:none}
+ #rt-explore .book .mast .row {gap:7px}
+ #rt-explore .book .heroart {width:100%}
+ #rt-explore .book .shelf>span {font-size:0;gap:0;margin:0}
+ #rt-explore .book .shelf>span svg {display:block}
+ #rt-explore .book .shelf {gap:5px;justify-content:space-between;padding:4px 0}
+ #rt-explore .book .shelf button {font-size:11px}
+ #rt-explore .machine .vent {visibility:hidden}
+ #rt-explore .book .illustrated h1 {font-size:32px}
+ #rt-explore .desk .recent-grid button {padding:11px 6px}
+ #rt-explore .desk .recent-grid strong {font-size:12px}
+ #rt-explore .rack .banks button {font-size:11px}
+ #rt-explore .rack .banks button::before {width:5px;height:5px}
+ #rt-explore .rack .pads .open {padding:10px}
+}
+#rt-explore .rack .range button {flex:none;padding:9px 14px;color:var(--ink)}
+#rt-explore .rack .range output {font:700 18px var(--mono);min-width:36px;text-align:center}
+#rt-explore .rack .bits i {border-radius:0}
+#rt-explore .mode {color:var(--dim);padding:8px 12px;font-weight:540;border-radius:var(--round)}
+#rt-explore .mode.active {color:var(--accent);background:var(--wash)}
+#rt-explore .texthead {margin:18px 0 7px;min-height:30px}
+#rt-explore .tool .message {font-size:13px;color:var(--accent);overflow-wrap:anywhere}
+#rt-explore .menu {display:flex;flex-wrap:wrap;gap:8px;padding:14px 0}
+#rt-explore .menu button {border:1px solid var(--rule);padding:7px 11px;border-radius:8px}
+#rt-explore .menu .active {color:var(--accent);background:var(--wash)}
+#rt-explore .smallquery {margin-top:24px}
+#rt-explore .preview {max-width:600px;margin:26px auto}
+#rt-explore .preview p {font-size:16px;color:var(--dim)}
+#rt-explore .preview .label {color:var(--dim);font-size:13px;margin-top:12px}
+@container product (max-width:860px){
+ #rt-explore .recent-grid button {padding:12px}
+ #rt-explore .book .results {columns:1}
+ #rt-explore .pads {grid-template-columns:repeat(4,minmax(0,1fr))}
+ #rt-explore .banks {gap:7px}
+ #rt-explore .banks button {font-size:11px;gap:6px}
+ #rt-explore .book .group .open {font-size:13px}
+ #rt-explore .book .search {gap:7px;padding-left:10px}
+ #rt-explore .book .search input {font-size:14px}
+ #rt-explore .illustrated {min-height:216px}
+ #rt-explore .rail {padding-inline:9px}
+ #rt-explore .rail .navset button {padding-inline:9px;gap:8px;font-size:13px}
+ #rt-explore .rail .navset .quick {font-size:12px}
+ #rt-explore .desk .stats {grid-template-columns:1fr 1fr}
+ #rt-explore .desk .stat:first-child {grid-column:1/-1}
+}
+@container product (max-width:700px){
+ #rt-explore .mobile {display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+ #rt-explore .layout {display:block}
+ #rt-explore .rail {display:none}
+ #rt-explore .columns {grid-template-columns:1fr 1fr}
+ #rt-explore .book .group .open {font-size:14px}
+ #rt-explore .illustrated {grid-template-columns:60% 40%;min-height:184px}
+ #rt-explore .book .search svg:first-child:not(:only-child) {display:none}
+ #rt-explore .book .search {height:46px}
+ #rt-explore .book .enter {width:35px;height:32px}
+ #rt-explore .mast .row {gap:12px}
+ #rt-explore .shelf {gap:11px}
+ #rt-explore .shelf button {padding-left:9px;font-size:13px}
+ #rt-explore .shelf button svg {display:none}
+ #rt-explore .pads {grid-template-columns:repeat(3,minmax(0,1fr))}
+ #rt-explore .rack .search {padding:0 12px;gap:8px;height:55px}
+ #rt-explore .rack .search input {font-size:14px}
+ #rt-explore .rack .enter {font-size:0;padding:0 12px;gap:0}
+ #rt-explore .banks {display:grid;grid-template-columns:repeat(4,1fr)}
+ #rt-explore .banks button {font-size:12px}
+ #rt-explore .stats {grid-template-columns:1fr 1fr}
+ #rt-explore .stat:first-child {grid-column:1/-1}
+ #rt-explore .summary {padding:17px}
+ #rt-explore .bits {gap:2px}
+ #rt-explore .value .tag {font-size:13px}
+}
+@container product (max-width:530px){
+ #rt-explore .workspace {padding:16px}
+ #rt-explore .compact .items {grid-template-columns:1fr}
+ #rt-explore .recent-grid {gap:7px}
+ #rt-explore .recent-grid button {display:flex;align-items:start;flex-direction:column;justify-content:start;padding:12px 9px;gap:10px}
+ #rt-explore .recent-grid button>svg {display:none}
+ #rt-explore .recent-grid strong {font-size:13px}
+ #rt-explore .recent-grid .badge {width:32px;height:32px}
+ #rt-explore .recent-grid .badge svg {width:19px;height:19px}
+ #rt-explore .desk .recent {margin:24px 0}
+ #rt-explore .desk .open {gap:10px;font-size:14px}
+ #rt-explore .desk .open small {font-size:12px}
+ #rt-explore .desk .search kbd {display:none}
+ #rt-explore .desk .heading h1 {font-size:23px}
+ #rt-explore .columns {grid-template-columns:1fr;margin-top:21px}
+ #rt-explore .book .group h2 {font-size:26px}
+ #rt-explore .book .group .open {font-size:15px}
+ #rt-explore .book .logo {font-size:25px;gap:6px}
+ #rt-explore .book .logo img {width:24px}
+ #rt-explore .mast .row {gap:9px}
+ #rt-explore .mast .row button {gap:4px}
+ #rt-explore .mast .row button svg:not(:only-child) {display:none}
+ #rt-explore .illustrated {grid-template-columns:1fr 41%;min-height:0;padding:16px 0 22px;row-gap:8px}
+ #rt-explore .illustrated>div {display:contents}
+ #rt-explore .illustrated h1 {grid-column:1;grid-row:1;font-size:clamp(36px,10cqw,53px);margin:0}
+ #rt-explore .illustrated .heroart {grid-column:2;grid-row:1;width:108%;margin-left:-5%}
+ #rt-explore .illustrated .search {grid-column:1/-1;grid-row:2}
+ #rt-explore .shelf>span {font-size:11px}
+ #rt-explore .shelf>span svg {display:none}
+ #rt-explore .shelf button {padding:4px 0;border:0;font-size:12px}
+ #rt-explore .shelf {gap:4px 13px;padding:9px 0}
+ #rt-explore .machine {gap:10px;margin-bottom:17px}
+ #rt-explore .machine .logo {font-size:26px}
+ #rt-explore .panel {padding:17px 12px}
+ #rt-explore .rack .search>svg {display:none}
+ #rt-explore .rack .console {padding:6px;gap:6px}
+ #rt-explore .banks {grid-template-columns:repeat(3,minmax(0,1fr));margin:16px 0}
+ #rt-explore .banks button {padding:10px 3px;gap:5px;letter-spacing:-.4px}
+ #rt-explore .banks button:last-child {grid-column:span 3}
+ #rt-explore .pads {grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:8px}
+ #rt-explore .pads .open {min-height:96px;font-size:14px;padding:12px}
+ #rt-explore .tool h1 {font-size:24px;text-wrap:balance}
+ #rt-explore .fields {gap:9px}
+ #rt-explore .fields label {flex-basis:100%}
+ #rt-explore .fields .action {width:100%}
+ #rt-explore .range {gap:8px;font-size:12px}
+ #rt-explore .value {grid-template-columns:minmax(76px,1fr) minmax(0,1.65fr) auto;gap:5px}
+ #rt-explore .value .data {font-size:13px}
+ #rt-explore .rack .value .tag {font-size:11px}
+ #rt-explore .stat .data {font-size:15px}
+ #rt-explore .stat .tag {font-size:12px}
+ #rt-explore .bits {gap:1px}
+ #rt-explore .divider {gap:7px;font-size:11px}
+ #rt-explore .book .stat .tag {font-size:15px}
+ #rt-explore .book .stat .data {font-size:15px}
+ #rt-explore .rack .range button {padding:8px}
+ #rt-explore .rack .tag {letter-spacing:0}
+}
+@media (pointer:coarse) {
+ #rt-explore [data-variant] button {min-height:44px;min-width:44px}
+ #rt-explore .search input {font-size:16px}
+ #rt-explore .book .search,#rt-explore .rack .search {height:56px}
+}
+@media (prefers-reduced-motion:reduce) {#rt-explore [data-variant] * {transition:none}}
+</style>
+<style>
+#rt-explore .book .mast {padding-block:13px}
+#rt-explore .book .logo .lockup {height:auto;width:clamp(186px,19cqw,218px)}
+#rt-explore .book .mast {padding-block:10px}
+#rt-explore .book .chapter {display:grid;grid-template-columns:minmax(0,1fr) 29%;align-items:center;gap:5%;padding:22px 0 28px}
+#rt-explore .book .chapter h1 {font-size:clamp(34px,5.7cqw,68px);margin-bottom:21px;letter-spacing:-.05em}
+#rt-explore .chapter h1 em {white-space:nowrap}
+#rt-explore .chapter .search {max-width:570px}
+#rt-explore .book .chapter .scene {width:100%;max-height:202px}
+@container product (max-width:700px) {
+ #rt-explore .book .logo .lockup {width:161px}
+ #rt-explore .book .chapter {grid-template-columns:1fr 33%;column-gap:4%;row-gap:10px;padding:13px 0 22px}
+ #rt-explore .chapter>div {display:contents}
+ #rt-explore .chapter .scene {grid-area:1/2}
+ #rt-explore .book .chapter h1 {font-size:clamp(30px,6.25cqw,47px);margin-bottom:0}
+ #rt-explore .chapter .search {grid-area:2/1/3/3;max-width:none}
+}
+@container product (max-width:510px) {
+ #rt-explore .book .logo .lockup {width:clamp(130px,39cqw,164px)}
+ #rt-explore .book .chapter {grid-template-columns:1fr 40%}
+ #rt-explore .book .chapter h1 {font-size:clamp(29px,8cqw,40px)}
+ #rt-explore .chapter h1 em {display:block}
+}
+#rt-explore .book .logo .lettering {width:141px;height:auto}
+#rt-explore .book .logo .lettering:only-child {width:164px}
+#rt-explore .book .group h2 {padding-bottom:8px}
+#rt-explore .book .group h2 button {width:100%;justify-content:space-between;gap:8px;letter-spacing:inherit;line-height:1.05;align-items:center}
+#rt-explore .book .group h2 button:hover {color:var(--accent)}
+#rt-explore .book .group h2 img {width:clamp(72px,10.4cqw,130px);height:auto}
+#rt-explore .book .columns {margin-top:16px}
+#rt-explore .book .plate {display:flex;align-items:center;gap:18px;justify-content:space-between;margin:2px 0 19px;min-width:0}
+#rt-explore .book .plate h1 {font-size:clamp(30px,5.4cqw,60px);margin:0;display:block;text-wrap:balance}
+#rt-explore .book .plate>img {width:clamp(134px,19cqw,200px);flex:none}
+#rt-explore .book .plate small {color:var(--accent);font:600 12px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.11em;display:block;margin-bottom:9px}
+#rt-explore .book .toolnav {margin-block:12px 0}
+#rt-explore .book .preview {margin:5px 0 28px;max-width:none;border-block:1px solid var(--rule);padding:21px 0 5px}
+#rt-explore .book .preview p:first-child {max-width:58ch;font:normal clamp(18px,2.3cqw,23px)/1.4 var(--serif);color:var(--ink)}
+#rt-explore .book .preview .action {margin:8px 0}
+#rt-explore .book .browse {border-top:1px solid var(--ink);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:3.5cqw}
+#rt-explore .book .browse .open {gap:15px;padding:12px 0;font-size:16px}
+#rt-explore .book .browse .open img {flex:none;width:clamp(75px,11cqw,125px)}
+#rt-explore .book .browse .open span {flex:1}
+#rt-explore .book .section-name {margin:16px 0 14px}
+#rt-explore .book .section-name h2 {font:normal clamp(28px,4.3cqw,50px)/1 var(--serif);letter-spacing:-.04em}
+#rt-explore .book .section-name img {width:clamp(84px,14cqw,152px)}
+#rt-explore .book .shelf .miniature {width:40px;height:28px}
+#rt-explore .book .shelf {padding-block:8px}
+#rt-explore .book .browse .item {align-items:center}
+#rt-explore .book .related {margin-top:28px}
+#rt-explore .book .related h2 {margin:0 0 10px;color:var(--dim);font:550 12px var(--mono);letter-spacing:.09em;text-transform:uppercase}
+#rt-explore .book .related .open {font-size:14px}
+#rt-explore .book .related .open img {width:84px}
+@container product (max-width:840px){
+ #rt-explore .book .shelf .miniature {display:none}
+ #rt-explore .book .shelf {padding-block:10px}
+}
+@container product (max-width:700px){
+ #rt-explore .book .browse {grid-template-columns:1fr}
+ #rt-explore .book .group h2 img {width:82px}
+ #rt-explore .book .shelf {padding-block:7px}
+}
+@container product (max-width:530px){
+ #rt-explore .book .mast {padding-block:10px}
+ #rt-explore .book .logo .lettering {width:108px}
+ #rt-explore .book .logo .lettering:only-child {width:126px}
+  #rt-explore .book .logo {gap:4px}
+ #rt-explore .book .group h2 img {width:87px}
+ #rt-explore .book .group h2 {padding-bottom:4px}
+ #rt-explore .book .columns {margin-top:9px;row-gap:16px}
+ #rt-explore .book .plate {gap:10px;margin:12px 0 20px}
+ #rt-explore .book .plate h1 {font-size:clamp(26px,7.6cqw,37px)}
+ #rt-explore .book .plate small {font-size:10px;letter-spacing:.05em}
+ #rt-explore .book .plate>img {width:32%}
+ #rt-explore .book .section-name {gap:6px;margin-top:10px}
+ #rt-explore .book .section-name h2 {font-size:26px}
+ #rt-explore .book .section-name img {width:70px}
+ #rt-explore .book .browse .open {font-size:14px;gap:10px}
+}
+@container product (max-width:390px){
+ #rt-explore .book .mast button[data-go=all]:not(.logo){display:none}
+ #rt-explore .book .mast .row {gap:7px}
+ #rt-explore .book .section-name button {font-size:13px;gap:3px}
+}
+</style>
+<script>
+(()=>{
+const root=document.getElementById('rt-explore')
+var core=(()=>{var E=Object.defineProperty;var X=Object.getOwnPropertyDescriptor;var Z=Object.getOwnPropertyNames;var J=Object.prototype.hasOwnProperty;var Q=(e,t)=>{for(var r in t)E(e,r,{get:t[r],enumerable:!0})},Y=(e,t,r,n)=>{if(t&&typeof t=="object"||typeof t=="function")for(let o of Z(t))!J.call(e,o)&&o!==r&&E(e,o,{get:()=>t[o],enumerable:!(n=X(t,o))||n.enumerable});return e};var V=e=>Y(E({},"__esModule",{value:!0}),e);var Pt={};Q(Pt,{DEFAULT_PREFIX:()=>W,detailsFor:()=>K,parseInput:()=>q,suggest:()=>H});function g(e){if(typeof e!="string")return null;let t=e.trim().split(".");if(t.length!==4)return null;let r=0;for(let n of t){if(!/^\d{1,3}$/.test(n))return null;let o=Number(n);if(o>255)return null;r=(r<<8|o)>>>0}return r}function d(e){return[e>>>24&255,e>>>16&255,e>>>8&255,e&255].join(".")}function v(e){return e===0?0:4294967295<<32-e>>>0}function w(e){return d(e).split(".").map(t=>Number(t).toString(2).padStart(8,"0")).join(".")}var S=[["A",0],["B",8],["C",12],["D",14],["E",15]];function tt(e){let t=e>>>28;for(let r=S.length-1;r>=0;r--){let[n,o]=S[r],s=r===0?1:r===1?2:r===2?3:4;if(t>>>4-s===o>>>4-s)return n}return"A"}var et=(e,t,r)=>(e&v(r))>>>0===t>>>0;function rt(e){let t=(r,n)=>et(e,g(r),n);return e===4294967295?"Limited broadcast":t("0.0.0.0",8)?'"This network" (RFC 791)':t("127.0.0.0",8)?"Loopback":t("10.0.0.0",8)||t("172.16.0.0",12)||t("192.168.0.0",16)?"Private (RFC 1918)":t("100.64.0.0",10)?"Shared / CGN (RFC 6598)":t("169.254.0.0",16)?"Link-local (APIPA)":t("192.0.2.0",24)||t("198.51.100.0",24)||t("203.0.113.0",24)?"Documentation":t("198.18.0.0",15)?"Benchmarking (RFC 2544)":t("224.0.0.0",4)?"Multicast":t("240.0.0.0",4)?"Reserved (Class E)":"Public"}function L(e,t){let r=g(e);if(r===null||!Number.isInteger(t)||t<0||t>32)return null;let n=v(t),o=(r&n)>>>0,s=(o|~n>>>0)>>>0,i=2**(32-t),u,c,f,p;return t>=32?(u=1,c=o,f=o,p=null):t===31?(u=2,c=o,f=s,p=null):(u=i-2,c=o+1>>>0,f=s-1>>>0,p=s),{address:d(r),prefix:t,cidr:`${d(o)}/${t}`,networkAddress:d(o),broadcastAddress:p===null?null:d(p),firstHost:d(c),lastHost:d(f),totalAddresses:i,usableHosts:u,netmask:d(n),wildcardMask:d(~n>>>0),binaryAddress:w(r),binaryNetmask:w(n),hexAddress:"0x"+r.toString(16).toUpperCase().padStart(8,"0"),integerAddress:r,ipClass:tt(r),addressType:rt(r),ptr:`${d(r).split(".").reverse().join(".")}.in-addr.arpa`}}function C(e){let t=String(e??"").trim(),[r,n,...o]=t.split("/");if(o.length>0||g(r)===null)return null;if(n===void 0)return{address:r.trim(),prefix:null};if(!/^\d{1,2}$/.test(n))return null;let i=Number(n);return i>32?null:{address:r.trim(),prefix:i}}var T=128n,N=(1n<<128n)-1n;function h(e){if(typeof e!="string")return null;let t=e.trim().toLowerCase();if(t.includes("%")||t.length===0)return null;let r=t.split("::");if(r.length>2)return null;let n=i=>{if(i==="")return[];let u=i.split(":");if(u.some(f=>f===""))return null;let c=[];for(let f=0;f<u.length;f++){let p=u[f];if(f===u.length-1&&p.includes(".")){let P=p.split(".");if(P.length!==4)return null;let x=0;for(let A of P){if(!/^\d{1,3}$/.test(A)||Number(A)>255)return null;x=x*256+Number(A)}c.push(x>>>16&65535,x&65535)}else{if(!/^[0-9a-f]{1,4}$/.test(p))return null;c.push(parseInt(p,16))}}return c},o;if(r.length===2){let i=n(r[0]),u=n(r[1]);if(i===null||u===null)return null;let c=8-i.length-u.length;if(c<1)return null;o=[...i,...Array(c).fill(0),...u]}else if(o=n(t),o===null||o.length!==8)return null;let s=0n;for(let i of o)s=s<<16n|BigInt(i);return s}function D(e){let t=[];for(let r=7n;r>=0n;r--)t.push((e>>r*16n&0xffffn).toString(16).padStart(4,"0"));return t.join(":")}function I(e){let t=[];for(let i=7n;i>=0n;i--)t.push(Number(e>>i*16n&0xffffn));let r=-1,n=0;for(let i=0;i<8;){if(t[i]!==0){i++;continue}let u=i;for(;u<8&&t[u]===0;)u++;u-i>n&&(r=i,n=u-i),i=u}if(n<2)return t.map(i=>i.toString(16)).join(":");let o=t.slice(0,r).map(i=>i.toString(16)).join(":"),s=t.slice(r+n).map(i=>i.toString(16)).join(":");return`${o}::${s}`}function R(e){return e===0?0n:N<<T-BigInt(e)&N}var m=(e,t,r)=>{let n=h(t);return(e&R(r))===n};function nt(e){return e===0n?"Unspecified (::)":e===1n?"Loopback (::1)":m(e,"::ffff:0:0",96)?"IPv4-mapped":m(e,"64:ff9b::",96)?"NAT64 (RFC 6052)":m(e,"2001:db8::",32)?"Documentation":m(e,"2002::",16)?"6to4":m(e,"fe80::",10)?"Link-local":m(e,"fc00::",7)?"Unique local (ULA)":m(e,"ff00::",8)?"Multicast":m(e,"2000::",3)?"Global unicast":"Reserved"}function ot(e){let t=[];for(let r=0n;r<32n;r++)t.push((e>>r*4n&0xfn).toString(16));return`${t.join(".")}.ip6.arpa`}function U(e,t){let r=h(e);if(r===null||!Number.isInteger(t)||t<0||t>128)return null;let n=R(t),o=r&n,s=o|~n&N;return{address:I(r),expandedAddress:D(r),prefix:t,cidr:`${I(o)}/${t}`,networkAddress:I(o),expandedNetwork:D(o),firstAddress:I(o),lastAddress:I(s),totalAddresses:1n<<T-BigInt(t),addressType:nt(r),ptr:ot(r)}}function k(e){let t=String(e??"").trim(),[r,n,...o]=t.split("/");if(o.length>0||h(r)===null)return null;if(n===void 0)return{address:r.trim(),prefix:null};if(!/^\d{1,3}$/.test(n))return null;let s=Number(n);return s>128?null:{address:r.trim(),prefix:s}}var b=(e,t,r)=>{if(e==="*")return!0;if(e.includes(","))return e.split(",").every(o=>{let s=parseInt(o);return!isNaN(s)&&s>=t&&s<=r});if(e.includes("/")){let[o,s]=e.split("/");return o==="*"||parseInt(o)>=t&&parseInt(o)<=r?parseInt(s)>0:!1}if(e.includes("-")){let[o,s]=e.split("-");return parseInt(o)>=t&&parseInt(s)<=r&&parseInt(o)<=parseInt(s)}let n=parseInt(e);return!isNaN(n)&&n>=t&&n<=r},st=["jan","feb","mar","apr","may","jun","jul","aug","sep","oct","nov","dec"],it=["sun","mon","tue","wed","thu","fri","sat"],M=(e,t,r)=>e.replace(/[a-z]+/gi,n=>{let o=t.indexOf(n.toLowerCase());return o===-1?n:String(o+r)});function at(e){let t=e.trim().split(/\s+/);return t.length!==5?e:(t[3]=M(t[3],st,1),t[4]=M(t[4],it,0),t.join(" "))}function ut(e){try{let t=at(e).trim().split(/\s+/);if(t.length!==5)return{valid:!1,error:"CRON expression must have exactly 5 fields"};let[r,n,o,s,i]=t;return b(r,0,59)?b(n,0,23)?!b(o,1,31)&&o!=="L"?{valid:!1,error:"Invalid day of month value (1-31 or L)"}:b(s,1,12)?b(i,0,7)?{valid:!0}:{valid:!1,error:"Invalid day of week value (0-7 or SUN-SAT)"}:{valid:!1,error:"Invalid month value (1-12 or JAN-DEC)"}:{valid:!1,error:"Invalid hour value (0-23)"}:{valid:!1,error:"Invalid minute value (0-59)"}}catch{return{valid:!1,error:"Invalid CRON expression format"}}}function B(e){if(typeof e!="string")return!1;let t=e.trim().split(/\s+/);return t.length!==5||!t.every(r=>/^[\d*,/\-LW?#]+$/.test(r))?!1:ut(e).valid}var lt=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;function _(e){let t=(e??"").trim();return t?lt.test(t)?"guid":/^[A-Za-z0-9]+(_[A-Za-z0-9]+)+$/.test(t)&&t===t.toUpperCase()||/^[A-Z0-9]{6,}$/.test(t)?"partNumber":"name":"empty"}var ct=/-----BEGIN ([A-Z0-9 ]+?)-----([\s\S]*?)-----END \1-----/g,ft={CERTIFICATE:"certificate","X509 CERTIFICATE":"certificate","CERTIFICATE REQUEST":"csr","NEW CERTIFICATE REQUEST":"csr"};var F={certificate:"c",csr:"r",unknown:"u"};var pt=2e5,dt=e=>ft[e]??(/PRIVATE KEY$/.test(e)?"private-key":"other");function $(e){if(typeof e!="string"||e.length>pt)return[];let t=[];for(let n of e.matchAll(ct)){let o=n[1].trim(),s=dt(o);t.push({label:o,kind:s,base64:s==="private-key"?"":n[2].replace(/\s+/g,"")})}if(t.length)return t;let r=e.replace(/\s+/g,"");return/^MI[A-Za-z0-9+/]{60,}={0,2}$/.test(r)?[{label:"",kind:"unknown",base64:r}]:[]}var O=e=>e.kind in F;function G(e){return typeof e=="string"&&e.includes("-----BEGIN ")&&$(e).some(O)}function z(e){return $(e).filter(O).map(t=>`${F[t.kind]}.${t.base64.replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}`).join("~")}var mt="_?[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?",gt=new RegExp(`^(?:${mt}\\.)+[a-z]{2,63}$`,"i");function y(e){if(typeof e!="string")return"";let t=e.trim();if(!t)return"";if(/^[a-z][a-z0-9+.-]*:\/\//i.test(t))try{t=new URL(t).hostname}catch{}return t.includes("@")&&(t=t.slice(t.lastIndexOf("@")+1)),t=t.split(/[/?#]/)[0],t=t.replace(/\.$/,""),t.toLowerCase()}function j(e){let t=y(e);return t.length>0&&t.length<=253&&gt.test(t)}var ht=2e3,It=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i,bt=/^(?:AS)?\d{1,10}$/i,xt=/^(?:\d{10}|\d{13})$/,Ct=4294967295,kt=/^(?:(?:microsoft|office|m|o)\s*365\s+|ems\s+|win(?:dows)?\s+)?([a-z]{1,2}\d{1,2})$/i,l=e=>encodeURIComponent(e).replace(/%3A/gi,":");function $t(e){let t=e.split(".");if(t.length!==3||!t.every(r=>/^[A-Za-z0-9_-]+$/.test(r)))return!1;try{let r=atob(t[0].replace(/-/g,"+").replace(/_/g,"/")),n=JSON.parse(r);return typeof n=="object"&&n!==null&&typeof n.alg=="string"}catch{return!1}}function yt(e){return/^[a-z][a-z0-9+.-]*:\/\//i.test(e)&&y(e).replace(/^\[|\]$/g,"")||e}var a=(e,t,r,n,o)=>({toolId:e,label:t,path:r,href:n,why:o});function At(e){if(typeof e!="string")return[];let t=e.trim();if(!t)return[];if(G(t)){let s=$(t).every(i=>i.kind!=="certificate");return[a("cert-decoder","Certificate Decoder","/cert-decoder",`/cert-decoder#pem=${z(t)}`,s?"certificate signing request":"PEM certificate")]}if(t.length>ht)return[];let r=yt(t);if($t(r))return[a("jwt","JWT Decoder","/jwt",`/jwt/${l(r)}`,"JWT")];let n=C(r)??k(r);if(n&&n.prefix!==null){let s=`${n.address}/${n.prefix}`;return[a("subnet-calculator","Subnet Calculator","/subnet-calculator",`/subnet-calculator/${l(n.address)}/${n.prefix}`,"CIDR"),a("cidr-workbench","CIDR Workbench","/cidr-workbench",`/cidr-workbench/${l(s)}`,"CIDR"),a("bgp-explorer","BGP Explorer","/bgp-explorer",`/bgp-explorer/${l(s)}`,"CIDR")]}if(g(r)!==null||h(r)!==null)return[a("subnet-calculator","Subnet Calculator","/subnet-calculator",`/subnet-calculator/${l(r)}`,"IP address"),a("whois-lookup","WHOIS Lookup","/whois-lookup",`/whois-lookup/${l(r)}`,"IP address"),a("bgp-explorer","BGP Explorer","/bgp-explorer",`/bgp-explorer/${l(r)}`,"IP address"),a("azure-service-tags","Azure Service Tags","/azure-service-tags",`/azure-service-tags/${l(r)}`,"IP address")];if(B(r)){let s=r.replace(/\s+/g," ");return[a("cron-builder","CRON Builder","/cron",`/cron/${l(s)}`,"cron expression")]}if(xt.test(r)){let s=[a("timestamp","Timestamp Converter","/timestamp",`/timestamp/${r}`,"Unix timestamp")];return r.length===10&&Number(r)<=Ct&&s.push(a("bgp-explorer","BGP Explorer","/bgp-explorer",`/bgp-explorer/AS${r}`,"autonomous system number")),s}if(bt.test(r)){let s=r.toUpperCase().startsWith("AS")?r.toUpperCase():`AS${r}`;return[a("bgp-explorer","BGP Explorer","/bgp-explorer",`/bgp-explorer/${s}`,"autonomous system number")]}if(It.test(r))return[a("azure-rbac","Azure RBAC","/azure-rbac",`/azure-rbac/${l(r)}`,"GUID"),a("m365-licenses","M365 Licences","/m365-licenses",`/m365-licenses/${l(r)}`,"GUID"),a("uuid","UUID Decoder","/uuid",`/uuid/${l(r)}`,"GUID"),a("entra-ids","Entra ID Lookup","/entra-ids",`/entra-ids/${l(r)}`,"GUID")];let o=kt.exec(r);if(o||_(r)==="partNumber"){let s=o?o[1]:r;return[a("m365-licenses","M365 Licences","/m365-licenses",`/m365-licenses/${l(s)}`,o?"licence code":"SKU part number"),a("base64","Base64 Encoder","/base64",`/base64/${encodeURIComponent(t)}`,"text")]}if(j(r)){let s=y(r),i=/^https?:\/\//i.test(t),u=a("http-headers","HTTP Headers","/http-headers",`/http-headers/${l(s)}`,i?"URL":"domain");return[...i?[u]:[],a("dns-lookup","DNS Lookup","/dns-lookup",`/dns-lookup/${l(s)}`,"domain"),a("email-dns-analyser","Email DNS","/email-dns-analyser",`/email-dns-analyser/${l(s)}`,"domain"),a("dnssec-checker","DNSSEC Checker","/dnssec-checker",`/dnssec-checker/${l(s)}`,"domain"),a("whois-lookup","WHOIS Lookup","/whois-lookup",`/whois-lookup/${l(s)}`,"domain"),a("ssl-checker","SSL Checker","/ssl-checker",`/ssl-checker/${l(s)}`,"domain"),...i?[]:[u],a("tenant-lookup","Tenant Lookup","/tenant-lookup",`/tenant-lookup/${l(s)}`,"domain"),a("microsoft-portals","Microsoft Portals","/microsoft-portals",`/microsoft-portals/${l(s)}`,"domain")]}return[a("base64","Base64 Encoder","/base64",`/base64/${encodeURIComponent(t)}`,"text")]}var Et=/^https?:\/\/[^/?#\s]+(?:\/[^?#\s]|\/?\?)/i;function Nt(e){if(!Et.test(e))return!1;try{return!!new URL(e).hostname}catch{return!1}}function H(e){let t=At(e);if(t.length===0)return t;let r=e.trim();return Nt(r)?[a("url","URL Parser","/url",`/url#url=${encodeURIComponent(r)}`,"URL"),...t]:t}var W={4:24,6:64};function q(e){let t=C(e);if(t)return{family:4,...t};let r=k(e);return r?{family:6,...r}:null}function K(e,t,r){return e===4?L(t,r):U(t,r)}return V(Pt);})();
+
+const tools=[{"title":"Subnet Calculator","id":"subnet-calculator","icon":"network","path":"/subnet-calculator","desc":"IPv4 and IPv6 subnet details, with a visual split-and-join divide table.","group":"network"},{"title":"DNS Lookup Tool","id":"dns-lookup","icon":"globe","path":"/dns-lookup","desc":"Inspect and compare DNS records through Google and Cloudflare DoH.","group":"network"},{"title":"CIDR Workbench","id":"cidr-workbench","icon":"combine","path":"/cidr-workbench","desc":"Collapse, subtract, intersect and find gaps in IPv4 or IPv6 sets.","group":"network"},{"title":"BGP & ASN Explorer","id":"bgp-explorer","icon":"route","path":"/bgp-explorer","desc":"Inspect route origins, visibility, related prefixes and RPKI state.","group":"network"},{"title":"Email DNS Analyser","id":"email-dns-analyser","icon":"mail-check","path":"/email-dns-analyser","desc":"Check MX, SPF, DMARC, DKIM, MTA-STS and SMTP TLS reporting.","group":"network"},{"title":"WHOIS Lookup Tool","id":"whois-lookup","icon":"id-card","path":"/whois-lookup","desc":"Registration and ownership detail for domains and IPs.","group":"network"},{"title":"DNS Zone File Linter","id":"zone-file-linter","icon":"file-diff","path":"/zone-file-linter","desc":"Lint, normalize and compare BIND-style DNS zone files.","group":"network"},{"title":"Base64 Encoder/Decoder","id":"base64","icon":"binary","path":"/base64","desc":"Encode and decode text and files, including URL-safe output.","group":"developer"},{"title":"Text Diff","id":"diff","icon":"diff","path":"/diff","desc":"Compare two texts line by line, with changed words marked.","group":"developer"},{"title":"Data Converter","id":"data-converter","icon":"arrow-right-left","path":"/data-converter","desc":"Convert between JSON, YAML, TOML, CSV and XML, with validation.","group":"developer"},{"title":"Regex Tester","id":"regex","icon":"regex","path":"/regex","desc":"Test a regular expression: live highlights, groups, replace and a timeout.","group":"developer"},{"title":"URL Parser & Encoder","id":"url","icon":"link","path":"/url","desc":"Split a URL into editable parts, and percent-encode or decode text.","group":"developer"},{"title":"Timestamp Converter","id":"timestamp","icon":"hourglass","path":"/timestamp","desc":"Convert Unix epoch seconds, milliseconds and ISO 8601 in any time zone.","group":"developer"},{"title":"UUID / GUID Generator","id":"uuid","icon":"dices","path":"/uuid","desc":"Generate v4 and v7 UUIDs in bulk, or decode one you already have.","group":"developer"},{"title":"Hash & HMAC Generator","id":"hash","icon":"hash","path":"/hash","desc":"MD5 and SHA digests of text or a file, with HMAC and a compare check.","group":"developer"},{"title":"CRON Expression Builder","id":"cron-builder","icon":"calendar-clock","path":"/cron","desc":"Build and read cron expressions in plain English.","group":"developer"},{"title":"Markdown Table Tool","id":"markdown-table-tool","icon":"table","path":"/markdown-table-tool","desc":"Build, format and re-align Markdown tables from CSV or scratch.","group":"developer"},{"title":"SSL Certificate Checker","id":"ssl-checker","icon":"shield-check","path":"/ssl-checker","desc":"Inspect the chain, ciphers and expiry for any host.","group":"security"},{"title":"JWT Decoder/Validator","id":"jwt","icon":"braces","path":"/jwt","desc":"Decode and validate tokens without them leaving the tab.","group":"security"},{"title":"Password Generator","id":"password-generator","icon":"key-round","path":"/password-generator","desc":"Cryptographically random passwords, generated on-device.","group":"security"},{"title":"Certificate & CSR Decoder","id":"cert-decoder","icon":"file-badge","path":"/cert-decoder","desc":"Decode PEM certificates, chains and CSRs without uploading them.","group":"security"},{"title":"HTTP Security Headers","id":"http-headers","icon":"list-checks","path":"/http-headers","desc":"Check a site for HSTS, CSP, framing and cookie flags.","group":"security"},{"title":"SAML Decoder","id":"saml","icon":"code-xml","path":"/saml","desc":"Decode a SAML response, request or assertion without uploading it.","group":"security"},{"title":"DNSSEC & Delegation Checker","id":"dnssec-checker","icon":"globe-lock","path":"/dnssec-checker","desc":"Verify DS/DNSKEY links and inspect a domain delegation.","group":"security"},{"title":"Azure KQL Query Builder","id":"azure-kql","icon":"search-code","path":"/azure-kql","desc":"Build Log Analytics queries from scenarios with typed filters.","group":"cloud"},{"title":"Azure Resource Naming Tool","id":"azure-naming","icon":"tag","path":"/azure-naming","desc":"Generate and validate names against Microsoft CAF rules.","group":"cloud"},{"title":"Azure RBAC Role Explorer","id":"azure-rbac","icon":"shield-user","path":"/azure-rbac","desc":"Search every built-in Azure role by name or by the action they grant.","group":"cloud"},{"title":"Azure Regions and VM Sizes","id":"azure-regions","icon":"map-pinned","path":"/azure-regions","desc":"Look up Azure regions, their pairs and zones, and decode VM size names.","group":"cloud"},{"title":"Azure Service Tags","id":"azure-service-tags","icon":"tags","path":"/azure-service-tags","desc":"Search and compare Microsoft Azure service-tag IP ranges.","group":"cloud"},{"title":"Buzzword Ipsum","id":"buzzword-ipsum","icon":"megaphone","path":"/buzzword-ipsum","desc":"Corporate filler text, for when real words will not do.","group":"content"},{"title":"Conditional Access Analyser","id":"conditional-access","icon":"file-lock-2","path":"/conditional-access","desc":"Explain exported Conditional Access policies and spot the gaps.","group":"cloud"},{"title":"Entra ID Lookup","id":"entra-ids","icon":"scan-text","path":"/entra-ids","desc":"Identify Entra app IDs, Graph permission IDs, role IDs and AADSTS codes.","group":"cloud"},{"title":"Microsoft 365 License Decoder","id":"m365-licenses","icon":"receipt-text","path":"/m365-licenses","desc":"Turn licence GUIDs and SKU part numbers into names and service plans.","group":"cloud"},{"title":"Microsoft Portals (GDAP)","id":"microsoft-portals","icon":"layout-grid","path":"/microsoft-portals","desc":"Deep links into 91 Microsoft portals, scoped to a tenant.","group":"cloud"},{"title":"Microsoft Tenant Lookup","id":"tenant-lookup","icon":"building-2","path":"/tenant-lookup","desc":"Discover the Microsoft tenant behind any domain.","group":"cloud"}]
+const groups={
+ network:['Network','network'],developer:['Developer','code-xml'],security:['Security','shield-check'],
+ cloud:['Microsoft & Azure','cloud'],content:['Content','notebook-pen']
+}
+const names={'subnet-calculator':'Subnet Calculator',base64:'Base64', 'dns-lookup':'DNS Lookup','whois-lookup':'WHOIS Lookup','jwt':'JWT Decoder','ssl-checker':'SSL Checker','azure-kql':'Azure KQL Builder','m365-licenses':'Microsoft 365 Licences','cron-builder':'Cron Builder','markdown-table-tool':'Markdown Table','uuid':'UUID Generator','url':'URL Parser','azure-naming':'Azure Resource Naming','hash':'Hash & HMAC','dnssec-checker':'DNSSEC & Delegation','microsoft-portals':'Microsoft Portals','zone-file-linter':'Zone File Linter'}
+const title=t=>names[t.id]||t.title
+const byId=id=>tools.find(t=>t.id===id)
+const sub='subnet-calculator'
+const artUrl=id=>'illustrations/'+id+'.svg'
+const print=(id,cls='')=>`<img class="${cls}" src="${artUrl(id)}" alt="">`
+const art=print('index','heroart')
+const emblem=type=>print(type,type==='logo'?'lockup':'lettering')
+const icon=name=>`<i data-lucide="${name}" aria-hidden="true"></i>`
+const escapeText=str=>String(str).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const label=key=>({all:'All tools',pins:'Pinned',recent:'Recent',matches:'Matches'})[key]||groups[key]?.[0]
+const refresh=node=>{
+  node.querySelectorAll('button,a').forEach(b=>b.classList.add('cursor-interaction'))
+  globalThis.lucide?.createIcons({attrs:{width:18,height:18}})
+}
+const logos={"desk":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+CiAgPHJlY3Qgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0IiByeD0iNSIgZmlsbD0iIzM0NWZlYyIvPgogIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEuODE1IDEuODE1KSBzY2FsZSgwLjg0KSI+PHBhdGggZmlsbD0iI2ZmZmZmZiIgZD0iTTUgMjAuNzVWMTAuMjVBNi43NSA2Ljc1IDAgMCAxIDExLjc1IDMuNWg3LjVWN2gtNy41QTMuMjUgMy4yNSAwIDAgMCA4LjUgMTAuMjV2MTAuNXoiIC8+IDxwYXRoIGZpbGw9IiNkZmU5ZmYiIGQ9Ik0xMC4yNSAxNi44NTNsMi4yNS0zLjg5N2g0LjVsMi4yNSAzLjg5Ny0yLjI1IDMuODk3aC00LjV6IiAvPjwvZz4KPC9zdmc+Cg==","rack":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+CiAgPHJlY3Qgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0IiByeD0iNSIgZmlsbD0iI2ZjN2IzZiIvPgogIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEuODE1IDEuODE1KSBzY2FsZSgwLjg0KSI+PHBhdGggZmlsbD0iI2ZmZmZmZiIgZD0iTTUgMjAuNzVWMTAuMjVBNi43NSA2Ljc1IDAgMCAxIDExLjc1IDMuNWg3LjVWN2gtNy41QTMuMjUgMy4yNSAwIDAgMCA4LjUgMTAuMjV2MTAuNXoiIC8+IDxwYXRoIGZpbGw9IiMyNTIzMjYiIGQ9Ik0xMC4yNSAxNi44NTNsMi4yNS0zLjg5N2g0LjVsMi4yNSAzLjg5Ny0yLjI1IDMuODk3aC00LjV6IiAvPjwvZz4KPC9zdmc+Cg=="}
+for(const app of root.querySelectorAll('[data-variant]')){
+ const [desk,book,rack]=['desk','book','rack'].map(c=>app.classList.contains(c))
+ const prefs={compact:false,recent:true,art:true,depth:5,mark:'logo'}
+ const state={pins:[sub,'dns-lookup','base64'],recent:[sub,'base64','ssl-checker'],category:'all',q:'',active:'',menu:false,cidr:'192.168.10.42/24',text:'russ.tools',decode:false}
+ const $=q=>app.querySelector(q)
+ const mode=()=>app.dataset.mode
+ const logo=()=>`<button class="logo" data-go="all" aria-label="russ.tools home">${book?emblem(prefs.mark):`<img src="${logos[desk?'desk':'rack']}" alt="">russ.tools`}</button>`
+ const theme=(full=false)=>`<button class="${full?'appearance':'switch'}" data-theme aria-label="Switch to ${mode()==='dark'?'light':'dark'} mode">${icon(mode()==='dark'?'sun':'moon')}${full?(mode()==='light'?'Dark mode':'Light mode'):''}</button>`
+ const selected=cat=>!state.active&&!state.q&&cat===state.category?'active':''
+ const nav=(cat,i,txt)=>`<button class="${selected(cat)}" data-go="${cat}">${i?icon(i):''}${txt||label(cat)}</button>`
+ const pin=(t,full=false)=>{
+  const yes=state.pins.includes(t.id)
+  return `<button class="pin ${yes?'on':''}" aria-pressed="${yes}" data-pin="${t.id}" aria-label="${yes?'Unpin':'Pin'} ${title(t)}">${icon(book?'bookmark':'pin')}${full?(yes?'Pinned':'Pin'):''}</button>`
+ }
+ const badge=t=>`<span class="badge">${icon(t.icon)}</span>`
+ const search=()=>`<div class="search">${icon('search')}<input aria-label="Find a tool or paste a value" spellcheck="false" autocomplete="off" placeholder="${root.clientWidth<480?'Search or paste…':rack?'Find a tool or paste a value_':'Find a tool or paste a value'}" value="${escapeText(state.q)}"><button class="clear" aria-label="Clear search" data-clear ${state.q?'':'hidden'}>${icon('x')}</button>${desk?'<kbd>/</kbd>':`<button class="enter" data-enter aria-label="Open first match">${rack?'ENTER':''}${icon(rack?'corner-down-left':'arrow-right')}</button>`}</div>`
+ const sidebar=()=>`<aside class="rail">${logo()}<div class="navset">${nav('all','layout-grid')+nav('pins','pin')+nav('recent','history')}</div>
+ <div class="navset"><h2>Categories</h2>${Object.keys(groups).map(g=>nav(g,groups[g][1],g==='cloud'?'Microsoft & Azure':null)).join('')}</div>
+ ${state.pins.length?`<div class="navset"><h2>Shortcuts</h2>${state.pins.slice(0,5).map(byId).map(t=>`<button data-tool="${t.id}" class="quick ${state.active===t.id?'active':''}">${icon(t.icon)}${title(t)}</button>`).join('')}</div>`:''}
+ ${theme(true)}</aside>`
+ const mast=()=>book?`<div class="mast">${logo()}<div class="row">${nav('all',null,'Index')}${nav('pins','bookmark')}${theme()}</div></div>`:
+ rack?`<div class="machine"><span class="bolt"></span>${logo()}<div class="vent"></div>${theme()}<span class="bolt"></span></div>`:
+ `<div class="mobile">${logo()}<div class="row">${theme()}<button class="switch" data-menu aria-expanded="${state.menu}" aria-label="Categories">${icon(state.menu?'x':'menu')}</button></div></div>${state.menu?`<div class="menu">${['all','pins','recent',...Object.keys(groups)].map(c=>nav(c)).join('')}</div>`:''}`
+ function matches(){
+  const query=state.q.trim().toLowerCase()
+  if(query){
+   const list=core.suggest(state.q).filter(m=>m.why!=='text').map(m=>byId(m.toolId)).filter(Boolean)
+   const contains=t=>[t.title,title(t),t.id,label(t.group)].join(' ').toLowerCase().includes(query)
+   return [...new Set([...tools.filter(contains),...list,...tools.filter(t=>t.desc.toLowerCase().includes(query))])]
+  }
+  if(['pins','recent'].includes(state.category))return state[state.category].map(byId)
+  return tools.filter(t=>state.category==='all'||state.category===t.group)
+ }
+ function item(t,illustrated=false){
+  return `<div class="item ${t.group}"><button data-tool="${t.id}" class="open grow">${desk?badge(t):rack?icon(t.icon):illustrated?print(t.id):''}${desk?`<span>${title(t)}<small>${t.desc}</small></span>`:title(t)}</button>${pin(t)}</div>`
+ }
+ function catalogue(){
+  const category=state.q.trim()?'matches':state.category
+  const list=matches()
+  const empty=`<div class="empty" role="status">${category==='pins'?'Pin a tool to keep it here.':'No matching tools.'}</div>`
+  if(rack)return `<div class="banks">${['all','network','developer','security','cloud','content','pins'].map(g=>nav(g,null,g==='cloud'?'MS & Azure':null)).join('')}</div><div class="pads">${list.map(t=>item(t)).join('')||empty}</div>`
+  const all=category==='all'
+  const showRecent=desk&&all&&prefs.recent
+  const rec=showRecent?`<div class="recent"><h2>Recently used</h2><div class="recent-grid">${state.recent.slice(0,3).map(byId).map(t=>`<button class="${t.group}" data-tool="${t.id}">${badge(t)}${icon('arrow-up-right')}<strong>${title(t)}</strong></button>`).join('')}</div></div>`:''
+  const shelf=book&&all&&state.pins.length?`<div class="shelf"><span>${icon('bookmark')}Pinned</span>${state.pins.slice(0,4).map(byId).map(t=>`<button data-tool="${t.id}">${print(t.id,'miniature')}${title(t)}</button>`).join('')}</div>`:''
+  const heading=desk?`<div class="heading row"><h1 class="grow">${label(category)}</h1><div class="modes">${['list','layout-grid'].map((i,k)=>`<button aria-label="${k?'Compact grid':'Detailed list'}" aria-pressed="${!!k===prefs.compact}" data-view="${k}" class="${!!k===prefs.compact?'active':''}">${icon(i)}</button>`).join('')}</div></div>`:all||category!=='matches'?'':`<div class="heading row section-name">${print(category)}<h2 class="grow">${label(category)}</h2>${nav('all','arrow-left','Index')}</div>`
+  const section=(group,rows)=>`<div class="group">${group?`<h2>${book?`<button data-go="${group}">${label(group)}${print(group)}</button>`:label(group)}</h2>`:''}<div class="items ${book&&!group?'browse':''}">${rows.map(t=>item(t,book&&!group)).join('')}</div></div>`
+  const body=all?Object.keys(groups).map(g=>section(g,list.filter(t=>t.group===g))).join(''):!list.length?empty:section('',list)
+  return rec+shelf+heading+`<div class="${book&&all?'columns':''} ${desk&&prefs.compact?'compact':''}">${body}</div>`
+ }
+ function home(){
+  if(book&&state.category!=='all'){
+   const categoryTitle=state.category==='cloud'?'Microsoft <em>&amp; Azure</em>':label(state.category)
+   return `<div class="chapter ${state.category}"><div><h1>${categoryTitle}</h1>${search()}</div>${print(state.category,"scene")}</div><div class="listing">${catalogue()}</div>`
+  }
+  const intro=book&&state.category==='all'&&prefs.art?`<div class="illustrated"><div><h1>Tool <em>index</em></h1>${search()}</div>${art}</div>`:`<div class="${rack?'console':book?'smallquery':''}">${search()}</div>`
+  return intro+`<div class="listing">${catalogue()}</div>`
+ }
+
+ function subnet(){
+  return `<div class="subwork"><div class="fields"><label>IP address or CIDR<input type="text" spellcheck="false" autocomplete="off" value="${escapeText(state.cidr)}" data-cidr></label><button class="action" data-network data-copy="">${icon('copy')} Copy CIDR</button></div>
+  <div class="range"><label for="prefix-${app.dataset.variant.replace(' ','')}">Prefix</label>${rack?'<button class="step" data-step="-1" aria-label="Decrease prefix">−</button>':''}<input id="prefix-${app.dataset.variant.replace(' ','')}" type="range" min="0" max="32" value="24">${rack?'<button class="step" data-step="1" aria-label="Increase prefix">+</button>':''}<output></output></div>
+  <div class="result" aria-live="polite"></div>${rack?'<div class="presets"></div>':''}</div>`
+ }
+ const copy=(v,l)=>`<button class="copy" aria-label="Copy ${l}" data-copy="${escapeText(v)}">${icon('copy')}</button>`
+ function calculate(){
+  const parsed=core.parseInput(state.cidr)
+  const range=$('.range input')
+  if(rack){
+   $('.presets').style.visibility=parsed?'visible':'hidden'
+   $('.subwork').classList.toggle('invalid',!parsed)
+  }
+  range.disabled=!parsed
+  $('[data-network]').disabled=!parsed
+  if(!parsed){
+   $('.range output').textContent='—'
+   $('.result').innerHTML='<p class="message invalid-hint">Enter an IPv4 or IPv6 address with an optional prefix, such as 10.0.0.0/24.</p>'
+   return
+  }
+  const {family,address}=parsed, prefix=parsed.prefix??core.DEFAULT_PREFIX[family], v4=family===4
+  const d=core.detailsFor(family,address,prefix)
+  const count=v4?32:128
+  range.max=count
+  $('[data-network]').dataset.copy=d.cidr
+  range.value=prefix
+  if(rack)$('.presets').innerHTML=(v4?[8,12,16,20,24,28,30,32]:[32,48,56,60,64,96,112,128]).map(n=>`<button data-preset="${n}" aria-pressed="${n===prefix}" class="cursor-interaction ${n===prefix?'active':''}">/${n}</button>`).join('')
+  $('.range output').textContent='/'+prefix
+  const stats=[['Network',d.cidr],['Addresses',d.totalAddresses.toLocaleString('en-GB')],v4?['Usable hosts',d.usableHosts.toLocaleString('en-GB')]:['Host bits',128-prefix]]
+  const values=v4?[['First host',d.firstHost],['Last host',d.lastHost],['Broadcast',d.broadcastAddress||'None'],['Subnet mask',d.netmask],['Wildcard mask',d.wildcardMask],['Type',d.addressType]]:[['First address',d.firstAddress],['Last address',d.lastAddress],['Type',d.addressType],['Reverse DNS',d.ptr]]
+  $('.result').innerHTML=`<div class="summary"><div class="stats">${stats.map(([l,v])=>`<div class="stat"><span class="tag">${l}</span><span class="data">${v}</span></div>`).join('')}</div>
+  <div class="bits" aria-hidden="true">${Array.from({length:count},(_,i)=>`<i class="${i<prefix?'net':'host'}"></i>`).join('')}</div>
+  <div class="divider"><span><i></i>${prefix} network bits</span><span><i class="host"></i>${count-prefix} host bits</span></div></div>
+  <div class="results">${values.map(([l,v])=>`<div class="value"><span class="tag">${l}</span><span class="data">${v}</span>${copy(v,l)}</div>`).join('')}</div><div class="message" role="status"></div>`
+  refresh($('.result'))
+ }
+ function updatePrefix(v){
+  const parsed=core.parseInput(state.cidr)
+  if(!parsed)return
+  state.cidr=parsed.address+'/'+Math.max(0,Math.min(Number($('.range input').max),v))
+  $('[data-cidr]').value=state.cidr
+  calculate()
+ }
+ function converter(){
+  return `<div class="row">${['Encode','Decode'].map((m,i)=>`<button class="mode ${state.decode===!!i?'active':''}" data-convert="${i}">${m}</button>`).join('')}</div>
+  <label><span class="row texthead">${state.decode?'Base64':'Text'}</span><textarea data-text spellcheck="false">${escapeText(state.text)}</textarea></label>
+  <div class="row texthead"><span class="grow">${state.decode?'Text':'Base64'}</span>${copy('','output')}</div>
+  <textarea aria-label="Output" readonly></textarea><div class="message" role="status"></div>`
+ }
+ function convert(){
+  const out=$('textarea[readonly]')
+  try {
+   if(state.decode)out.value=new TextDecoder('utf-8',{fatal:true}).decode(Uint8Array.from(atob(state.text),c=>c.charCodeAt(0)))
+   else out.value=btoa(Array.from(new TextEncoder().encode(state.text),b=>String.fromCharCode(b)).join(''))
+   $('.message').textContent=''
+  } catch {out.value='';$('.message').textContent='Enter Base64 containing UTF-8 text.'}
+  $('.copy').dataset.copy=out.value
+ }
+ function tool(){
+  const t=byId(state.active)
+  const more=tools.filter(other=>other.id!==t.id&&other.group===t.group).slice(0,4)
+  const related=book&&more.length?`<div class="related"><h2>More in ${label(t.group)}</h2><div class="group"><div class="browse">${more.map(other=>item(other,true)).join('')}</div></div></div>`:''
+  const preview=`<div class="preview"><p>${t.desc}</p><a class="action" href="https://russ.tools${t.path}" rel="noopener noreferrer" target="_blank">Open on russ.tools ${icon('arrow-up-right')}</a><p class="label">Opens the current site without your input.</p></div>`
+  return `<div class="tool ${t.group}"><div class="toolnav row"><button class="back" data-return>${icon('arrow-left')} ${label(state.category)}</button>${pin(t,true)}</div>${book?`<div class="plate"><div><small>${label(t.group)}</small><h1>${title(t)}</h1></div>${print(t.id)}</div>`:`<h1>${desk?badge(t):''}${title(t)}</h1>`}${t.id===sub?subnet():t.id==='base64'?converter():preview}${related}</div>`
+ }
+ function draw(top=false){
+  const page=state.active?tool():home()
+  app.style.setProperty('--lift',prefs.depth+'px')
+  app.innerHTML=desk?`<div class="layout">${sidebar()}<div class="workspace">${mast()+page}</div></div>`:`<div class="${book?'paper':'panel'}">${mast()+page}</div>`
+  if(state.active===sub)calculate()
+  if(state.active==='base64')convert()
+  refresh(app)
+  if(top)app.scrollTop=0
+ }
+ let position=0
+ function open(id){
+  if(!id){$('.search input')?.focus();return}
+  if(!state.active)position=app.scrollTop
+  if(id===sub&&core.parseInput(state.q))state.cidr=state.q.trim()
+  state.active=id
+  state.menu=false
+  state.recent=[id,...state.recent.filter(i=>i!==id)]
+  draw(true)
+ }
+ function filter(value){
+  state.q=value
+  $('.listing').innerHTML=catalogue()
+  $('.clear').hidden=!value
+  if(desk)$('.rail').outerHTML=sidebar()
+  refresh(app)
+ }
+ app.addEventListener('input',e=>{
+  const b=e.target
+  if(b.matches('.search input'))filter(b.value)
+  if(b.matches('[data-cidr]')) {state.cidr=b.value;calculate()}
+  if(b.matches('.range input'))updatePrefix(+b.value)
+  if(b.matches('[data-text]')){state.text=b.value;convert()}
+ })
+ function enter(){
+  const list=matches()
+  if(!state.q.trim()||!list.length){$('.search input').focus();return}
+  open(list[0].id)
+ }
+ app.addEventListener('keydown',e=>{
+  if(e.key==='Enter'&&e.target.matches('.search input'))enter()
+  if(e.key==='Enter'&&e.target.matches('[data-cidr]'))calculate()
+  if(e.key==='Escape'&&state.active)$('[data-return]').click()
+  else if(e.key==='Escape'&&state.q)$('[data-clear]').click()
+ })
+ app.addEventListener('click',async e=>{
+  const b=e.target.closest('button')
+  if(!b)return
+  const d=b.dataset
+  if(d.go){state.category=d.go;state.q='';state.active='';state.menu=false;draw(true)}
+  if(d.tool)open(d.tool)
+  if('return' in d){state.active='';draw();app.scrollTop=position}
+  if('theme' in d){app.dataset.mode=mode()==='dark'?'light':'dark';draw()}
+  if('menu' in d){state.menu=!state.menu;draw()}
+  if('clear' in d){$('.search input').value='';filter('');$('.search input').focus()}
+  if('enter' in d)enter()
+  if(d.preset){
+   updatePrefix(+d.preset)
+   $('[data-preset="'+d.preset+'"]')?.focus({preventScroll:true})
+  }
+  if(d.step)updatePrefix(+$('.range input').value+Number(d.step))
+  if(d.view){prefs.compact=d.view==='1';draw()}
+  if(d.convert){
+   const next=d.convert==='1'
+   if(next!==state.decode){state.text=$('textarea[readonly]').value;state.decode=next;draw()}
+  }
+  if(d.pin){
+   state.pins=state.pins.includes(d.pin)?state.pins.filter(k=>k!==d.pin):[d.pin,...state.pins]
+   draw()
+   $(`[data-pin="${d.pin}"]`)?.focus({preventScroll:true})
+  }
+  if('copy' in d){
+   try{
+    await navigator.clipboard.writeText(d.copy)
+    const original=b.innerHTML
+    if(!('network' in d))b.disabled=true
+    b.innerHTML=icon('check')+('network' in d?' Copied':'');refresh(b)
+    setTimeout(()=>{b.innerHTML=original;b.disabled=false;refresh(b)},1500)
+   }catch{if($('.message'))$('.message').textContent='Clipboard unavailable here. Select the value to copy it.'}
+  }
+ })
+ draw()
+ if(book)app.addEventListener('emblem',e=>{prefs.mark=e.detail;draw()})
+ if(globalThis.Tweak){
+  const tweak=new Tweak({container:app,onChange:()=>draw()})
+  if(desk){tweak.addToggle(prefs,'compact',{label:'Compact grid'});tweak.addToggle(prefs,'recent',{label:'Recently used'})}
+  if(book){
+   tweak.addSelect(prefs,'mark',{label:'Logo',options:[{label:'Octopus',value:'logo'},{label:'Lettering',value:'wordmark'}]})
+   tweak.addToggle(prefs,'art',{label:'Illustrated heading'})
+  }
+  if(rack)tweak.addSlider(prefs,'depth',{label:'Key depth',min:1,max:8,unit:'px'})
+ }
+}
+document.addEventListener('keydown',e=>{
+ if(e.key==='/'&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&!e.target.closest('input,textarea')){
+  const field=root.querySelector('[data-variant]:not([hidden]) .search input')
+  if(field){e.preventDefault();field.focus();field.select()}
+ }
+})
+})()
+</script>
+
+<script>
+{
+const apps=[...document.querySelectorAll('[data-variant]')]
+const [layouts,screens]=document.querySelectorAll('header nav')
+function choose(nav,i){[...nav.children].forEach((b,k)=>b.setAttribute('aria-pressed',k===i))}
+function current(){return apps.find(a=>!a.hidden)}
+function sync(){
+ const panel=current()
+ choose(screens,panel.querySelector('[data-cidr]')?1:panel.querySelector('[data-text]')?2:panel.querySelector('.tool')?-1:0)
+}
+function showScreen(i){
+ const app=current()
+ app.querySelector('.logo').click()
+ if(i)app.querySelector('[data-tool="'+(i===1?'subnet-calculator':'base64')+'"]').click()
+ sync()
+}
+function showLayout(i){
+ const screen=[...screens.children].findIndex(b=>b.getAttribute('aria-pressed')==='true')
+ apps.forEach((a,k)=>a.hidden=k!==i)
+ choose(layouts,i)
+ document.getElementById('identity').hidden=i!==1
+ if(screen>0||screen===0&&current().querySelector('.tool'))showScreen(screen)
+ sync()
+}
+;[...layouts.children].forEach((b,i)=>b.onclick=()=>showLayout(i))
+;[...screens.children].forEach((b,i)=>b.onclick=()=>showScreen(i))
+for(const a of apps)new MutationObserver(sync).observe(a,{childList:true})
+const selector=document.querySelector('#identity select')
+selector.onchange=()=>apps[1].dispatchEvent(new CustomEvent('emblem',{detail:selector.value}))
+const query=new URLSearchParams(location.search)
+showLayout(1)
+if(['logo','wordmark'].includes(query.get('mark'))){
+ selector.value=query.get('mark')
+ selector.onchange()
+}
+const match=[...current().querySelectorAll('[data-tool],[data-go]')].find(b=>b.dataset.tool===query.get('page')||b.dataset.go===query.get('page'))
+match?.click()
+}
+</script>
+</div>
+</html>

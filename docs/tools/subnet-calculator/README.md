@@ -7,7 +7,7 @@ Calculate IPv4 or IPv6 network details, divide a block visually by splitting and
 ## Quick start
 
 1. Enter an IPv4 or IPv6 address, with or without a CIDR prefix.
-2. If the address has no prefix, choose one from the Prefix control or accept the default.
+2. Use the **Prefix** slider or dropdown to change the prefix. With a valid address, either control updates the address and recalculates immediately. The defaults are `/24` for IPv4 and `/64` for IPv6.
 3. Select **Calculate** or press Enter.
 4. Review the normalized network, range, masks, totals, address type, and reverse-DNS form.
 5. Use the Divide table to split the network into halves or join siblings back together, or select **Plan by size** to have the subnets allocated for you.
@@ -37,7 +37,7 @@ Calculate IPv4 or IPv6 network details, divide a block visually by splitting and
 
 ## Subnetting tips
 
-- Recalculating a different address or prefix starts a new divide tree.
+- Changing the prefix or recalculating starts a new divide tree. Copy a share link first to keep a labelled plan.
 - IPv4 `/31` and `/32` networks have special host semantics; use the displayed totals and ranges in the context of your protocol.
 - IPv6 networks contain very large address counts, so the tool formats totals without converting them to unsafe JavaScript numbers.
 - **Copy share link** preserves the calculated network, the current split tree and any labels in the URL.

@@ -1,0 +1,23 @@
+---
+import { animatedArt } from './artwork.mjs';
+
+const { id, eager = false } = Astro.props;
+const name = id === 'microsoft-azure' ? 'cloud' : id;
+const src = `/art/${name}.svg`;
+const mascot = id === 'octopus';
+const [width, height] = mascot ? [122, 101] : id === 'index' ? [400, 252] : [200, 136];
+---
+<picture class="rt-art">
+  {animatedArt.includes(name) && (
+    <source media="(prefers-reduced-motion: reduce)" srcset={`/art/still/${name}.svg`} />
+  )}
+  <img
+    class={mascot ? 'rt-mascot' : 'rt-illustration'}
+    src={src}
+    width={width}
+    height={height}
+    alt=""
+    loading={eager ? 'eager' : 'lazy'}
+    decoding="async"
+  />
+</picture>

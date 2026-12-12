@@ -6,14 +6,6 @@ import { cn } from '@/lib/utils';
 register(flowchart);
 
 /**
- * Diagrams, drawn by Pele (https://pele.run) on a piece of the site's ink
- * band.
- *
- * Pele renders Mermaid flowchart syntax to SVG synchronously and themes it
- * through CSS variables, which `.rt-diagram` in shell.css points at the band
- * tokens. Only the flowchart type is registered, so this costs a tool about
- * 63 kB gzipped and nothing at all on tools that draw no diagram.
- *
  * Two components:
  *
  * - `FlowDiagram` takes Mermaid source, for anything that is a graph.
@@ -28,7 +20,10 @@ register(flowchart);
 /** Mermaid reads `"` as the end of a label; this is its own escape for one. */
 const esc = (text) => String(text).replace(/"/g, '#quot;');
 
-const CONFIG = { flowchart: { curve: 'step' } };
+const CONFIG = {
+  flowchart: { curve: 'step' },
+  gantt: { barHeight: 23, barGap: 6 },
+};
 
 const MIN_SCALE = 0.85;
 

@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 136" role="img" aria-label="CIDR Workbench">
+<title>CIDR Workbench</title>
+<style>svg{color:#22241e;--paper:#faf6ec;--print:#ef6435}@media(prefers-color-scheme:dark){svg{color:#f8f0da;--paper:#211f1a;--print:#fa7745}}
+</style>
+<style data-motion="">
+@media(prefers-reduced-motion:no-preference){
+  @keyframes divide {
+    0% { transform:translate(var(--x),-8px); opacity:0 }
+    68% { transform:translate(0,2px); opacity:1 }
+  }
+  @keyframes connect { from { opacity:0 } }
+  .link { animation:connect 180ms ease-out 710ms backwards }
+  .link.next { animation-delay:1.13s }
+  .branch { animation:divide 560ms ease-out var(--delay) backwards }
+}
+</style>
+<defs>
+ <pattern id="hatch" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(32)"><path d="M0 0V4" stroke="currentColor" stroke-width="1.8"/></pattern>
+ <pattern id="dots" width="4" height="4" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".86" fill="currentColor"/></pattern>
+</defs>
+<circle cx="126" cy="55" r="45" fill="var(--print)" stroke="none" stroke-width="2.4"/><ellipse cx="102" cy="112" rx="77" ry="10" fill="url(#dots)" stroke="none" stroke-width="2.4"/>
+<g stroke-linecap="round" stroke-linejoin="round">
+ <path d="M20 42h12m-6 -6v12" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M165 21h8m-4 -4v8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M174 76h12m-6 -6v12" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="40" cy="18" r="1.8" fill="currentColor" stroke="none" stroke-width="2.4"/><circle cx="22" cy="84" r="1.6" fill="currentColor" stroke="none" stroke-width="2.4"/>
+ <g transform="translate(39 32)">
+ <path d="M0 0l9 -4.5h110l-9 4.5z" fill="var(--paper)" stroke="currentColor" stroke-width="2.4"/>
+ <path d="M110 0l9 -4.5v18l-9 4.5z" fill="var(--paper)" stroke="currentColor" stroke-width="2.4"/>
+ <path d="M110 0l9 -4.5v18l-9 4.5z" fill="url(#hatch)" stroke="currentColor" stroke-width="2.4"/>
+ <rect x="0" y="0" width="110" height="18" rx="1" fill="var(--paper)" stroke="currentColor" stroke-width="2.4"/>
+ </g>
+ <path d="M45 38h57.2" fill="none" stroke="currentColor" stroke-width="2"/>
+ <g class="branch" style="--x:12px;--delay:720ms">
+ <g transform="translate(39 61)">
+ <path d="M0 0l9 -4.5h50l-9 4.5z" fill="var(--paper)" stroke="currentColor" stroke-width="2.4"/>
+ <path d="M50 0l9 -4.5v18l-9 4.5z" fill="var(--paper)" stroke="currentColor" stroke-width="2.4"/>
+ <path d="M50 0l9 -4.5v18l-9 4.5z" fill="url(#hatch)" stroke="currentColor" stroke-width="2.4"/>
+ <rect x="0" y="0" width="50" height="18" rx="1" fill="var(--print)" stroke="currentColor" stroke-width="2.4"/>
+ </g>
+ <path d="M45 67h26" fill="none" stroke="currentColor" stroke-width="2"/>
+ </g>
+ <g class="branch" style="--x:-12px;--delay:720ms">
+ <g transform="translate(99 61)">
+ <path d="M0 0l9 -4.5h50l-9 4.5z" fill="var(--paper)" stroke="currentColor" stroke-width="2.4"/>
+ <path d="M50 0l9 -4.5v18l-9 4.5z" fill="var(--paper)" stroke="currentColor" stroke-width="2.4"/>
+ <path d="M50 0l9 -4.5v18l-9 4.5z" fill="url(#hatch)" stroke="currentColor" stroke-width="2.4"/>
+ <rect x="0" y="0" width="50" height="18" rx="1" fill="currentColor" stroke="currentColor" stroke-width="2.4"/>
+ </g>
+ <path d="M105 67h26" fill="none" stroke="var(--paper)" stroke-width="2"/>
+ </g>
+ <g class="branch" style="--x:10px;--delay:1140ms">
+ <g transform="translate(39 91)">
+ <path d="M0 0l9 -4.5h20l-9 4.5z" fill="var(--paper)" stroke="currentColor" stroke-width="2.4"/>
+ <path d="M20 0l9 -4.5v18l-9 4.5z" fill="var(--paper)" stroke="currentColor" stroke-width="2.4"/>
+ <path d="M20 0l9 -4.5v18l-9 4.5z" fill="url(#hatch)" stroke="currentColor" stroke-width="2.4"/>
+ <rect x="0" y="0" width="20" height="18" rx="1" fill="var(--paper)" stroke="currentColor" stroke-width="2.4"/>
+ </g>
+ <path d="M45 97h10.4" fill="none" stroke="currentColor" stroke-width="2"/>
+ </g>
+ <g class="branch" style="--x:-10px;--delay:1140ms">
+ <g transform="translate(69 91)">
+ <path d="M0 0l9 -4.5h20l-9 4.5z" fill="var(--paper)" stroke="currentColor" stroke-width="2.4"/>
+ <path d="M20 0l9 -4.5v18l-9 4.5z" fill="var(--paper)" stroke="currentColor" stroke-width="2.4"/>
+ <path d="M20 0l9 -4.5v18l-9 4.5z" fill="url(#hatch)" stroke="currentColor" stroke-width="2.4"/>
+ <rect x="0" y="0" width="20" height="18" rx="1" fill="var(--paper)" stroke="currentColor" stroke-width="2.4"/>
+ </g>
+ <path d="M75 97h10.4" fill="none" stroke="currentColor" stroke-width="2"/>
+ </g>
+ <g class="branch" style="--x:10px;--delay:1140ms">
+ <g transform="translate(99 91)">
+ <path d="M0 0l9 -4.5h20l-9 4.5z" fill="var(--paper)" stroke="currentColor" stroke-width="2.4"/>
+ <path d="M20 0l9 -4.5v18l-9 4.5z" fill="var(--paper)" stroke="currentColor" stroke-width="2.4"/>
+ <path d="M20 0l9 -4.5v18l-9 4.5z" fill="url(#hatch)" stroke="currentColor" stroke-width="2.4"/>
+ <rect x="0" y="0" width="20" height="18" rx="1" fill="var(--print)" stroke="currentColor" stroke-width="2.4"/>
+ </g>
+ <path d="M105 97h10.4" fill="none" stroke="currentColor" stroke-width="2"/>
+ </g>
+ <g class="branch" style="--x:-10px;--delay:1140ms">
+ <g transform="translate(129 91)">
+ <path d="M0 0l9 -4.5h20l-9 4.5z" fill="var(--paper)" stroke="currentColor" stroke-width="2.4"/>
+ <path d="M20 0l9 -4.5v18l-9 4.5z" fill="var(--paper)" stroke="currentColor" stroke-width="2.4"/>
+ <path d="M20 0l9 -4.5v18l-9 4.5z" fill="url(#hatch)" stroke="currentColor" stroke-width="2.4"/>
+ <rect x="0" y="0" width="20" height="18" rx="1" fill="var(--paper)" stroke="currentColor" stroke-width="2.4"/>
+ </g>
+ <path d="M135 97h10.4" fill="none" stroke="currentColor" stroke-width="2"/>
+ </g>
+ <path class="link" d="M94 50v4H64v4M94 54h30v4" fill="none" stroke="currentColor" stroke-width="2.4"/>
+ <path class="link next" d="M64 80v3H49v5M64 83h14v5M124 80v3h-15v5M124 83h15v5" fill="none" stroke="currentColor" stroke-width="2.4"/>
+</g>
+</svg>

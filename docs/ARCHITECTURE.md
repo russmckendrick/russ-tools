@@ -33,7 +33,7 @@ Commands: `pnpm dev`, `pnpm build` (output `dist/`), `pnpm preview`.
 | `astro.config.mjs` | The single build configuration. Astro carries its own Vite config; there is no `vite.config.js`. |
 | `src/pages/` | The page sources: `index.astro`, `[tool].astro`, `[tool]/help.astro`, `delete.astro`, `404.astro`. |
 | `src/layouts/` | `BaseLayout.astro` (head, theme, chrome) and `ToolLayout.astro` (the per-tool page furniture). |
-| `src/shell/` | Astro chrome and the plain-JS modules it reads: categories, appearance controls, site identity, the shared Lucide tool icons. |
+| `src/shell/` | Astro chrome and the plain-JS modules it reads: categories, appearance controls, site identity, the illustrated directory and shared custom tool glyphs. |
 | `src/tools/<id>/` | One folder per tool: `manifest.mjs`, `island.jsx`, and whatever `lib/`, `components/` or `hooks/` that tool needs. |
 | `src/tools/registry.mjs` | The registry. `loadManifests.mjs` is its plain-Node twin. |
 | `src/bridge/ToolIsland.jsx` | The one island entry that mounts any tool's React component. |
@@ -88,7 +88,7 @@ a static build that pathname is the *output file* rather than the served URL.
 
 `ToolLayout.astro` builds a tool page from its manifest alone: the `SoftwareApplication`
 and `BreadcrumbList` schema nodes, the SEO title, the canonical, the Open Graph card path,
-the breadcrumb, the icon, the `h1` and the one-line description — then a single slot for
+the breadcrumb, the bookmark, the SVG illustration, the `h1` and the one-line description — then a single slot for
 the tool. A tool cannot reach the head, cannot set its own colour, and cannot invent its
 own page furniture.
 
@@ -233,10 +233,15 @@ icon renderer (`tool-icon.jsx`) sharing `src/shell/icons.mjs` with the Astro
 
 ### `src/shell/`
 
-Astro-side chrome — `SiteMark`, `HeaderActions`, `AppearanceControls`, `ToolCard`,
-`ToolIcon` and `PastePanel` — plus the plain modules both sides read: `categories.mjs`,
-`site.mjs` (one site name, one theme colour, one author, the shared schema.org nodes),
-`icons.mjs` and `appearance-controls.js`.
+[Field Guide](FIELD_GUIDE.md) gives a detailed file map. `SiteMark` assembles
+the mascot and wordmark. `Illustration` loads standalone, theme-aware SVGs from
+`public/art/`. Tool illustrations use the manifest ID. `icons.mjs` separately
+holds the small UI glyphs.
+
+`catalogue.js` enhances the static list and supplies a resolver to the shared
+paste handler. It handles chapter fragments, history navigation and the shareable
+name filter. `yourToolsStrip.js` keeps bookmarks synchronised with tool headers.
+`appearance-controls.js` handles the theme cycle.
 
 Shell CSS classes in `src/styles/shell.css` are all `rt-`-prefixed. An unprefixed class
 here collides with a Tailwind utility of the same name — `.grid` did exactly that, and the
@@ -252,7 +257,7 @@ DESIGN.md (YAML front matter)
       → src/styles/globals.css          [light peers, shadcn aliases, hand-held tokens]
 ```
 
-`DESIGN.md`'s front matter carries the graphite dark tokens and their bone `-light` peers.
+`DESIGN.md`'s front matter carries the warm dark tokens and their paper `-light` peers.
 The generator exports them into `tokens.generated.css`; `globals.css` does only the jobs
 the exporter cannot — switch the light peers in under `:root.light` and
 `prefers-color-scheme`, and alias the shadcn names the components render against by
@@ -285,8 +290,8 @@ Three colour roles exist because a single token could not do both jobs:
 
 | Pair | Why |
 |---|---|
-| `category-*` / `category-fill-*` | the text hue is deepened in light mode to clear 4.5:1 on bone; the fill is identical in both themes because the ink on it is always graphite |
-| `primary` / `primary-text` | the chartreuse accent is 1.18:1 on bone, so it is a fill only; `primary-text` is the accent in dark and an olive derivative in light, and is what `--color-ring` points at |
+| `category-*` / `category-fill-*` | the text hue is deepened in light mode to clear 4.5:1 on paper; the fill is identical in both themes because the ink on it is always graphite |
+| `primary` / `primary-text` | the orange action fill takes dark ink. The text colour deepens on paper and also supplies `--color-ring` |
 | `on-primary` / `on-status` | the accent takes graphite ink in both themes; the status hues are bright in dark and deep in light, so their ink flips |
 
 ### Three name collisions with Tailwind's own scales
@@ -309,20 +314,14 @@ a class was written, only the rendered DOM proves it was applied.
 One class applies one type step — `text-title-sm` carries its own weight, line-height and
 letter-spacing, so nothing goes beside it.
 
-## The category-hue system
+## Categories and the catalogue
 
-`src/shell/categories.mjs` defines six categories in render order: `network`, `azure`,
-`microsoft`, `security`, `developer`, `content`. Each carries a label and a schema.org
-`applicationCategory`.
-
-A tool's `category` selects its hue everywhere it appears. `ToolLayout` sets `--cat:
-var(--color-category-<category>)` once on the page wrapper, and everything below inherits
-it — the icon tile, the breadcrumb, badges, borders, small type and the hover glow.
-
-The division of labour is deliberate: **the accent acts, the category labels.** Buttons,
-toggles, sliders and focus rings are `primary` in both themes. A category hue is never a
-large fill — it has to clear 4.5:1 as text, and the security amber at 4.5:1 is brown, so a
-button filled with it is a brown slab.
+`src/shell/categories.mjs` maps each category to its label, schema.org application
+category and directory group. The index orders the groups and merges Microsoft
+and Azure for browsing. The manifest categories stay separate for the schema and
+tool metadata. `ToolLayout` sets `--cat` and `--cat-fill` once for nested controls.
+Field Guide uses a shared orange family for the aliases. Inline category labels
+use the theme-specific text token. A solid badge uses the fill and its matching ink.
 
 ## How a deep link works, end to end
 

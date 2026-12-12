@@ -1,0 +1,110 @@
+import { expect, test } from '@playwright/test';
+
+test('a chapter link opens an illustrated list and survives history navigation', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 800 });
+  await page.goto('/');
+  await page.getByRole('link', { name: 'Microsoft & Azure' }).click();
+  await expect(page).toHaveURL(/#microsoft-azure$/);
+  await expect(page.locator('#rt-hero img')).toHaveAttribute('src', '/art/cloud.svg');
+  await expect(page.locator('#filters [aria-checked=true]')).toBeInViewport({ ratio: 0.95 });
+  await expect(page.locator('#board .rt-card:visible img').first()).toBeVisible();
+  await page.goBack();
+  await expect(page.locator('h1')).toHaveText('Tool index');
+  await expect(page.locator('#board .rt-card img:visible')).toHaveCount(0);
+  await page.goForward();
+  await expect(page.locator('h1')).toHaveText('Microsoft & Azure');
+});
+
+test('pasted values stay out of the catalogue URL, typed names open tools', async ({ page }) => {
+  await page.goto('/?q=subnet');
+  const field = page.getByRole('searchbox');
+  await expect(field).toHaveValue('subnet');
+  await field.dispatchEvent('paste');
+  await field.fill('dns');
+  await expect(page).toHaveURL('/');
+  await field.fill('example.com');
+  await expect(page.locator('#rt-jump-hint a').first()).toBeVisible();
+  await field.press('Escape');
+  await page.locator('h1').click();
+  await page.keyboard.press('/');
+  await expect(field).toBeFocused();
+  await field.fill('dns');
+  await expect(page).toHaveURL('/?q=dns');
+  await field.press('Enter');
+  await expect(page).toHaveURL('/dns-lookup');
+});
+
+test('the tool bookmark shares its pressed state with the catalogue', async ({ page }) => {
+  await page.goto('/base64');
+  const pin = page.getByRole('button', { name: 'Pin Base64 Encoder/Decoder' });
+  await pin.click();
+  await expect(pin).toHaveAttribute('aria-pressed', 'true');
+  await page.locator('.rt-brand').click();
+  await expect(pin).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('#rt-mine [data-group=pinned] a')).toHaveAttribute('href', '/base64');
+  await pin.click();
+  await page.goto('/base64');
+  await expect(pin).toHaveAttribute('aria-pressed', 'false');
+});
+
+test('reduced motion leaves the artwork visible without an entrance or hover animation', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce', colorScheme: 'dark' });
+  await page.goto('/');
+  const hero = page.locator('#rt-hero img');
+  const art = (name) => new URL(`/art/still/${name}.svg`, page.url()).href;
+  await expect(hero).toHaveJSProperty('currentSrc', art('index'));
+  await expect(page.locator('.rt-mascot').first()).toHaveJSProperty('currentSrc', art('octopus'));
+  const image = await hero.boundingBox();
+  const title = await page.locator('h1').boundingBox();
+  expect(image.x).toBeGreaterThanOrEqual(title.x + title.width - 1);
+  expect(image.y).toBeLessThan(title.y + title.height);
+  expect(image.y + image.height).toBeGreaterThan(title.y);
+  await page.locator('.rt-brand').hover();
+  for (const selector of ['.rt-mascot', '#rt-hero img', '.rt-section']) {
+    const item = page.locator(selector).first();
+    await expect(item).toHaveCSS('animation-name', 'none');
+    await expect(item).toHaveCSS('opacity', '1');
+  }
+  await page.getByRole('link', { name: 'Microsoft & Azure' }).click();
+  await expect(hero).toHaveJSProperty('currentSrc', art('cloud'));
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await expect(hero).toHaveJSProperty('currentSrc', new URL('/art/cloud.svg', page.url()).href);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await expect(hero).toHaveJSProperty('currentSrc', art('cloud'));
+});
+
+test('prefix slider and selector update the same CIDR in both address families', async ({ page }) => {
+  for (const [ip, prefix, bits] of [['192.168.1.130', 25, 32], ['2001:db8::', 48, 128]]) {
+    await page.goto(`/subnet-calculator/${ip}/${prefix}`);
+    const range = page.getByRole('slider', { name: 'Adjust prefix length' });
+    await expect(range).toHaveAttribute('max', String(bits));
+    await expect(range).toHaveValue(String(prefix));
+    await range.press('ArrowRight');
+    await expect(page.locator('#prefix-select')).toHaveText(`/${prefix + 1}`);
+    await expect(page.locator('#cidr-input')).toHaveValue(`${ip}/${prefix + 1}`);
+    await page.locator('#prefix-select').click();
+    await page.getByRole('option', { name: `/${prefix}`, exact: true }).click();
+    await expect(range).toHaveValue(String(prefix));
+    await expect(page.locator('#cidr-input')).toHaveValue(`${ip}/${prefix}`);
+  }
+});
+
+test('long Azure operations wrap within the phone help page', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 720 });
+  await page.goto('/azure-rbac/help');
+  await expect(page.locator('.rt-help-article')).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+});
+
+test('IPv4 headline values fit their columns', async ({ page }) => {
+  await page.goto('/subnet-calculator/192.168.123.130/25');
+  const values = page.locator('dl').filter({ hasText: 'Usable hosts' }).first().locator('dd');
+  await expect(values).toHaveCount(4);
+  for (const width of [1280, 820, 320]) {
+    await page.setViewportSize({ width, height: 800 });
+    await page.evaluate(() => document.fonts.ready);
+    await expect.poll(() => values.evaluateAll((nodes) => nodes.every((node) =>
+      node.scrollWidth <= node.clientWidth && node.offsetHeight <= Math.ceil(parseFloat(getComputedStyle(node).lineHeight))
+    ))).toBe(true);
+  }
+});

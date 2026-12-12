@@ -30,43 +30,34 @@ any styling.** It follows the [Stitch DESIGN.md spec](https://stitch.withgoogle.
 (YAML token front matter + prose rationale) and is the single source of truth for colour,
 type, layout, shape and components.
 
-Short version — the language is **Datasheet** (it replaced Stacks in November 2026;
-the token *names* survived, every value changed): **flat and ruled** — structure is a 1px
-`rule` and white space, no offset shadows, radii of 4/6/8/12px. The site header and the
-head of every page sit on one deep **ink band** (`band`, `band-raised`, `band-outline`,
-`on-band`, `on-band-muted`), identical in both themes; anything on it uses band tokens and
-acts in `accent-bright`, never `primary`. Below the band the ground is white in light and
-green-black in dark, *no other palettes*. One green accent that only ever appears on
-something you can press: mint in dark, a deep green (`#0b6b43`) in light, where fill and
-text share the value. The six category hues still label badges **inside** tools; the shell
-(catalogue, tool header) no longer draws them. **IBM Plex Sans** for everything that is
-read, **IBM Plex Mono** for data and small uppercase labels. Tool and group glyphs are
-**custom-drawn** in `src/shell/icons.mjs`. No section numbering and no marketing copy in a
-page head. Use semantic tokens, never raw Tailwind palette classes (`bg-green-50`) —
-ESLint **errors** on those across `src/tools/` and `src/components/ui/`.
+**Field Guide** is the production design. Read [DESIGN.md](DESIGN.md) and the
+[maintenance guide](docs/FIELD_GUIDE.md). The comparison under
+`design/proposals/2026-12-layouts/` is a historical snapshot.
 
-**`src/components/ui/` is the design surface — change the component, not the call site.**
-Every tool renders through it (48 files use the card, 47 the button), so it is the one
-place a change reaches all fifteen tools at once, and it is now written against DESIGN.md
-rather than shadcn's stock values. Notably: the default badge takes `var(--cat)` and the
-`category` badge `var(--cat-fill)`, both set once per page by `ToolLayout` from the
-manifest's `category` — a tool never names a colour. The focus ring is `--color-ring`,
-which resolves to `primary-text` (the accent in dark, a deep green in light);
-the raw accent is ~1.6:1 on paper and cannot be a ring or text there. There is one `<Toaster/>`
-(`ui/toaster.jsx`, mounted by `ToolIsland`), one tool-level help affordance (the prerendered
-`/<tool>/help` page — `src/pages/[tool]/help.astro`, linked from the band by `ToolLayout.astro`; the
-old drawer `ui/help-dialog.jsx` and `ui/sheet.jsx` are deleted), one field-level hint
-(`ui/help-hint.jsx`), one copy control (`ui/copy-button.jsx`, which confirms in place with a
-tick and only toasts on failure), one ruled list of named, copyable values
-(`ui/value-list.jsx`), and
-one source for the Material tool icons (`src/shell/icons.mjs`, rendered by the Astro
-`ToolIcon` and the React `ui/tool-icon.jsx`).
+Warm paper, ink rules and orange connect the directory, tools and Help. Use
+`font-editorial` for serif headings, IBM Plex Sans for controls and prose and IBM
+Plex Mono for technical data. Use semantic tokens. `primary` fills a control,
+`on-primary` is its ink and `primary-text` is for links and focus. The Astro
+slot named `band` inherits the page background. Diagrams inherit the active page theme.
+Keep headings unnumbered and omit marketing copy. `src/styles/shell.css` imports
+`field-guide.css` and `motion.css`. Respect reduced motion in styles, SVG and JS.
 
-**Page actions live on the band.** `ToolLayout.astro` prerenders the action row beside the
-breadcrumb (`[data-tool-actions]`) with the Help link already in it; a tool's own page-level
-action goes through `<ToolAction>` (`ui/tool-actions.jsx`), which `ToolIsland` portals into the
-slot beside Help. `.rt-band .rt-tool-acts :is(a, button)` in `shell.css` redraws whatever lands
-there in band tokens, so a tool passes an ordinary `<Button>` and never styles it for the band.
+The directory is prerendered from manifests. `src/shell/catalogue.js` switches
+between compact lists and illustrated results. The shared field filters names and
+suggests tools for values. Keep pasted and dropped values out of `?q=`. Maintain
+the group fragments used by breadcrumbs and the keyboard radio-group behaviour.
+
+**`src/components/ui/` is the design surface.** Change the shared component to reach
+all islands. Use `ui/help-hint.jsx` for field help, `ui/copy-button.jsx` for in-place
+copy feedback and `ui/value-list.jsx` for ruled lists of copyable values. The shared
+`<Toaster/>` is mounted once by `ToolIsland`. `src/shell/icons.mjs` supplies small
+interface glyphs for the Astro and React tool icon renderers.
+
+**Page actions sit beside the breadcrumb.** `ToolLayout.astro` owns
+`[data-tool-actions]`, the bookmark, and the link to `/<tool>/help`. The tool's own
+action goes through `<ToolAction>` in `ui/tool-actions.jsx` to the portal slot.
+`PinButton.astro` is shared with the index. `yourToolsStrip.js` synchronises the
+pressed state on both surfaces, including storage events and restored pages.
 
 **The index remembers, in the browser only.** `rt:shell:pinned` and `rt:shell:recent` hold
 tool ids behind the "Your tools" strip (`src/shell/YourTools.astro`). All of the logic is
@@ -87,12 +78,12 @@ its panel instead; and an ID or address in a table cell is `whitespace-nowrap` o
 `[overflow-wrap:anywhere]`, never `break-all` — `break-all` in an auto-layout table collapses
 the column to one character and made each licence row 130px tall.
 
-**The site mark is the hex key** (`src/shell/SiteMark.astro`, adopted 2026-11-14 from
-`design/proposals/2026-11-identity/`, on the existing green): a key bent to the "r" and the bolt
-it turns, which is the dot of russ.tools. Two filled shapes — the key in `currentColor`, the bolt
-in `--rt-mark-bolt` — so it is not drawn with the 1.75px pen the tool glyphs use. That one file is
-the only drawing: the OG cards and every icon file are generated from it. The proposal's copper,
-blue and violet schemes were **not** adopted.
+**The site mark** pairs `public/art/octopus.svg` and `public/art/wordmark.svg`
+in `src/shell/SiteMark.astro`. Every tool needs `public/art/<manifest-id>.svg`
+with a 200 × 136 viewBox and both colour schemes. Use `Illustration.astro` for
+placement. The combined Microsoft & Azure chapter maps to `cloud.svg`. Rebuild
+icons when the octopus changes and regenerate social cards after art, palette or
+manifest copy changes. `src/shell/illustrations.test.js` covers art and built pages.
 
 **Shell CSS classes are `rt-`-prefixed** (`src/styles/shell.css`). They were bare before,
 and `.grid` collided with Tailwind's `grid` utility — the shell's rule won, so every
@@ -122,11 +113,9 @@ letter-spacing — never put a `font-*`, `leading-*` or `tracking-*` beside it. 
 stock sizes (`text-sm`, `text-lg`) are off-scale and ESLint blocks them: **error** in
 `src/components/ui/`, **warning** in tools.
 
-**The accent acts; the category labels.** Buttons, toggles, sliders and focus rings are
-`primary` in both themes. `--cat` (set once per page by `ToolLayout` from the manifest's
-`category`) is for the icon tile, badges, borders, small type and the hover glow — never a
-large fill. A category hue must clear 4.5:1 as text, and the amber security hue at 4.5:1 is
-brown, so filling a button with it produced a brown slab on every security tool.
+**Use `--cat` for inline category labels and `--cat-fill` for solid badges.**
+The role aliases share orange in Field Guide. Preserve the two inherited properties
+from `ToolLayout` and use `on-category-fill` for the badge text.
 
 **The token layer is generated — do not hand-edit hexes.** `src/styles/tokens.generated.css`
 comes from `DESIGN.md` via `pnpm generate:tokens`; `src/styles/globals.css` only switches the
@@ -143,7 +132,7 @@ or if any pair drops below its WCAG floor — it has caught five real contrast f
 
 A prior version of this file misdescribed the codebase. Corrected facts:
 
-- There are **33 tools** (2026-11-14). Don't take a count from prose anywhere — the generated tables
+- The generated tables
   in the READMEs are the only inventory that is checked (`src/tools/docs.test.js`).
 - Theming is a **pre-paint inline script** in `BaseLayout.astro` reading `vite-ui-theme`
   from localStorage, plus `src/shell/appearance-controls.js`. There is no React theme
@@ -188,11 +177,11 @@ lockfile is `pnpm-lock.yaml`. A stale, gitignored `package-lock.json` may linger
   stable contract and an unpinned upgrade would fail the drift test on an untouched file.
   It reads only `colors`, `typography`, `rounded` and `spacing`; `borderWidth`, `shadow`,
   `motion` and `components` are documentation, transcribed by hand into `globals.css`.
-- `pnpm test` — Vitest (2982 tests; **keep these green**) · `pnpm test:watch` to iterate.
+- `pnpm test` — Vitest · `pnpm test:watch` to iterate.
   The count dropped from ~1000 when the palettes were retired: `tokens.contrast.test.js`
   ran its pair list over 12 palette/mode combinations and now runs it over 2. It measures
   *more* roles than before, against fewer themes.
-- `pnpm test:e2e` — Playwright deep-link, help and API matrix (144 tests) against
+- `pnpm test:e2e` — Playwright Field Guide, deep-link, help and API tests against
   `wrangler pages dev`. It reuses whatever is already listening on :8788, so a stale
   server gets tested instead of the build — `PW_PORT=8798 pnpm test:e2e` moves it.
 - `pnpm lint` — ESLint. **0 errors, and CI blocks on that.** 6 warnings remain
@@ -201,8 +190,8 @@ lockfile is `pnpm-lock.yaml`. A stale, gitignored `package-lock.json` may linger
 - `pnpm generate:sitemap` — regenerate `public/sitemap.xml` **from the manifests**
 - `pnpm generate:og` — regenerate the Open Graph cards (Playwright; commits PNGs)
 - `pnpm generate:icons` — regenerate `public/assets/logo.svg`, `favicon.ico` and the touch /
-  home-screen PNGs from `src/shell/SiteMark.astro` and the token layer (Playwright; commits them).
-  Run both after changing the mark or the band / accent colours.
+  home-screen PNGs from `public/art/octopus.svg` and the token layer (Playwright; commits them).
+  Run both after changing the mascot or the icon colours.
 - `pnpm generate:docs` — regenerate the tool tables in `README.md` and `docs/README.md`
 - `pnpm refresh:all` — run every `refresh:*` script (the bundled Microsoft datasets under
   `src/data/`). `.github/workflows/refresh-data.yml` runs it weekly and opens a pull request
@@ -380,8 +369,9 @@ marks reach the bundle. The filled Material set was retired with Stacks, and the
 
 **Diagrams are drawn by `pele`** (Mermaid syntax to themeable SVG, zero dependencies), via
 `src/components/ui/tree-diagram.jsx`. Import from `pele/core` and register only the diagram
-types in use — the bare `pele` entry pulls in every type (about 230 kB gzipped against
-about 63 kB for flowchart alone). Do not add `mermaid` itself.
+types in use. Keep the `--pele-*` variables in `src/styles/shell.css` tied to the
+active theme. Test labels both inside and outside narrow bars. See
+[SVG charts](docs/FIELD_GUIDE.md#svg-charts). Do not add `mermaid` itself.
 
 ## Traps and open issues
 
@@ -391,22 +381,14 @@ about 63 kB for flowchart alone). Do not add `mermaid` itself.
   objects, so `toEqual` against a plain object fails — compare structurally.
 - **Gotcha:** JSX attribute string literals do **not** process escapes — `value="\t"` is a
   backslash and a `t`, not a tab. Use `value={'\t'}`.
-- **Gotcha:** each category has **two** hues and they are not interchangeable.
-  `--cat` / `--color-category-*` is the TEXT hue, deepened in light mode to clear 4.5:1 on
-  bone. `--cat-fill` / `--color-category-fill-*` is the solid badge block, identical in
-  both themes because the ink on it is always graphite. Putting a text hue behind that ink
-  measures 1.6:1. `category-accent.test.js` guards both slots, in both directions.
+- **Gotcha:** `category-accent.test.js` guards the two slots for category text and
+  solid fills. Only the text token changes between themes.
 - **Gotcha:** ink on a solid *status* fill is `on-status`, not `on-primary`. The accent is
   bright in both themes and takes graphite ink; the status hues flip, so their ink flips
   too. `src/styles/tokens.contrast.test.js` measures every pair in both themes, so a
   hand-tuned hex in `globals.css` will fail `pnpm test`.
-- **Gotcha:** `--color-ring` is `primary-text`, which is a deep green in light and mint in
-  dark. On the ink band neither is right in light mode, so `shell.css` rings everything on
-  the header and band in `accent-bright` instead.
-- **Gotcha:** entrance animations use `backwards` fill, so a tab that loads in the
-  background holds its first (invisible) frame until it is shown. In the in-app browser
-  pane this looks like a blank band; `document.getAnimations().forEach(a => a.finish())`
-  shows the settled page.
+- **Gotcha:** `--color-ring` uses `primary-text`, a deeper orange on light paper.
+  Test focus with both themes. Check settled views as well as reduced motion.
 
 All six bugs found in the Phase 0 audit are **fixed** (Microsoft Portals `undefined/…` URLs,
 azure-kql missing `persist`, markdown-table undo/redo + tab delimiter, sharelink

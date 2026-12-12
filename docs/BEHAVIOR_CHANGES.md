@@ -24,6 +24,25 @@ Two rules:
 
 ## Landed
 
+### Field Guide directory and prefix controls (2026-12-12)
+
+- The directory heading is “Tool index”. A chapter heading opens the illustrated
+  category view. The filtering row now calls the full list “All tools”. Back and
+  Forward restore chapter selections.
+- Name filtering and paste suggestions share a field. A name match takes priority.
+  Enter opens its destination. The index writes `q` for eligible typed name
+  substrings only and excludes pasted or dropped values. Existing query links
+  are still read. Opening a suggestion follows its usual deep link.
+- A tool can be pinned directly from its header. The bookmark shares the existing
+  `rt:shell:pinned` list with the directory. Help still leaves visit history alone.
+- The Subnet Calculator adds a prefix slider. Changing either prefix control
+  updates the CIDR input and recalculates a valid address. This keeps a subsequent
+  Calculate from restoring an earlier prefix embedded in the input. Recalculation
+  starts a fresh divide tree. Existing path and share payload formats are unchanged.
+
+[Browser checks](../e2e/field-guide.spec.js) cover these flows alongside the
+[deep-link suite](../e2e/deeplinks.spec.js).
+
 ### Conditional Access: five application names were wrong, and are corrected (2026-11-14)
 
 The explainer names the applications a policy targets from a short list in

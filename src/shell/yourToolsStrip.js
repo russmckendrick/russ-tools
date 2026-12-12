@@ -6,21 +6,22 @@ import {
   clearRecent,
   flipPin,
   renderStrip,
+  pinnedIds,
 } from './yourTools.js';
 
 export function wireYourTools({ settle = (mutate) => mutate(), announce = () => {} } = {}) {
   const strip = document.getElementById('rt-mine');
-  if (!strip || !canRemember()) return;
+  if (!canRemember()) return;
 
   const pins = [...document.querySelectorAll('.rt-pin')];
-  const syncFade = edgeFade(strip.querySelector('.rt-mine-scroll'));
+  const syncFade = strip && edgeFade(strip.querySelector('.rt-mine-scroll'));
 
   const paint = () => {
-    const lists = renderStrip(strip);
+    const pinned = strip ? renderStrip(strip).pinned : pinnedIds();
     for (const pin of pins) {
-      pin.setAttribute('aria-pressed', String(lists.pinned.includes(pin.dataset.pin)));
+      pin.setAttribute('aria-pressed', String(pinned.includes(pin.dataset.pin)));
     }
-    syncFade();
+    syncFade?.();
   };
 
   document.addEventListener('click', (event) => {
@@ -30,7 +31,7 @@ export function wireYourTools({ settle = (mutate) => mutate(), announce = () => 
     settle(paint);
   });
 
-  document.getElementById('rt-mine-clear').addEventListener('click', () => {
+  document.getElementById('rt-mine-clear')?.addEventListener('click', () => {
     clearRecent();
     settle(() => {
       paint();

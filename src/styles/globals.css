@@ -38,11 +38,6 @@
   --color-destructive-foreground: var(--color-on-status);
   --color-border: var(--color-outline);
 
-  /* The focus ring takes the accent's TEXT role, not the accent itself.
-     `primary` is #c6f232 in both themes, which is 1.18:1 on the bone ground —
-     an invisible focus ring. `primary-text` is the accent in dark and the
-     olive derivative in light, so the ring clears 3:1 in both. DESIGN.md's
-     Accessibility section: primary is validated as a fill, never as text. */
   --color-ring: var(--color-primary-text);
 
   /* `input` is a control boundary, so it takes outline-strong (>= 3:1) and
@@ -68,15 +63,9 @@
      a mix of two tokens and cannot be an alias. */
   --color-danger-subtle: var(--color-error-subtle);
 
-  /* --- typography ---------------------------------------------------------
-     One superfamily, two jobs: IBM Plex Sans for everything that is read,
-     IBM Plex Mono for data and the small uppercase labels. `--font-display`
-     is kept as a name because headings and the shell reach for it; it is the
-     same family as the body at a lighter weight than Stacks ever used. All
-     self-hosted — a font-CDN request on first paint would contradict the
-     site's privacy claim. */
   --font-sans: "IBM Plex Sans Variable", "IBM Plex Sans", system-ui,
     -apple-system, sans-serif;
+  --font-editorial: Georgia, "Times New Roman", serif;
   --font-display: "IBM Plex Sans Variable", "IBM Plex Sans", system-ui,
     -apple-system, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", SFMono-Regular, Menlo,
@@ -84,7 +73,7 @@
 
   /* --- radius -------------------------------------------------------------
      DESIGN.md's scale arrives generated as --radius-sm..xl: 4/6/8/12px
-     under Datasheet — badge, control, panel, sheet. This is the unsuffixed
+     under Field Guide — badge, control, panel, sheet. This is the unsuffixed
      default shadcn components reach for; it stays wired up so the scale
      remains the single lever. */
   --radius: var(--radius-lg);
@@ -93,12 +82,7 @@
      DESIGN.md declares `borderWidth`, `shadow` and `motion`, but the exporter
      behind `pnpm generate:tokens` reads only colors/typography/rounded/spacing
      and drops them silently. They are transcribed here by hand; keep them in
-     step with DESIGN.md's front matter.
-
-     Datasheet is flat. Structure is a 1px rule, and the only "shadow" left
-     is a 1px lip under a pressable, drawn in `shadow-ink` — a hairline tint
-     in light, a step darker than the page in dark. The three step names are
-     kept because the components are classed against them. */
+     step with DESIGN.md's front matter. */
   --border-hairline: 1px;
   --border-structural: 1px;
   --shadow-press-sm: 0px 1px 0 var(--color-shadow-ink);
@@ -147,7 +131,7 @@
     --color-primary-hover: var(--color-primary-hover-light);
     --color-on-primary: var(--color-on-primary-light);
     --color-primary-text: var(--color-primary-text-light);
-    --color-nav-active: var(--color-nav-active-light);
+    --color-primary-subtle: var(--color-primary-subtle-light);
     --color-footer: var(--color-footer-light);
     --color-on-footer: var(--color-on-footer-light);
     --color-on-footer-muted: var(--color-on-footer-muted-light);
@@ -191,7 +175,7 @@
       --color-primary-hover: var(--color-primary-hover-light);
       --color-on-primary: var(--color-on-primary-light);
       --color-primary-text: var(--color-primary-text-light);
-      --color-nav-active: var(--color-nav-active-light);
+      --color-primary-subtle: var(--color-primary-subtle-light);
       --color-footer: var(--color-footer-light);
       --color-on-footer: var(--color-on-footer-light);
       --color-on-footer-muted: var(--color-on-footer-muted-light);
@@ -304,7 +288,7 @@
 
   `.rt-enter-surface` and `.rt-enter-content` sit on about fifty panels and
   page regions across `src/components/ui/` and the tools. Under Stacks they
-  were no-ops; Datasheet gives them one short rise, so a result settles into
+  were no-ops; Field Guide gives them one short rise, so a result settles into
   place instead of blinking in. Opacity and 8px, once, on mount. Rows stay
   still: a table arriving line by line reads as a rendering fault.
 

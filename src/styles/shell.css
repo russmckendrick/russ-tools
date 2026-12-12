@@ -1,15 +1,5 @@
-/* =============================================================================
-   The shell — index and tool-page composition, in the Datasheet language.
-
-   Every colour is a token; there is not a raw hex in this file. Structure is
-   a 1px rule and white space, not a box around everything: the site header
-   and the head of each page sit on one deep ink band, and the working area
-   below it is plain paper with ruled rows.
-
-   Plain CSS rather than utility classes because these are compositional
-   rules with pseudo-elements, container queries and keyframes — the things
-   utilities express worst.
-   ========================================================================== */
+@import "./field-guide.css";
+@import "./motion.css";
 
 .rt-shell {
   /* `width: 100%` is load-bearing, not belt-and-braces. `body` is a column
@@ -39,276 +29,6 @@ body {
 }
 body > main {
   flex: 1;
-}
-
-/* --- The ink band ---------------------------------------------------------
-   One deep green ground, the same in both themes, carrying the site header
-   and whatever heads the page: the index's paste box, a tool's title. The
-   faint 40px grid is the only texture on the site and it stops where the band
-   stops. The header itself is solid so the grid does not slide under it as
-   the page scrolls. */
-
-.rt-site-header {
-  position: sticky;
-  top: 0;
-  z-index: 40;
-  background: var(--color-band);
-  color: var(--color-on-band);
-}
-
-.rt-band {
-  background-color: var(--color-band);
-  background-image:
-    linear-gradient(color-mix(in srgb, var(--color-on-band) 4%, transparent) 1px, transparent 1px),
-    linear-gradient(90deg, color-mix(in srgb, var(--color-on-band) 4%, transparent) 1px, transparent 1px);
-  background-size: 40px 40px;
-  color: var(--color-on-band);
-  border-bottom: var(--border-hairline) solid var(--color-outline);
-}
-
-/* Anything focusable on the band rings in the bright accent: the themed ring
-   is a deep green in light mode and would vanish here. */
-.rt-site-header :focus-visible,
-.rt-band :focus-visible {
-  outline: 2px solid var(--color-accent-bright);
-  outline-offset: 2px;
-}
-
-.rt-topbar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--rt-space-lg);
-  min-height: 64px;
-  border-bottom: var(--border-hairline) solid
-    color-mix(in srgb, var(--color-band-outline) 60%, transparent);
-}
-
-.rt-brand {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  min-height: 44px;
-  font-size: 17px;
-  font-weight: 600;
-  letter-spacing: -0.01em;
-  color: var(--color-on-band);
-  text-decoration: none;
-}
-.rt-site-mark {
-  color: var(--color-on-band);
-  --rt-mark-bolt: var(--color-accent-bright);
-}
-.rt-brand-dot {
-  color: var(--color-accent-bright);
-}
-.rt-brand-dot {
-  font-weight: inherit;
-}
-
-.rt-header-actions-wrap {
-  position: relative;
-  display: flex;
-  align-items: center;
-}
-
-.rt-menu-toggle {
-  display: none;
-  width: 44px;
-  height: 44px;
-  align-items: center;
-  justify-content: center;
-  padding: 0;
-  border: var(--border-hairline) solid var(--color-band-outline);
-  border-radius: var(--radius-md);
-  background: transparent;
-  color: var(--color-on-band);
-  cursor: pointer;
-  transition: background-color var(--duration-fast) var(--ease-signal);
-}
-.rt-menu-toggle:hover,
-.rt-menu-toggle[aria-expanded='true'] {
-  background: var(--color-band-raised);
-}
-
-.rt-header-actions {
-  display: flex;
-  align-items: center;
-  gap: var(--rt-space-2xl);
-}
-
-.rt-topnav {
-  display: flex;
-  align-items: center;
-  gap: var(--rt-space-2xl);
-}
-
-/* One rule for every item in the row — nav links and the theme button alike.
-   Plain words; the current one is underlined in the bright accent. */
-.rt-topnav a,
-.rt-theme-toggle {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  min-height: 44px;
-  padding: 0;
-  border: 0;
-  border-bottom: 2px solid transparent;
-  border-radius: 0;
-  background: none;
-  font-family: inherit;
-  font-size: var(--text-body-md);
-  font-weight: 400;
-  line-height: 1;
-  color: var(--color-on-band-muted);
-  text-decoration: none;
-  cursor: pointer;
-  white-space: nowrap;
-  transition: color var(--duration-fast) var(--ease-signal),
-    border-color var(--duration-fast) var(--ease-signal);
-}
-
-.rt-topnav a:hover,
-.rt-theme-toggle:hover {
-  color: var(--color-on-band);
-}
-
-/* Bare `[aria-current]`, not `[aria-current='page']`. A tool page and its
-   help page set `true` rather than `page` — the Tools link points at the
-   index, not at the document being read (see `HeaderActions.astro`). */
-.rt-topnav a[aria-current] {
-  color: var(--color-on-band);
-  font-weight: 600;
-  border-bottom-color: var(--color-accent-bright);
-}
-
-/* --- Theme toggle ---------------------------------------------------------
-   All three icons and all three labels ship in the markup; exactly one pair
-   is revealed from `:root[data-theme-pref]`, which the pre-paint script has
-   already written. So the control is correct on the first frame. */
-
-.rt-theme-icon {
-  display: none;
-  flex: 0 0 auto;
-}
-:root[data-theme-pref='system'] .rt-theme-icon[data-for='system'],
-:root[data-theme-pref='light'] .rt-theme-icon[data-for='light'],
-:root[data-theme-pref='dark'] .rt-theme-icon[data-for='dark'] {
-  display: block;
-}
-:root[data-theme-pref='system'] .rt-mode-name[data-for='system'],
-:root[data-theme-pref='light'] .rt-mode-name[data-for='light'],
-:root[data-theme-pref='dark'] .rt-mode-name[data-for='dark'] {
-  display: block;
-}
-.rt-mode-name {
-  display: none;
-}
-
-/* --- Header on a phone ----------------------------------------------------
-   Below 720px the row collapses behind the menu button into a stacked panel
-   on the band's raised ground. */
-
-@media (max-width: 720px) {
-  .rt-menu-toggle {
-    display: inline-flex;
-  }
-  .rt-header-actions {
-    position: absolute;
-    top: calc(100% + 10px);
-    right: 0;
-    z-index: 30;
-    display: none;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 2px;
-    width: min(280px, calc(100vw - (var(--rt-space-gutter) * 2)));
-    padding: 8px;
-    border: var(--border-hairline) solid var(--color-band-outline);
-    border-radius: var(--radius-lg);
-    background: var(--color-band-raised);
-  }
-  .rt-menu-toggle[aria-expanded='true'] + .rt-header-actions {
-    display: flex;
-  }
-  .rt-topnav {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 2px;
-  }
-  .rt-topnav a,
-  .rt-theme-toggle {
-    padding: 0 12px;
-    border-bottom: 0;
-    border-radius: var(--radius-md);
-  }
-  .rt-topnav a:hover,
-  .rt-theme-toggle:hover,
-  .rt-topnav a[aria-current] {
-    background: var(--color-band);
-  }
-}
-
-@media (max-width: 360px) {
-  .rt-brand > span {
-    display: none;
-  }
-}
-
-/* --- Stacking note --------------------------------------------------------
-   The page sections carry `position: relative` and deliberately **no**
-   `z-index`. They only need to paint in tree order, and a positioned element
-   with `z-index: auto` does exactly that without creating a stacking context.
-   A `z-index: 1` on two of them once let the footer's rule draw across every
-   toast that reached the bottom of the page. Do not add `z-index` back to a
-   page section. */
-
-/* --- Arriving -------------------------------------------------------------
-   The one entrance the shell owns: a short rise. The head of the page and
-   each section of the catalogue use it, staggered by `--rt-i`, capped so a
-   longer catalogue does not arrive more slowly. `backwards` fill holds the
-   first frame through the delay and guarantees nothing is left invisible;
-   the reduced-motion floor in `globals.css` collapses all of it. */
-
-@keyframes rt-rise-in {
-  from {
-    opacity: 0;
-    transform: translateY(14px);
-  }
-}
-
-.rt-rise {
-  animation: rt-rise-in 600ms cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
-  animation-delay: calc(min(var(--rt-i, 0), 6) * 80ms);
-}
-
-@keyframes rt-fade-in {
-  from {
-    opacity: 0;
-  }
-}
-
-/* --- The 404 head --------------------------------------------------------- */
-
-.rt-notfound {
-  display: grid;
-  gap: var(--rt-space-sm);
-  max-width: 60ch;
-}
-.rt-notfound h1 {
-  margin: 0;
-  font-size: var(--text-headline-lg);
-  font-weight: var(--font-weight-headline-lg);
-  letter-spacing: var(--tracking-headline-lg);
-}
-/* The URL that failed, set as data because it is data. It wraps rather than
-   ellipsises — a truncated path answers nothing. */
-.rt-notfound-path {
-  margin: 0;
-  font-family: var(--font-mono);
-  font-size: var(--text-data-md);
-  color: var(--color-on-band-muted);
-  overflow-wrap: anywhere;
 }
 
 /* --- Shell a11y utilities ------------------------------------------------- */
@@ -345,354 +65,6 @@ body > main {
   transform: none;
 }
 
-/* --- Index hero -----------------------------------------------------------
-   `Tools`, the live count beside it, and the paste box. Nothing here sells
-   the site: the heading says what the page is and the box is the fastest way
-   through it. The subnet drawing on the right is the page's one illustration
-   and leaves below 900px, where it would only push the catalogue down. */
-
-.rt-hero {
-  display: flex;
-  align-items: center;
-  gap: var(--rt-space-4xl);
-  padding-block: 48px 56px;
-}
-.rt-hero-main {
-  flex: 1 1 0;
-  min-width: 0;
-  display: grid;
-  gap: var(--rt-space-xl);
-}
-.rt-hero-main > *,
-.rt-hero-stack > * {
-  min-width: 0;
-}
-.rt-hero-stack {
-  display: grid;
-  gap: var(--rt-space-xl);
-  padding-block: 40px 44px;
-}
-
-.rt-index-head {
-  display: flex;
-  align-items: baseline;
-  gap: var(--rt-space-lg);
-}
-.rt-index-title {
-  margin: 0;
-  font-size: var(--text-display);
-  font-weight: var(--font-weight-display);
-  letter-spacing: var(--tracking-display);
-  line-height: 1;
-}
-/* Not a live region: `#rt-status` already announces the filter. This is the
-   sighted half of that announcement, and `tabular-nums` stops it shifting. */
-.rt-index-count {
-  font-family: var(--font-mono);
-  font-size: 18px;
-  font-variant-numeric: tabular-nums;
-  color: var(--color-accent-bright);
-}
-
-.rt-hero-art {
-  flex: 0 1 420px;
-  min-width: 0;
-  height: auto;
-}
-.rt-art-line {
-  fill: none;
-  stroke: var(--color-accent-bright);
-  stroke-width: 1.5;
-  stroke-linecap: round;
-  stroke-dasharray: 420;
-  stroke-dashoffset: 420;
-  animation: rt-art-draw 900ms ease-out forwards;
-  animation-delay: calc(var(--rt-s, 0) * 500ms + 200ms);
-}
-.rt-art-box {
-  fill: var(--color-band-raised);
-  stroke: var(--color-band-outline);
-  stroke-width: 1;
-}
-.rt-art-text {
-  fill: var(--color-on-band-muted);
-  font-family: var(--font-mono);
-  font-size: 12px;
-}
-.rt-art-node {
-  animation: rt-art-pop 450ms cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
-  animation-delay: calc(var(--rt-s, 0) * 550ms);
-}
-@keyframes rt-art-draw {
-  to {
-    stroke-dashoffset: 0;
-  }
-}
-@keyframes rt-art-pop {
-  from {
-    opacity: 0;
-    transform: translateY(-6px);
-  }
-}
-@media (max-width: 900px) {
-  .rt-hero-art {
-    display: none;
-  }
-}
-/* The blanket floor in `globals.css` shortens the draw to nothing but leaves
-   the line at its dashed start, so the finished drawing is stated here. */
-@media (prefers-reduced-motion: reduce) {
-  .rt-art-line {
-    stroke-dashoffset: 0;
-    animation: none;
-  }
-}
-
-/* --- The paste panel ------------------------------------------------------
-   Paste what you already have and it opens the tool that reads it. It lives
-   on the band, so it is drawn in band tokens: a raised well, a white field
-   and the one bright button on the page. */
-
-.rt-jump {
-  display: block;
-  border: var(--border-hairline) solid var(--color-band-outline);
-  border-radius: var(--radius-lg);
-  background: var(--color-band-raised);
-  padding: var(--rt-space-xl);
-}
-
-.rt-jump-label {
-  display: block;
-  font-family: var(--font-mono);
-  font-size: 12px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--color-on-band-muted);
-}
-
-.rt-jump-row {
-  display: flex;
-  gap: var(--rt-space-md);
-  margin-top: var(--rt-space-md);
-}
-
-.rt-jump-field {
-  flex: 1;
-  min-width: 0;
-  height: 52px;
-  font-family: var(--font-mono);
-  font-size: var(--text-data-lg);
-  padding: 0 var(--rt-space-lg);
-  border: 0;
-  border-radius: var(--radius-md);
-  background: var(--color-on-band);
-  color: var(--color-band);
-}
-.rt-jump-field::placeholder {
-  color: color-mix(in srgb, var(--color-band) 66%, var(--color-on-band));
-}
-
-.rt-jump-go {
-  flex: none;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--rt-space-sm);
-  height: 52px;
-  font-family: inherit;
-  font-size: var(--text-body-lg);
-  font-weight: 600;
-  line-height: 1;
-  padding: 0 var(--rt-space-2xl);
-  border: 0;
-  border-radius: var(--radius-md);
-  background: var(--color-accent-bright);
-  color: var(--color-on-accent-bright);
-  cursor: pointer;
-  transition: filter var(--duration-fast) var(--ease-signal),
-    transform var(--duration-fast) var(--ease-signal);
-}
-.rt-jump-go svg {
-  transition: transform var(--duration-base) var(--ease-signal);
-}
-.rt-jump-go:hover {
-  filter: brightness(1.08);
-}
-.rt-jump-go:hover svg {
-  transform: translateX(3px);
-}
-.rt-jump-go:active {
-  transform: translateY(1px);
-}
-/* Empty field, nothing to open. The panel keeps its shape rather than the
-   button disappearing out of the row. */
-.rt-jump-go:disabled {
-  background: color-mix(in srgb, var(--color-on-band) 12%, transparent);
-  color: var(--color-on-band-muted);
-  filter: none;
-  cursor: default;
-}
-.rt-jump-go:disabled svg {
-  transform: none;
-}
-
-.rt-jump-hint {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px 10px;
-  min-height: 26px;
-  margin-top: var(--rt-space-md);
-  font-family: var(--font-mono);
-  font-size: var(--text-data-md);
-  color: var(--color-on-band-muted);
-}
-.rt-jump-hint b {
-  font-weight: 400;
-}
-
-/* The resting state: one example at a time, stepping through what the box
-   accepts. The track holds the first line again at the end so the loop has
-   no seam. Under reduced motion it simply shows the first. */
-.rt-jump-hint[data-resting] {
-  flex-wrap: nowrap;
-}
-.rt-ticker {
-  flex: 1;
-  min-width: 0;
-  height: 24px;
-  overflow: hidden;
-}
-.rt-ticker-track {
-  display: flex;
-  flex-direction: column;
-  line-height: 24px;
-  color: var(--color-on-band);
-  white-space: nowrap;
-  animation: rt-tick 15s cubic-bezier(0.7, 0, 0.2, 1) infinite;
-}
-@keyframes rt-tick {
-  0%, 16% { transform: translateY(0); }
-  20%, 36% { transform: translateY(-24px); }
-  40%, 56% { transform: translateY(-48px); }
-  60%, 76% { transform: translateY(-72px); }
-  80%, 96% { transform: translateY(-96px); }
-  100% { transform: translateY(-120px); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .rt-ticker-track {
-    animation: none;
-  }
-}
-
-/* A match: a link to the tool that can read what was pasted. The first one
-   is what Enter follows. */
-.rt-kbd {
-  font-family: var(--font-mono);
-  font-size: var(--text-data-sm);
-  line-height: 1;
-  color: var(--color-on-band-muted);
-  padding: 6px var(--rt-space-sm);
-  border: var(--border-hairline) solid var(--color-band-outline);
-  border-radius: var(--radius-sm);
-  text-decoration: none;
-  white-space: nowrap;
-}
-a.rt-kbd:hover {
-  color: var(--color-on-band);
-  border-color: var(--color-on-band-muted);
-}
-a.rt-kbd[data-first] {
-  color: var(--color-accent-bright);
-  border-color: var(--color-accent-bright);
-}
-/* The row is rebuilt on every keystroke, so each match is a new node and
-   starts this on insertion. Opacity only — anything that moved would read as
-   lag. */
-.rt-jump-hint:not([data-resting]) a.rt-kbd {
-  animation: rt-fade-in var(--duration-fast) var(--ease-signal);
-}
-
-/* --- Your tools ----------------------------------------------------------- */
-
-.rt-mine {
-  padding-block: var(--rt-space-xl);
-  border-bottom: var(--border-hairline) solid var(--color-outline);
-}
-.rt-mine:not([hidden]) ~ .rt-filters {
-  padding-top: var(--rt-space-2xl);
-}
-.rt-mine-scroll {
-  display: grid;
-  gap: var(--rt-space-sm);
-}
-.rt-mine-group {
-  display: grid;
-  grid-template-columns: 64px minmax(0, 1fr) auto;
-  align-items: start;
-  column-gap: var(--rt-space-md);
-}
-.rt-mine-label {
-  font-family: var(--font-mono);
-  font-size: var(--text-data-sm);
-  line-height: 32px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--color-on-surface-faint);
-}
-.rt-mine-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--rt-space-sm);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.rt-mine-link {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--rt-space-sm);
-  min-height: 32px;
-  padding: 0 var(--rt-space-md) 0 10px;
-  border: var(--border-hairline) solid var(--color-outline);
-  border-radius: var(--radius-md);
-  background: var(--color-surface);
-  color: var(--color-on-surface);
-  font-size: var(--text-body-sm);
-  font-weight: 500;
-  line-height: 1;
-  white-space: nowrap;
-  text-decoration: none;
-  transition: background-color var(--duration-fast) var(--ease-signal),
-    border-color var(--duration-fast) var(--ease-signal);
-}
-.rt-mine-link .rt-ico {
-  color: var(--color-primary-text);
-}
-.rt-mine-link:hover {
-  border-color: var(--color-on-surface);
-  background: var(--color-surface-inset);
-}
-.rt-mine-link:focus-visible,
-.rt-mine-clear:focus-visible {
-  outline: 2px solid var(--color-ring);
-  outline-offset: 2px;
-}
-.rt-mine-clear {
-  font: inherit;
-  font-size: var(--text-body-sm);
-  line-height: 1;
-  height: 32px;
-  padding: 0 var(--rt-space-xs);
-  border: 0;
-  border-radius: var(--radius-sm);
-  background: none;
-  color: var(--color-primary-text);
-  cursor: pointer;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
 /* A row that scrolls sideways fades at whichever edge has more behind it.
    `edgeFade.js` sets the two attributes; neither is present on a row that
    fits, so nothing is masked there and a focus ring is never clipped. */
@@ -712,207 +84,6 @@ a.rt-kbd[data-first] {
 }
 :is(.rt-mine-scroll, .rt-chips)[data-more-end] {
   --rt-fade-end: 32px;
-}
-
-/* --- The filter row -------------------------------------------------------
-   Pills. The selected one inverts to the theme's ink; none of them carries a
-   hue. */
-
-.rt-filters {
-  position: relative;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--rt-space-md);
-  padding-block: var(--rt-space-3xl) 0;
-}
-
-.rt-chips {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--rt-space-sm);
-  min-width: 0;
-}
-
-.rt-chip {
-  font-family: inherit;
-  font-size: var(--text-body-md);
-  font-weight: 500;
-  line-height: 1;
-  display: inline-flex;
-  align-items: center;
-  gap: var(--rt-space-sm);
-  min-height: 40px;
-  padding: 0 14px;
-  border: var(--border-hairline) solid var(--color-outline);
-  border-radius: var(--radius-full);
-  background: var(--color-surface);
-  color: var(--color-on-surface);
-  cursor: pointer;
-  transition: color var(--duration-fast) var(--ease-signal),
-    background-color var(--duration-fast) var(--ease-signal),
-    border-color var(--duration-fast) var(--ease-signal),
-    transform var(--duration-fast) var(--ease-signal);
-}
-.rt-chip:hover {
-  border-color: var(--color-on-surface);
-  background: var(--color-surface-inset);
-}
-.rt-chip:active {
-  transform: translateY(1px);
-}
-.rt-chip:focus-visible {
-  outline: 2px solid var(--color-ring);
-  outline-offset: 2px;
-}
-
-.rt-chip-count {
-  font-family: var(--font-mono);
-  font-size: var(--text-data-sm);
-  font-variant-numeric: tabular-nums;
-  color: var(--color-on-surface-faint);
-}
-
-.rt-chip[aria-checked='true'] {
-  color: var(--color-surface);
-  background: var(--color-on-surface);
-  border-color: var(--color-on-surface);
-}
-.rt-chip[aria-checked='true'] .rt-chip-count {
-  color: var(--color-surface);
-}
-
-/* --- Name filter ---------------------------------------------------------- */
-
-.rt-find {
-  position: relative;
-  margin-left: auto;
-  padding-left: var(--rt-space-lg);
-}
-.rt-find-input {
-  width: 100%;
-  max-width: 300px;
-  height: 40px;
-  font-family: var(--font-mono);
-  font-size: var(--text-data-md);
-  line-height: 1;
-  padding: 0 13px;
-  border-radius: var(--radius-md);
-  background: var(--color-surface);
-  border: var(--border-hairline) solid var(--color-outline-strong);
-  color: var(--color-on-surface);
-}
-.rt-find-input::placeholder {
-  color: var(--color-on-surface-faint);
-}
-.rt-find-input:focus {
-  outline: 2px solid var(--color-ring);
-  outline-offset: 2px;
-}
-.rt-find-input::-webkit-search-cancel-button {
-  cursor: pointer;
-}
-
-/* --- The catalogue --------------------------------------------------------
-   Five sections, each headed by its group's glyph on an ink tile, a name and
-   a count, over an ink rule. Inside a section the tools are ruled rows in two
-   columns — a list to scan, not a wall of cards. Filtering hides rows and
-   then any section left empty. */
-
-.rt-stream {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: 44px;
-  padding-block: var(--rt-space-3xl) var(--rt-space-4xl);
-  /* Filtering down to three tools shortens the page, and a bottom-pinned
-     footer turns the difference into trapped space. Only a floor. */
-  min-height: 46vh;
-}
-
-.rt-section {
-  display: flex;
-  flex-direction: column;
-}
-.rt-section-head {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  padding-bottom: 14px;
-  border-bottom: var(--border-hairline) solid var(--color-on-surface);
-}
-.rt-section-ico {
-  flex: none;
-  width: 36px;
-  height: 36px;
-  display: grid;
-  place-items: center;
-  border: var(--border-hairline) solid var(--color-band-outline);
-  border-radius: var(--radius-lg);
-  background: var(--color-band);
-  color: var(--color-accent-bright);
-}
-.rt-section-title {
-  flex: 1;
-  margin: 0;
-  font-size: var(--text-headline-md);
-  font-weight: var(--font-weight-headline-md);
-  letter-spacing: var(--tracking-headline-md);
-  line-height: 1.15;
-}
-.rt-section-count {
-  font-family: var(--font-mono);
-  font-size: var(--text-data-md);
-  font-variant-numeric: tabular-nums;
-  color: var(--color-on-surface-faint);
-}
-.rt-section-rows {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 440px), 1fr));
-  column-gap: var(--rt-space-gutter);
-}
-
-.rt-empty {
-  margin: 0;
-  padding: var(--rt-space-xl) 0;
-  color: var(--color-on-surface-muted);
-  font-size: var(--text-body-md);
-  animation: rt-fade-in var(--duration-fast) var(--ease-signal);
-}
-.rt-empty b {
-  color: var(--color-on-surface);
-  font-family: var(--font-mono);
-  font-size: var(--text-data-md);
-  font-weight: 400;
-}
-.rt-empty button {
-  font: inherit;
-  padding: 0;
-  border: 0;
-  background: none;
-  color: var(--color-primary-text);
-  cursor: pointer;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
-/* --- The refilter travels -------------------------------------------------
-   Each row carries a `view-transition-name` (see `ToolRow.astro`), so when a
-   chip rearranges the catalogue the rows that stay slide to their new place
-   and the ones that leave fade out where they stood. The root group is
-   silenced so the header and band, which did not change, are not dissolved.
-   `index.astro` starts these for chip presses alone. */
-
-::view-transition-group(*) {
-  animation-duration: var(--duration-settle);
-  animation-timing-function: var(--ease-signal);
-}
-
-::view-transition-old(root),
-::view-transition-new(root) {
-  animation: none;
-  mix-blend-mode: normal;
 }
 
 /* --- The 404 guess --------------------------------------------------------
@@ -946,419 +117,6 @@ a.rt-kbd[data-first] {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 440px), 1fr));
   column-gap: var(--rt-space-gutter);
-}
-
-/* --- The tool row ---------------------------------------------------------
-   Glyph tile, name and one sentence, and an arrow that only appears under
-   intent. The row is the link. Hover tints the row and fills the tile with
-   the accent — the one place the accent appears in the catalogue, and only
-   on the thing about to be pressed. */
-
-.rt-card {
-  position: relative;
-  min-width: 0;
-  display: grid;
-  grid-template-columns: 40px minmax(0, 1fr) 20px;
-  column-gap: 14px;
-  align-items: center;
-  padding: 14px 10px;
-  border-bottom: var(--border-hairline) solid var(--color-outline);
-  color: var(--color-on-surface);
-  text-decoration: none;
-  transition: background-color var(--duration-base) var(--ease-signal);
-}
-.rt-card:hover,
-.rt-card:focus-visible {
-  background: var(--color-surface-inset);
-}
-.rt-card:focus-visible {
-  outline: 2px solid var(--color-ring);
-  outline-offset: -2px;
-}
-
-.rt-card-text {
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-.rt-card-name {
-  font-size: var(--text-title-sm);
-  font-weight: var(--font-weight-title-sm);
-  letter-spacing: var(--tracking-title-sm);
-  line-height: 1.3;
-  min-width: 0;
-}
-.rt-card p {
-  margin: 0;
-  font-size: var(--text-body-md);
-  line-height: 1.45;
-  color: var(--color-on-surface-faint);
-}
-
-.rt-card-go {
-  color: var(--color-primary-text);
-  opacity: 0;
-  transform: translateX(-8px);
-  transition: opacity var(--duration-base) var(--ease-signal),
-    transform var(--duration-base) var(--ease-signal);
-}
-.rt-card:hover .rt-card-go,
-.rt-card:focus-visible .rt-card-go {
-  opacity: 1;
-  transform: none;
-}
-
-/* --- The pin --------------------------------------------------------------
-   The row is a link, so the pin is its sibling inside `.rt-row`, laid over
-   the row's right end. It waits for intent where there is a pointer to show
-   it and is always drawn where there is not; a pinned one is always drawn. */
-
-.rt-row {
-  position: relative;
-  min-width: 0;
-}
-.rt-row .rt-card {
-  padding-right: 50px;
-}
-@media (hover: hover) {
-  .rt-row:has(.rt-pin:hover) .rt-card {
-    background: var(--color-surface-inset);
-  }
-  .rt-pin:hover {
-    color: var(--color-primary-text);
-    border-color: var(--color-outline-strong);
-    background: var(--color-surface);
-  }
-}
-.rt-pin {
-  position: absolute;
-  inset-block: 0;
-  right: var(--rt-space-sm);
-  width: 32px;
-  height: 32px;
-  margin-block: auto;
-  display: grid;
-  place-items: center;
-  padding: 0;
-  border: var(--border-hairline) solid transparent;
-  border-radius: var(--radius-md);
-  background: none;
-  color: var(--color-on-surface-dim);
-  cursor: pointer;
-  opacity: 0;
-  transition: opacity var(--duration-base) var(--ease-signal),
-    color var(--duration-fast) var(--ease-signal),
-    border-color var(--duration-fast) var(--ease-signal);
-}
-.rt-row:hover .rt-pin,
-.rt-row:focus-within .rt-pin,
-.rt-pin[aria-pressed='true'] {
-  opacity: 1;
-}
-@media (hover: none) {
-  .rt-pin {
-    opacity: 1;
-  }
-}
-.rt-pin:active {
-  transform: translateY(1px);
-}
-.rt-pin:focus-visible {
-  outline: 2px solid var(--color-ring);
-  outline-offset: 2px;
-}
-.rt-pin[aria-pressed='true'] {
-  color: var(--color-primary-text);
-}
-.rt-pin[aria-pressed='true'] svg {
-  fill: currentColor;
-}
-
-/* --- Tool icon ------------------------------------------------------------
-   One glyph, two settings. In a catalogue row it sits on a soft accent tile
-   that fills on hover. At the head of a tool page it sits on the bright
-   accent, the band's one solid block. The category hue (`--cat`) is no
-   longer drawn by the shell; it still labels badges inside the tools. */
-
-.rt-ico {
-  flex: none;
-  display: grid;
-  place-items: center;
-}
-.rt-ico svg {
-  display: block;
-}
-.rt-card .rt-ico {
-  width: 40px;
-  height: 40px;
-  border-radius: var(--radius-lg);
-  background: color-mix(in srgb, var(--color-primary-text) 11%, var(--color-surface));
-  color: var(--color-primary-text);
-  transition: background-color var(--duration-base) var(--ease-signal),
-    color var(--duration-base) var(--ease-signal);
-}
-.rt-card:hover .rt-ico,
-.rt-card:focus-visible .rt-ico {
-  background: var(--color-primary);
-  color: var(--color-on-primary);
-}
-
-/* --- Index on a phone ----------------------------------------------------- */
-
-@media (max-width: 600px) {
-  /* One scroll-snapped line of chips, stuck under the header so it is still
-     reachable three screens down. The find field takes its own row. */
-  .rt-filters {
-    position: sticky;
-    top: 64px;
-    z-index: 20;
-    background: var(--color-surface);
-    padding-block: var(--rt-space-md);
-  }
-  .rt-chips {
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    scroll-snap-type: x proximity;
-    scrollbar-width: none;
-  }
-  .rt-chips::-webkit-scrollbar {
-    display: none;
-  }
-  .rt-chip {
-    flex: none;
-    min-height: 44px;
-    scroll-snap-align: start;
-  }
-  .rt-mine {
-    padding-block: var(--rt-space-lg);
-  }
-  .rt-mine:not([hidden]) ~ .rt-filters {
-    padding-top: var(--rt-space-md);
-  }
-  .rt-mine-scroll {
-    display: flex;
-    align-items: center;
-    gap: var(--rt-space-xl);
-    overflow-x: auto;
-    scrollbar-width: none;
-  }
-  .rt-mine-scroll::-webkit-scrollbar {
-    display: none;
-  }
-  .rt-mine-group {
-    flex: none;
-    display: flex;
-    align-items: center;
-    gap: var(--rt-space-sm);
-  }
-  .rt-mine-list {
-    flex-wrap: nowrap;
-  }
-  .rt-mine-link,
-  .rt-mine-clear {
-    min-height: 44px;
-  }
-  .rt-mine-label {
-    line-height: 1;
-  }
-  .rt-find {
-    flex: 1 0 100%;
-    margin-left: 0;
-    padding-left: 0;
-  }
-  .rt-find-input {
-    max-width: none;
-    height: 44px;
-  }
-  .rt-hero {
-    padding-block: var(--rt-space-3xl) var(--rt-space-3xl);
-  }
-  .rt-index-title {
-    font-size: var(--text-headline-lg);
-    letter-spacing: var(--tracking-headline-lg);
-  }
-  /* A field and a button sharing a 390px line crushes the field to a few
-     characters, so the row stacks. */
-  .rt-jump-row {
-    flex-wrap: wrap;
-  }
-  .rt-jump-field,
-  .rt-jump-go {
-    flex: 1 0 100%;
-  }
-  .rt-stream {
-    padding-top: var(--rt-space-lg);
-  }
-}
-
-/* --- Tool page ------------------------------------------------------------
-   Three lines on the band: crumb, glyph + h1, one factual sentence. */
-
-.rt-tool-head {
-  position: relative;
-  /* Less above than below: the first row is 36px of action buttons with the
-     12px crumb centred in it, so it brings air of its own. */
-  padding-block: 26px 44px;
-  display: grid;
-  gap: var(--rt-space-md);
-}
-/* The crumb on the left, the page's actions on the right. They wrap rather
-   than squeeze when a tool adds an action of its own on a phone. */
-.rt-tool-top {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--rt-space-sm) var(--rt-space-lg);
-  min-height: 36px;
-}
-.rt-crumb {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--color-on-band-muted);
-}
-/* The words stay 12px; the padding is the touch target, pulled back out of
-   the layout by the matching negative margin. */
-.rt-crumb a {
-  display: inline-block;
-  padding-block: 12px;
-  margin-block: -12px;
-  color: inherit;
-  text-decoration: none;
-}
-.rt-tool-acts {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: flex-end;
-  gap: var(--rt-space-sm);
-  margin-left: auto;
-}
-.rt-tool-acts-slot {
-  display: contents;
-}
-/* Every action on the band is drawn the same way, whether it is the
-   prerendered Help link or a button a tool portals in. The selector outranks
-   the button component's surface utilities on purpose: those are paper
-   tokens, and this is the band. */
-.rt-band .rt-tool-acts :is(a, button) {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  height: 36px;
-  padding: 0 12px;
-  border: var(--border-hairline) solid var(--color-band-outline);
-  border-radius: var(--radius-md);
-  background: transparent;
-  font-family: var(--font-sans);
-  font-size: 13px;
-  font-weight: 500;
-  line-height: 1;
-  color: var(--color-on-band);
-  text-decoration: none;
-  white-space: nowrap;
-  cursor: pointer;
-  transition: background-color var(--duration-fast) var(--ease-signal),
-    border-color var(--duration-fast) var(--ease-signal);
-}
-.rt-band .rt-tool-acts :is(a, button) svg {
-  width: 16px;
-  height: 16px;
-  margin: 0;
-  color: var(--color-accent-bright);
-}
-.rt-band .rt-tool-acts :is(a, button):hover {
-  background: var(--color-band-raised);
-  border-color: var(--color-on-band-muted);
-}
-.rt-band .rt-tool-acts button:disabled {
-  opacity: 0.45;
-  cursor: not-allowed;
-}
-.rt-crumb a:hover {
-  color: var(--color-on-band);
-}
-.rt-crumb b {
-  color: var(--color-accent-bright);
-  font-weight: 500;
-}
-.rt-crumb a:hover b {
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-.rt-tool-id {
-  display: flex;
-  align-items: center;
-  gap: 18px;
-}
-.rt-tool-id .rt-ico {
-  width: 56px;
-  height: 56px;
-  border-radius: var(--radius-xl);
-  background: var(--color-accent-bright);
-  color: var(--color-on-accent-bright);
-}
-.rt-tool-id h1 {
-  margin: 0;
-  /* Both ends of the clamp are on the scale; the floor is headline-md. */
-  font-size: clamp(var(--text-headline-md), 4vw, var(--text-headline-lg));
-  font-weight: var(--font-weight-headline-lg);
-  letter-spacing: var(--tracking-headline-lg);
-  line-height: 1.1;
-}
-.rt-tool-head > p {
-  margin: 0;
-  max-width: 62ch;
-  font-size: 16px;
-  line-height: 1.5;
-  color: var(--color-on-band-muted);
-}
-@media (max-width: 600px) {
-  .rt-tool-head {
-    padding-block: var(--rt-space-lg) var(--rt-space-2xl);
-    gap: 10px;
-  }
-  .rt-tool-head > p {
-    font-size: 15px;
-  }
-  .rt-tool-top {
-    min-height: 44px;
-  }
-  .rt-band .rt-tool-acts :is(a, button) {
-    height: 40px;
-  }
-  .rt-tool-id {
-    gap: 14px;
-  }
-  .rt-tool-id .rt-ico {
-    width: 44px;
-    height: 44px;
-    border-radius: var(--radius-lg);
-  }
-}
-
-/* One full-width column. A tool composes its own body inside it. */
-.rt-tool-body {
-  position: relative;
-  padding-block: var(--rt-space-3xl) var(--rt-space-4xl);
-  display: grid;
-  /* `minmax(0, 1fr)`, not the implicit `auto` track: an auto track is as wide
-     as its widest unbreakable child, so one nowrap row (the help page's jump
-     chips) set the width of the whole column and pushed the prose off a
-     phone screen. */
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--rt-space-lg);
-}
-@media (max-width: 600px) {
-  .rt-tool-body {
-    padding-block: var(--rt-space-xl) var(--rt-space-3xl);
-  }
-  .rt-site-footer {
-    margin-top: var(--rt-space-2xl);
-  }
 }
 
 /* --- Panel ----------------------------------------------------------------
@@ -1400,162 +158,77 @@ a.rt-kbd[data-first] {
   border-color: var(--color-error);
 }
 
-/* --- Footer ---------------------------------------------------------------
-   A quiet step of the theme's own ground under a hairline. */
-
-.rt-site-footer {
-  margin-top: var(--rt-space-4xl);
-  border-top: var(--border-hairline) solid var(--color-outline);
-  background: var(--color-footer);
-  color: var(--color-on-footer);
-}
-.rt-footer-inner {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--rt-space-xs) var(--rt-space-lg);
-  padding-block: var(--rt-space-lg);
-}
-.rt-footer-brand {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  gap: var(--rt-space-sm);
-  color: var(--color-on-footer);
-  text-decoration: none;
-  font-size: var(--text-body-lg);
-  font-weight: 600;
-  letter-spacing: -0.01em;
-}
-.rt-footer-brand svg {
-  --rt-mark-bolt: var(--color-primary-text);
-}
-.rt-footer-brand .rt-brand-dot {
-  color: var(--color-primary-text);
-}
-.rt-footnav {
-  display: flex;
-  gap: var(--rt-space-2xl);
-  font-size: var(--text-body-sm);
-}
-.rt-footnav a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  color: var(--color-on-footer-muted);
-  text-decoration: none;
-  transition: color var(--duration-base) var(--ease-signal);
-}
-.rt-footnav a:hover {
-  color: var(--color-on-footer);
-}
-.rt-footnav a:focus-visible,
-.rt-footer-brand:focus-visible {
-  outline: 2px solid var(--color-ring);
-  outline-offset: 3px;
-}
-
-/* --- Diagrams ---------------------------------------------------------------
-   A diagram is a piece of the ink band inside a tool, drawn by Pele
-   (`ui/tree-diagram.jsx`). Pele themes its SVG through `--pele-*` variables,
-   so the whole look is set here by pointing those at the band tokens: raised
-   nodes, a quiet outline, and connectors in the bright accent.
-
-   State is a class Pele copies from the source (`:::ok`) onto the node group,
-   and it is always backed by the node's own second line of text. */
-
 .rt-diagram {
-  --pele-bg: var(--color-band);
-  --pele-fg: var(--color-on-band);
-  --pele-muted: var(--color-on-band-muted);
-  --pele-line: var(--color-accent-bright);
-  --pele-surface: var(--color-band-raised);
-  --pele-surface-alt: color-mix(in srgb, var(--color-on-band) 6%, var(--color-band));
-  --pele-border: var(--color-band-outline);
-  --pele-accent: var(--color-accent-bright);
-  --pele-radius: 6px;
+  --pele-bg: var(--color-surface);
+  --pele-fg: var(--color-on-surface);
+  --pele-muted: var(--color-on-surface-muted);
+  --pele-line: var(--color-primary-text);
+  --pele-surface: var(--color-surface-raised);
+  --pele-surface-alt: var(--color-surface-inset);
+  --pele-border: var(--color-outline-strong);
+  --pele-accent: var(--color-primary-text);
+  --pele-radius: var(--radius-md);
   --pele-font: var(--font-mono);
   --pele-bold-weight: 500;
-
+  border: 1px solid var(--color-outline);
   border-radius: var(--radius-lg);
-  background-color: var(--color-band);
-  background-image:
-    linear-gradient(color-mix(in srgb, var(--color-on-band) 4%, transparent) 1px, transparent 1px),
-    linear-gradient(90deg, color-mix(in srgb, var(--color-on-band) 4%, transparent) 1px, transparent 1px);
-  background-size: 40px 40px;
-  color: var(--color-on-band);
+  background-color: var(--pele-bg);
+  color: var(--pele-fg);
   font-family: var(--font-mono);
 }
 .rt-diagram-scroll {
   overflow-x: auto;
-  padding: var(--rt-space-2xl) var(--rt-space-xl);
+  padding: var(--rt-space-xl);
+  background: radial-gradient(circle, color-mix(in srgb, var(--pele-border) 22%, transparent) .8px, transparent 1px)
+    center / 16px 16px;
 }
-/* Pele scales its drawing down to the panel. Past a point that stops being
-   a diagram and becomes a smudge, so `FlowDiagram` sets a floor on the width
-   and the panel scrolls sideways instead. */
 .rt-diagram-scroll > svg {
   display: block;
   margin-inline: auto;
   min-width: var(--rt-diagram-min, 0);
 }
-@media (max-width: 600px) {
-  .rt-diagram-scroll {
-    padding: var(--rt-space-xl) var(--rt-space-lg);
-  }
-  .rt-diagram-caption {
-    padding-inline: var(--rt-space-lg);
-  }
-}
 .rt-diagram-caption {
-  padding: 0 var(--rt-space-xl) var(--rt-space-lg);
-  font-family: var(--font-mono);
+  padding: var(--rt-space-md) var(--rt-space-xl);
+  border-top: 1px solid var(--color-outline);
   font-size: var(--text-data-sm);
-  color: var(--color-on-band-muted);
+  color: var(--pele-muted);
+  overflow-wrap: anywhere;
+}
+@media (max-width: 600px) {
+  .rt-diagram-scroll, .rt-diagram-caption { padding-inline: var(--rt-space-md); }
 }
 
 .rt-diagram .pele-edge path {
   stroke-width: 1.5;
 }
-/* The second line of a node is its detail: quieter than its name. */
-.rt-diagram .pele-label tspan + tspan {
-  fill: var(--color-on-band-muted);
+.rt-diagram .pele-label tspan + tspan,
+.rt-diagram .pele-edge-label text,
+.rt-diagram .pele-cluster-label,
+.rt-diagram .pele-node.muted .pele-label {
+  fill: var(--pele-muted);
 }
 .rt-diagram .pele-edge-label rect {
-  fill: var(--color-band);
+  fill: var(--pele-bg);
 }
-.rt-diagram .pele-edge-label text {
-  fill: var(--color-on-band-muted);
+.rt-diagram .pele-node.accent { --rt-tone: var(--pele-accent); }
+.rt-diagram .pele-node.ok { --rt-tone: var(--color-success); }
+.rt-diagram .pele-node.warn { --rt-tone: var(--color-warning); }
+.rt-diagram .pele-node.bad { --rt-tone: var(--color-error); }
+.rt-diagram .pele-node:is(.accent, .ok, .warn, .bad) > :not(text) {
+  stroke: var(--rt-tone);
+  stroke-width: 1.5;
 }
-
-.rt-diagram .pele-node.accent > :not(text),
-.rt-diagram .pele-node.ok > :not(text) {
-  stroke: var(--color-accent-bright);
+.rt-diagram .pele-node.accent > :not(text) {
+  fill: var(--color-primary-subtle);
 }
-.rt-diagram .pele-node.accent .pele-label tspan:first-child,
-.rt-diagram .pele-node.ok .pele-label tspan + tspan {
-  fill: var(--color-accent-bright);
-}
-.rt-diagram .pele-node.warn > :not(text) {
-  stroke: var(--color-band-warning);
-}
-.rt-diagram .pele-node.warn .pele-label tspan + tspan {
-  fill: var(--color-band-warning);
-}
-.rt-diagram .pele-node.bad > :not(text) {
-  stroke: var(--color-band-error);
-}
-.rt-diagram .pele-node.bad .pele-label tspan + tspan {
-  fill: var(--color-band-error);
+.rt-diagram .pele-node.accent .pele-label,
+.rt-diagram .pele-node:is(.ok, .warn, .bad) .pele-label tspan + tspan {
+  fill: var(--rt-tone);
+  font-weight: 500;
 }
 .rt-diagram .pele-node.muted > :not(text) {
   stroke-dasharray: 4 3;
 }
-.rt-diagram .pele-node.muted .pele-label tspan {
-  fill: var(--color-on-band-muted);
-}
-
-/* A node that does something. */
 .rt-diagram .pele-node[role='button'] {
   cursor: pointer;
 }
@@ -1563,10 +236,9 @@ a.rt-kbd[data-first] {
   transition: fill var(--duration-fast) var(--ease-signal),
     stroke var(--duration-fast) var(--ease-signal);
 }
-.rt-diagram .pele-node[role='button']:hover > :not(text),
-.rt-diagram .pele-node[role='button']:focus-visible > :not(text) {
-  fill: color-mix(in srgb, var(--color-accent-bright) 16%, var(--color-band-raised));
-  stroke: var(--color-accent-bright);
+.rt-diagram .pele-node[role='button']:is(:hover, :focus-visible) > :not(text) {
+  fill: var(--color-primary-subtle);
+  stroke: var(--pele-accent);
 }
 .rt-diagram .pele-node[role='button']:focus-visible {
   outline: none;
@@ -1575,45 +247,44 @@ a.rt-kbd[data-first] {
   stroke-width: 2.5;
 }
 
-/* Ranges on a line (the CIDR workbench) are a Pele Gantt chart. Inputs are
-   quiet bars, the result is the bright one, and the axis numbers — offsets
-   that mean nothing to a reader — are hidden in favour of the caption. */
 .rt-diagram .pele-gantt {
-  --pele-accent: var(--color-on-band-muted);
-  --pele-critical: var(--color-accent-bright);
-  --pele-surface: color-mix(in srgb, var(--color-on-band) 4%, transparent);
+  width: min(100%, 920px);
+  --pele-radius: var(--radius-sm);
 }
-.rt-diagram .pele-gantt .pele-axis,
-.rt-diagram .pele-gantt .pele-today {
+.rt-diagram .pele-gantt :is(.pele-axis, .pele-today, .pele-sections) {
   display: none;
 }
 .rt-diagram .pele-gantt .pele-grid path {
-  stroke: color-mix(in srgb, var(--color-on-band) 10%, transparent);
+  stroke: var(--color-outline);
 }
 .rt-diagram .pele-gantt .pele-section-label {
-  fill: var(--color-on-band-muted);
+  fill: var(--pele-muted);
+  font-weight: 500;
 }
 .rt-diagram .pele-task rect {
+  fill: var(--pele-surface);
+  stroke: var(--pele-border);
   transform-box: fill-box;
   transform-origin: left center;
   animation: rt-grow 520ms cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
 }
+.rt-diagram .pele-task .pele-label {
+  fill: var(--pele-fg);
+}
+.rt-diagram .pele-task.pele-crit rect {
+  fill: var(--color-primary);
+  stroke: var(--pele-accent);
+}
+.rt-diagram .pele-task.pele-crit .pele-label[fill] {
+  fill: var(--color-on-primary);
+  font-weight: 500;
+}
 .rt-ghosted .rt-diagram .pele-task rect {
   animation: none;
 }
-
-/* Groups in a flowchart, and the furniture of a sequence diagram. */
-.rt-diagram .pele-cluster-label,
-.rt-diagram .pele-lifeline {
-  fill: var(--color-on-band-muted);
-  stroke: color-mix(in srgb, var(--color-on-band) 22%, transparent);
-}
-.rt-diagram .pele-cluster-label {
-  stroke: none;
-}
 .rt-diagram .pele-note > :not(text) {
-  fill: var(--color-band-raised);
-  stroke: var(--color-band-outline);
+  fill: var(--pele-surface);
+  stroke: var(--pele-border);
 }
 
 /* --- Diagram motion --------------------------------------------------------
@@ -1680,18 +351,12 @@ a.rt-kbd[data-first] {
   animation: none;
 }
 
-/* In a ghost the diagram keeps its shape and gives up the band and its
-   words: a dark slab on an empty page would be the loudest thing there. */
 .rt-ghosted .rt-diagram {
-  --pele-fg: transparent;
+  --pele-bg: var(--color-surface-inset);
   --pele-muted: transparent;
-  --pele-line: var(--color-outline);
-  --pele-surface: var(--color-surface-raised);
-  --pele-border: var(--color-outline);
-  background: var(--color-surface-inset);
 }
-.rt-ghosted .rt-diagram .pele-label tspan {
-  fill: transparent;
+.rt-ghosted .rt-diagram .rt-diagram-scroll {
+  background: none;
 }
 .rt-ghosted .rt-diagram .pele-node,
 .rt-ghosted .rt-diagram .rt-draw,
@@ -1751,6 +416,8 @@ a.rt-kbd[data-first] {
 }
 
 .rt-help-article {
+  min-width: 0;
+  overflow-wrap: anywhere;
   max-width: 72ch;
   padding-top: var(--rt-space-md);
 }
@@ -1884,10 +551,10 @@ a.rt-kbd[data-first] {
 
   /*
     A ghost states nothing, and a category hue states something. The record
-    type badge on dns-lookup tints itself teal for CNAME before a single
+    type badge on dns-lookup takes a category colour for CNAME before a single
     lookup has run. Every hue in every tool arrives through these two custom
     properties, set once per page by `ToolLayout` — so neutralising them here
-    reaches all fifteen tools without this file knowing what any of them
+    reaches all tools without this file knowing what any of them
     render.
 
     DESIGN.md's rule is that `--cat` always carries a category hue, and

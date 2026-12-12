@@ -3,6 +3,10 @@
 Documentation for [russ.tools](https://russ.tools/) — a set of client-side utilities for
 network, cloud and platform work.
 
+See [Field Guide](FIELD_GUIDE.md) for the illustrated index, keyboard shortcuts,
+privacy, asset generation and visual checks. [DESIGN.md](../DESIGN.md) defines
+the design system.
+
 ## Tools
 
 <!-- TOOLS:START -->

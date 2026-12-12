@@ -4,29 +4,6 @@ import { cva } from "class-variance-authority"
 
 import { cn } from "@/lib/utils"
 
-/**
- * DESIGN.md's buttons, under shadcn's name. 47 files render this, so it is
- * the single control every tool has in common.
- *
- * Two things here are contract, not taste:
- *
- * 1. **The fill is the house accent, never the category hue.** Category
- *    labels; it does not shout. Driving large fills from it made the amber
- *    security hue — which is brown once it clears 4.5:1 in light mode — the
- *    primary button on every security tool. The hue still reaches the icon
- *    tile, badges, borders and text, where it codes the category without
- *    becoming the loudest thing on the page.
- * 2. **The label is `on-primary`, which flips with the theme.** The accent
- *    is a deep green in light (white ink) and mint in dark (ink-green ink).
- *    `tokens.contrast.test.js` measures both.
- *
- * Under Datasheet a solid button is flat: no border of its own, `rounded-md`,
- * and a 1px sink on `:active`. The accent's hover state is the explicit
- * `primary-hover` token rather than a `brightness()` filter, which would
- * drift the hue off the value measured against its ink. `outline` and
- * `secondary` take the 3:1 `outline-strong` boundary; ghost and link stay
- * chromeless.
- */
 const buttonVariants = cva(
   cn(
     "rt-tap inline-flex items-center justify-center gap-1.5 whitespace-nowrap",
@@ -39,7 +16,7 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default:
-          "rounded-md border border-transparent bg-primary text-on-primary hover:bg-primary-hover active:translate-y-px",
+          "rounded-md border border-on-surface bg-primary text-on-primary shadow-press hover:bg-primary-hover active:translate-y-px active:shadow-none",
         // `on-status`, not `on-primary`. The ink on a status fill flips with
         // the theme — graphite on the bright dark hue, white on the deep
         // light one — while the accent's ink is graphite in both.

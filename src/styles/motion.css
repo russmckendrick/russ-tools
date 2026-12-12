@@ -1,0 +1,35 @@
+@keyframes rt-fade-in {
+  from { opacity: .4; }
+}
+@keyframes rt-unfold {
+  from { opacity: .65; transform: translateY(9px); }
+}
+@keyframes rt-nod {
+  30% { transform: translateY(-3px) rotate(-10deg); }
+  65% { transform: rotate(5deg); }
+}
+@keyframes rt-stamp {
+  45% { transform: translateY(-3px) rotate(-12deg) scale(1.22); }
+  75% { transform: scale(.94); }
+}
+@keyframes rt-print {
+  from { transform: rotate(2deg) translateY(5px); clip-path: inset(0 0 95% 0); }
+  to { transform: none; clip-path: inset(0); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .rt-brand:is(:hover,:focus-visible) .rt-mascot { animation: rt-nod 480ms ease-in-out; }
+  .rt-section, .rt-rise, .rt-hero-main { animation: rt-unfold 320ms ease-out calc(var(--rt-i,0) * 45ms) backwards; }
+  .rt-hero .rt-illustration, .rt-tool-id img { animation: rt-print 460ms cubic-bezier(.22,.8,.33,1); }
+  .rt-pin[aria-pressed="true"] svg { animation: rt-stamp 330ms ease-out; }
+  .rt-section-head img, .rt-mine-link img, .rt-card img, .rt-jump-go svg, .rt-theme-toggle svg {
+    transition: transform var(--duration-settle) cubic-bezier(.2,.8,.2,1);
+  }
+  :is(.rt-section-head,.rt-card,.rt-mine-link):is(:hover,:focus-visible) img { transform: translateY(-3px) rotate(-4deg); }
+  .rt-theme-toggle:hover svg { transform: rotate(20deg); }
+  .rt-jump-go:enabled:hover svg, .rt-jump-row:focus-within .rt-jump-go svg { transform: translateX(3px); }
+  .rt-jump-row { transition: box-shadow var(--duration-base) ease; }
+  .rt-jump-row:focus-within { box-shadow: 0 1px var(--color-on-surface); }
+  .rt-kbd, .rt-header-actions { animation: rt-unfold 170ms ease-out; }
+  ::view-transition-group(*) { animation-duration: var(--duration-settle); animation-timing-function: ease-out; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+}

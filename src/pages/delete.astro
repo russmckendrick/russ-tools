@@ -15,6 +15,7 @@
  * `noindex`: it is a per-browser control panel, not content. There is
  * nothing here for a crawler and a SERP result for it would be misleading.
  */
+import Illustration from '../shell/Illustration.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import StorageManager from '../components/common/StorageManager.jsx';
 ---
@@ -28,16 +29,11 @@ import StorageManager from '../components/common/StorageManager.jsx';
     <nav class="rt-crumb" aria-label="Breadcrumb">
       <a href="/">Tools</a> / <b>Saved data</b>
     </nav>
-    <!--
-      The same head every tool page uses, minus the icon. Every glyph in
-      `icons.mjs` belongs to a tool, and borrowing one would say this page is
-      that tool. No `--cat` either — this is not a tool and has no category,
-      so `.rt-crumb b` takes its neutral fallback.
-    -->
+
     <div class="rt-tool-id">
-      <h1>Saved data</h1>
+      <div><h1>Saved data</h1><p>Review or clear data saved by tools in this browser.</p></div>
+      <Illustration id="pins" eager />
     </div>
-    <p>Data saved in this browser by individual tools, and how to delete it.</p>
   </div>
 
   <div class="rt-tool-body">

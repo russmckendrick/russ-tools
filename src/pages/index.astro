@@ -9,8 +9,7 @@ import ToolRow from '../shell/ToolRow.astro';
 import YourTools from '../shell/YourTools.astro';
 import { TOOLS } from '../tools/registry.mjs';
 import { categoryGroupId, categoryLabel } from '../shell/categories.mjs';
-import SubnetArt from '../shell/SubnetArt.astro';
-import { GROUP_ICONS, iconSvg } from '../shell/icons.mjs';
+import Illustration from '../shell/Illustration.astro';
 import { PERSON_SCHEMA, SITE_DESCRIPTION, SITE_NAME, SITE_URL, WEBSITE_ID } from '../shell/site.mjs';
 
 /**
@@ -48,16 +47,6 @@ const schema = [
   },
 ];
 
-/**
- * The chips, and only the chips, carry the category names now.
- *
- * The merge lives in `categoryGroupId` — azure and microsoft answer
- * "microsoft-azure" — and this page reads it rather than restating it. It used
- * to restate it, in a second form, and the tool breadcrumbs link
- * `/#microsoft-azure` off the shared helper: if the two ever disagreed, every
- * Microsoft and Azure breadcrumb would point at an anchor the index does not
- * render.
- */
 const groups = [];
 for (const tool of TOOLS) {
   const id = categoryGroupId(tool.category);
@@ -75,364 +64,56 @@ for (const tool of TOOLS) {
   }
 }
 
-/**
- * `/#network` is a compatibility contract: every tool page's breadcrumb links
- * it, `seo.test.js` walks those links against the built HTML, and the id has
- * to be on something the browser can scroll to. It goes on the first row of
- * each group, which lands the reader on the tool rather than on the heading.
- */
-const plural = (n) => `${n} ${n === 1 ? 'tool' : 'tools'}`;
+const sequence = ['network', 'developer', 'security', 'microsoft-azure', 'content'];
+groups.sort((a, b) => sequence.indexOf(a.id) - sequence.indexOf(b.id));
+const filters = [{ id: 'all', label: 'All tools', count: TOOLS.length }, ...groups];
 ---
 
 <BaseLayout
-  title="russ.tools — client-side network, cloud and developer utilities"
-  description="Twenty-four small utilities for people who work with networks, cloud platforms and certificates. DNS diagnostics, subnet planning, routing analysis, Azure data, JWTs and converters — mostly running entirely in your browser."
+  title="russ.tools — network, cloud and developer utilities"
+  description={SITE_DESCRIPTION}
   keywords={['network tools', 'subnet calculator', 'dns lookup', 'whois', 'azure naming', 'jwt decoder', 'base64', 'developer tools']}
   schema={schema}
 >
-  <!--
-    The head of the page, on the ink band: what the page is, how many, and
-    the paste box. Nothing here sells the site to someone already on it.
-  -->
-  <div slot="band" class="rt-hero">
+  <div slot="band" class="rt-hero" id="rt-hero">
     <div class="rt-hero-main">
-      <div class="rt-index-head rt-rise">
-        <h1 class="rt-index-title">Tools</h1>
-        <span class="rt-index-count">
-          <span id="rt-count">{TOOLS.length}</span><span class="rt-visually-hidden"> tools</span>
-        </span>
-      </div>
-      <div class="rt-rise" style="--rt-i: 1">
-        <PastePanel />
-      </div>
+      <h1 class="rt-index-title">Tool <em>index</em></h1>
+      <PastePanel catalogue />
     </div>
-    <SubnetArt />
+    <Illustration id="index" eager />
   </div>
 
   <YourTools />
-
-  <!--
-    A radio group, not six toggles. The categories are mutually exclusive, so
-    `aria-pressed` on six buttons was describing six independent switches; a
-    radiogroup announces "3 of 6" and costs one tab stop rather than six.
-  -->
-  <div class="rt-filters">
-    <div id="filters" class="rt-chips" role="radiogroup" aria-label="Filter tools by category">
-      <button class="rt-chip" type="button" role="radio" data-filter="all" aria-checked="true">
-        All <span class="rt-chip-count">{TOOLS.length}</span>
+  <div id="filters" class="rt-chips" role="radiogroup" aria-label="Filter tools by category" hidden>
+    {filters.map(({ id, label, count }) => (
+      <button class="rt-chip" type="button" role="radio" data-filter={id}
+        aria-label={`${label} ${count}`} aria-checked={id === 'all'} tabindex={id === 'all' ? 0 : -1}>
+        {label}
       </button>
-      {
-        groups.map((g) => (
-          <button
-            class="rt-chip"
-            type="button"
-            role="radio"
-            data-filter={g.id}
-            aria-checked="false"
-            tabindex="-1"
-          >
-            {g.label} <span class="rt-chip-count">{g.count}</span>
-          </button>
-        ))
-      }
-    </div>
-
-    <div class="rt-find">
-      <!--
-        Hidden in the prerendered HTML and unhidden on init, so the no-JS
-        fallback is the full catalogue rather than a filter that does nothing.
-      -->
-      <input
-        class="rt-find-input"
-        id="rt-find"
-        type="search"
-        hidden
-        autocomplete="off"
-        spellcheck="false"
-        placeholder="Filter by name  /"
-        aria-label="Filter tools by name"
-        aria-describedby="rt-find-hint"
-      />
-      <p class="rt-visually-hidden" id="rt-find-hint">
-        Typing searches every tool and clears the selected category.
-      </p>
-    </div>
+    ))}
   </div>
-
   <p class="rt-visually-hidden" id="rt-status" role="status" aria-live="polite"></p>
-
-  <!--
-    Five sections, each headed by its group's glyph, name and count. Tools are
-    ruled rows beneath. The chips above filter by hiding rows, and a section
-    left with none hides with them.
-  -->
   <div class="rt-stream" id="board">
-    {
-      groups.map((g, i) => (
-        <section class="rt-section rt-rise" data-group={g.id} style={`--rt-i: ${i + 2}`} aria-labelledby={`rt-group-${g.id}`}>
-          <div class="rt-section-head">
-            <span class="rt-section-ico" set:html={iconSvg(g.id, 20, GROUP_ICONS)} />
-            <h2 class="rt-section-title" id={`rt-group-${g.id}`}>{g.label}</h2>
-            <span class="rt-section-count" data-total={g.count}>{plural(g.count)}</span>
-          </div>
-          <div class="rt-section-rows">
-            {g.tools.map((tool, j) => <ToolRow tool={tool} anchor={j === 0 ? g.id : null} />)}
-          </div>
-        </section>
-      ))
-    }
-    <p class="rt-empty" id="rt-empty" hidden>
-      No tool matches <b id="rt-empty-q"></b>. <button type="button" id="rt-empty-clear">Clear the filter</button>
-    </p>
+    {groups.map((group, i) => (
+      <section class="rt-section" data-group={group.id} style={`--rt-i: ${i}`} aria-labelledby={`rt-group-${group.id}`}>
+        <h2 id={`rt-group-${group.id}`}>
+          <a class="rt-section-head" href={`#${group.id}`} data-browse={group.id}>
+            {group.label}
+            <Illustration id={group.id} />
+          </a>
+        </h2>
+        <div class="rt-section-rows">
+          {group.tools.map((tool, j) => <ToolRow tool={tool} anchor={j === 0 ? group.id : null} />)}
+        </div>
+      </section>
+    ))}
   </div>
+  <p class="rt-empty" id="rt-empty" hidden>
+    No tool matches <b id="rt-empty-q"></b>. <button type="button" id="rt-empty-clear">Clear the filter</button>
+  </p>
 </BaseLayout>
 
 <script>
-  /**
-   * The index's client behaviour: a paste dispatcher and two filters over one
-   * prerendered catalogue.
-   *
-   * Filtering no longer promotes one group and demotes the rest — there are no
-   * groups on the page to promote. A category chip hides the tiles that do not
-   * carry its `data-category`, which is the whole of it.
-   *
-   * Without this script the page is the full catalogue: the search input and
-   * the paste panel stay `hidden`, every tile renders, and `/#network` still
-   * scrolls to the first network tool because the id is on the prerendered
-   * tile.
-   */
-  import { wirePastePanel } from '../lib/pastePanel.js';
-  import { edgeFade } from '../shell/edgeFade.js';
-  import { wireYourTools } from '../shell/yourToolsStrip.js';
-  const board = document.getElementById('board');
-  const filters = document.getElementById('filters');
-  const chips = [...filters.querySelectorAll('.rt-chip')];
-  const cards = [...board.querySelectorAll('.rt-card')];
-  const sections = [...board.querySelectorAll('.rt-section')];
-  const status = document.getElementById('rt-status');
-  const empty = document.getElementById('rt-empty');
-  const emptyQ = document.getElementById('rt-empty-q');
-  const find = document.getElementById('rt-find');
-  const count = document.getElementById('rt-count');
-
-  const CATEGORIES = new Set(cards.map((c) => c.dataset.category));
-  const TOTAL = cards.length;
-  const COUNTS = Object.fromEntries(
-    chips.map((chip) => [chip.dataset.filter, Number(chip.querySelector('.rt-chip-count').textContent)])
-  );
-  const LABELS = Object.fromEntries(
-    chips.map((chip) => [chip.dataset.filter, chip.textContent.replace(/\s*\d+\s*$/, '').trim()])
-  );
-
-  let category = 'all';
-  let query = '';
-
-  const plural = (n) => `${n} ${n === 1 ? 'tool' : 'tools'}`;
-
-  /*
-    Read live, not once: the setting can change under a session, and a page
-    left open across that change should honour the new answer rather than the
-    one that happened to hold at load.
-  */
-  const still = window.matchMedia('(prefers-reduced-motion: reduce)');
-
-  /*
-    The mono count beside the h1. It read `15` while the page showed three,
-    because nothing was updating it — `#rt-status` was carrying the whole
-    announcement and only screen readers heard it.
-
-    The 90ms fade is WAAPI rather than CSS because the element persists and
-    only its text changes, which re-triggers no keyframe; `globals.css`'s
-    reduced-motion block cannot reach a script-driven animation either, so
-    `still` is checked here rather than relied on downstream.
-  */
-  const tick = (visible) => {
-    const next = visible === TOTAL ? String(TOTAL) : `${visible} / ${TOTAL}`;
-    if (next === count.textContent) return;
-    count.textContent = next;
-    count.toggleAttribute('data-filtered', visible !== TOTAL);
-    if (still.matches) return;
-    count.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 90, easing: 'ease-out' });
-  };
-
-  const render = () => {
-    const q = query.trim().toLowerCase();
-    const searching = q !== '';
-    const shown = [];
-
-    for (const card of cards) {
-      const matchesName = !searching || card.dataset.search.includes(q);
-      const matchesCategory = searching || category === 'all' || card.dataset.category === category;
-      const hit = matchesName && matchesCategory;
-      card.hidden = !hit;
-      card.parentElement.hidden = !hit;
-      if (hit) shown.push(card);
-    }
-
-    // A section with no surviving rows goes with them, and its count says
-    // how many of its own are showing.
-    for (const section of sections) {
-      const n = section.querySelectorAll('.rt-card:not([hidden])').length;
-      const label = section.querySelector('.rt-section-count');
-      const total = Number(label.dataset.total);
-      section.hidden = n === 0;
-      label.textContent = n === total ? plural(total) : `${n} of ${total}`;
-    }
-
-    const visible = shown.length;
-    empty.hidden = !(searching && visible === 0);
-    if (!empty.hidden) emptyQ.textContent = `“${query.trim()}”`;
-    tick(visible);
-
-    for (const chip of chips) {
-      const on = chip.dataset.filter === category;
-      chip.setAttribute('aria-checked', String(on));
-      chip.tabIndex = on ? 0 : -1;
-    }
-
-    status.textContent = searching
-      ? visible === 0
-        ? `No tool matches “${query.trim()}”`
-        : `${plural(visible)} ${visible === 1 ? 'matches' : 'match'} “${query.trim()}”`
-      : category === 'all'
-        ? `Showing all ${plural(TOTAL)}`
-        : `Showing ${plural(COUNTS[category])} in ${LABELS[category]}`;
-  };
-
-  /**
-   * The filtered view is a real destination — every tool page's breadcrumb
-   * already links `/#network` and the listener below already honours it — so
-   * the control that produces it writes it. Back then clears the filter
-   * instead of leaving the site. The query rides in `?q=` on replaceState so
-   * a search is shareable without putting a history entry per keystroke.
-   */
-  const writeUrl = (push) => {
-    const url = new URL(location.href);
-    url.hash = !query.trim() && category !== 'all' ? category : '';
-    if (query.trim()) url.searchParams.set('q', query.trim());
-    else url.searchParams.delete('q');
-    const next = url.pathname + url.search + url.hash;
-    if (next === location.pathname + location.search + location.hash) return;
-    history[push ? 'pushState' : 'replaceState'](null, '', next);
-  };
-
-  /*
-    Rearranging the stream, with the survivors travelling rather than
-    teleporting.
-
-    Each tile carries a `view-transition-name`, so `startViewTransition` FLIPs
-    the reflow: the tiles that survive the filter slide to their new rows and
-    the ones that go fade out where they stood. `shell.css` silences the root
-    group so only the tiles move.
-
-    Three ways this declines, all of them landing on today's instant reflow:
-    the reduced-motion setting, a browser with no same-document view
-    transitions, and — deliberately — every path that is not a discrete
-    choice. Typing in the name filter calls `render()` directly, because a
-    transition per keystroke queues, skips and stutters; only pressing a chip
-    is a decision worth animating.
-  */
-  const settle = (mutate) => {
-    if (still.matches || !document.startViewTransition) return mutate();
-    document.startViewTransition(mutate);
-  };
-
-  const setCategory = (next, push = true) => {
-    category = CATEGORIES.has(next) ? next : 'all';
-    if (query) {
-      query = '';
-      find.value = '';
-    }
-    settle(render);
-    writeUrl(push);
-  };
-
-  /*
-    `animate` is false for the one call at init and true for the two history
-    listeners. Back and forward are discrete choices like a chip press and
-    settle the same way; the initial read is a page load, where the tiles have
-    their own deal-in and a view transition over it would be two entrances
-    fighting for the same 400ms.
-  */
-  const readUrl = (animate = false) => {
-    const id = decodeURIComponent(location.hash.slice(1));
-    const q = new URL(location.href).searchParams.get('q') ?? '';
-    query = q;
-    find.value = q;
-    category = !q && CATEGORIES.has(id) ? id : 'all';
-    if (animate) settle(render);
-    else render();
-  };
-
-  filters.addEventListener('click', (event) => {
-    const chip = event.target instanceof Element ? event.target.closest('.rt-chip') : null;
-    if (chip) setCategory(chip.dataset.filter);
-  });
-
-  // Roving tabindex: one tab stop for the group, arrows to move within it.
-  filters.addEventListener('keydown', (event) => {
-    const dir = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[event.key];
-    const jumpTo = event.key === 'Home' ? 0 : event.key === 'End' ? chips.length - 1 : null;
-    if (dir === undefined && jumpTo === null) return;
-    event.preventDefault();
-    const i = chips.findIndex((c) => c.dataset.filter === category);
-    const next = jumpTo ?? (i + dir + chips.length) % chips.length;
-    setCategory(chips[next].dataset.filter);
-    chips[next].focus();
-  });
-
-  document.getElementById('rt-empty-clear').addEventListener('click', () => {
-    query = '';
-    find.value = '';
-    // Not a keystroke: one press that puts every tile back, which is
-    // the largest rearrangement the page can make and the clearest case for
-    // showing where they land.
-    settle(render);
-    writeUrl(false);
-    find.focus();
-  });
-
-  let pending;
-  find.addEventListener('input', () => {
-    query = find.value;
-    if (query.trim()) category = 'all';
-    render();
-    clearTimeout(pending);
-    pending = setTimeout(() => writeUrl(false), 250);
-  });
-
-  find.addEventListener('keydown', (event) => {
-    if (event.key !== 'Escape' || !find.value) return;
-    query = '';
-    find.value = '';
-    settle(render);
-    writeUrl(false);
-  });
-
-  // `/` is the convention for "filter this list" and costs nothing to learn.
-  document.addEventListener('keydown', (event) => {
-    if (event.key !== '/' || event.metaKey || event.ctrlKey || event.altKey) return;
-    const el = document.activeElement;
-    if (el instanceof HTMLInputElement || el instanceof HTMLTextAreaElement) return;
-    event.preventDefault();
-    find.focus();
-    find.select();
-  });
-
-  window.addEventListener('hashchange', () => readUrl(true));
-  window.addEventListener('popstate', () => readUrl(true));
-
-  find.hidden = false;
-  readUrl();
-  edgeFade(filters);
-  wireYourTools({
-    settle,
-    announce: (text) => {
-      status.textContent = text;
-    },
-  });
-
-  // No autofocus: stealing focus on a catalogue would hijack the scroll
-  // position and pop a keyboard on every phone that opens the site.
-  wirePastePanel();
+  import { wireCatalogue } from '../shell/catalogue.js';
+  wireCatalogue();
 </script>

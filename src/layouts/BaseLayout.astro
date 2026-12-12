@@ -129,19 +129,13 @@ const schemaNodes = schema ? (Array.isArray(schema) ? schema : [schema]) : [];
       <div class="rt-shell">
         <div class="rt-topbar">
           <a class="rt-brand" href="/">
-            <SiteMark class="rt-site-mark" />
-            <span>russ<b class="rt-brand-dot">.</b>tools</span>
+            <SiteMark />
           </a>
           <HeaderActions currentPath={Astro.url.pathname} />
         </div>
       </div>
     </header>
 
-    <!--
-      `band` is the head of the page: it continues the header's ink ground
-      edge to edge, so it sits outside the width-capped shell but inside
-      <main>, where the page's h1 belongs.
-    -->
     <main id="main" tabindex="-1">
       {
         Astro.slots.has('band') && (
@@ -160,8 +154,7 @@ const schemaNodes = schema ? (Array.isArray(schema) ? schema : [schema]) : [];
     <footer class="rt-site-footer">
       <div class="rt-shell rt-footer-inner">
         <a class="rt-footer-brand" href="/">
-          <SiteMark size={18} />
-          <span>russ<b class="rt-brand-dot">.</b>tools</span>
+          <SiteMark />
         </a>
         <nav class="rt-footnav" aria-label="Footer">
           <a href="/">Tools</a>

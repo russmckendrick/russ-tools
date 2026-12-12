@@ -100,7 +100,7 @@ const SubnetCalculatorTool = () => {
     return leaves(FAMILIES[result.family], root, splits);
   }, [root, splits, result]);
 
-  const calculate = (raw, explicitPrefix = null) => {
+  const calculate = (raw) => {
     const parsedRaw = parseInput(raw);
     if (!parsedRaw) {
       setError('Enter a valid IPv4 or IPv6 address, e.g. 10.0.0.0/24 or 2001:db8::/48');
@@ -109,7 +109,6 @@ const SubnetCalculatorTool = () => {
 
     const prefix =
       parsedRaw.prefix ??
-      explicitPrefix ??
       (prefixChoice !== '' ? Number(prefixChoice) : DEFAULT_PREFIX[parsedRaw.family]);
 
     const max = FAMILIES[parsedRaw.family].bits;
@@ -193,6 +192,15 @@ const SubnetCalculatorTool = () => {
 
   const prefixOptions = Array.from({ length: FAMILIES[family].bits + 1 }, (_, i) => i);
 
+  const choosePrefix = (value) => {
+    if (value === '') return;
+    setPrefixChoice(value);
+    if (!parsed) return;
+    const cidr = `${parsed.address}/${value}`;
+    setInput(cidr);
+    calculate(cidr);
+  };
+
   const detailsAsText = () => {
     const width = Math.max(...detailRows.map(([label]) => label.length)) + 2;
     return [
@@ -209,7 +217,7 @@ const SubnetCalculatorTool = () => {
       <Card>
         <CardContent className="pt-6">
           <form
-            className="flex flex-col sm:flex-row gap-3 sm:items-end"
+            className="flex flex-col md:flex-row gap-3 md:items-end"
             onSubmit={(e) => {
               e.preventDefault();
               calculate(input);
@@ -228,31 +236,29 @@ const SubnetCalculatorTool = () => {
             </div>
             <div className="flex flex-col gap-2">
               <Label htmlFor="prefix-select">Prefix</Label>
-              <Select
-                value={prefixChoice}
-                onValueChange={(value) => {
-                  // Radix echoes an empty value through its hidden native
-                  // select when the controlled value is set programmatically
-                  // (share links, deep links). Only a real choice recalculates
-                  // — without this, opening a share URL errored on
-                  // "10.0.0.0/" and blanked the prefix.
-                  if (value === '') return;
-                  setPrefixChoice(value);
-                  const p = parseInput(input);
-                  if (p) calculate(`${p.address}/${value}`, Number(value));
-                }}
-              >
-                <SelectTrigger id="prefix-select" className="w-28">
-                  <SelectValue placeholder={`/${DEFAULT_PREFIX[family]}`} />
-                </SelectTrigger>
-                <SelectContent className="max-h-72">
-                  {prefixOptions.map((n) => (
-                    <SelectItem key={n} value={String(n)}>
-                      /{n}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
+              <div className="flex items-center gap-3">
+                <input
+                  type="range"
+                  aria-label="Adjust prefix length"
+                  min={0}
+                  max={FAMILIES[family].bits}
+                  value={parsed?.prefix ?? (prefixChoice === '' ? DEFAULT_PREFIX[family] : prefixChoice)}
+                  onChange={(event) => choosePrefix(event.target.value)}
+                  className="h-9 min-w-0 w-full md:w-32 cursor-pointer accent-primary-text"
+                />
+                <Select value={parsed?.prefix?.toString() ?? prefixChoice} onValueChange={choosePrefix}>
+                  <SelectTrigger id="prefix-select" className="w-28">
+                    <SelectValue placeholder={`/${DEFAULT_PREFIX[family]}`} />
+                  </SelectTrigger>
+                  <SelectContent className="max-h-72">
+                    {prefixOptions.map((n) => (
+                      <SelectItem key={n} value={String(n)}>
+                        /{n}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </div>
             </div>
             <Button type="submit">
               <Calculator className="mr-2 h-4 w-4" />

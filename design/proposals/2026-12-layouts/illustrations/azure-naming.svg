@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 136" role="img" aria-label="Azure Resource Naming Tool">
+<title>Azure Resource Naming Tool</title>
+<style>svg{color:#22241e;--paper:#faf6ec;--print:#ef6435}@media(prefers-color-scheme:dark){svg{color:#f8f0da;--paper:#211f1a;--print:#fa7745}}</style>
+<defs>
+ <pattern id="hatch" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(32)"><path d="M0 0V4" stroke="currentColor" stroke-width="1.8"/></pattern>
+ <pattern id="dots" width="4" height="4" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".86" fill="currentColor"/></pattern>
+</defs>
+<circle cx="124" cy="55" r="45" fill="var(--print)" stroke="none" stroke-width="2.4"/><ellipse cx="102" cy="112" rx="77" ry="10" fill="url(#dots)" stroke="none" stroke-width="2.4"/>
+<g stroke-linecap="round" stroke-linejoin="round">
+ <path d="M20 42h12m-6 -6v12" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M165 21h8m-4 -4v8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M174 76h12m-6 -6v12" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="40" cy="18" r="1.8" fill="currentColor" stroke="none" stroke-width="2.4"/><circle cx="22" cy="84" r="1.6" fill="currentColor" stroke="none" stroke-width="2.4"/>
+ <g transform="translate(80 57) rotate(0) scale(0.93)">
+ <path d="M-41 16a15 15 0 0 1 2-30 19 19 0 0 1 20-13 26 26 0 0 1 49 4 16 16 0 0 1 18 10A15 15 0 0 1 46 16Z" fill="var(--paper)" stroke="currentColor" stroke-width="2.4"/>
+ <path d="M-48 5q2 6 8 6h80M-31-13q2-8 9-8" fill="none" stroke="currentColor" stroke-width="1.6"/>
+ </g>
+ <path d="M82 92C32 94 29 62 48 63Q61 64 56 80" fill="none" stroke="currentColor" stroke-width="6"/>
+ <path d="M82 92C32 94 29 62 48 63Q61 64 56 80" fill="none" stroke="var(--paper)" stroke-width="2"/>
+ <g transform="translate(104 90) rotate(168) scale(1.21)">
+ <path d="M-35-18H17L36 0 17 18h-52z" fill="var(--paper)" stroke="currentColor" stroke-width="2.4"/>
+ <circle cx="20" cy="0" r="4" fill="var(--print)" stroke="currentColor" stroke-width="2.4"/>
+ <path d="M-26 -9v18" fill="none" stroke="currentColor" stroke-width="1.5"/>
+ <path d="M-22 -9v18" fill="none" stroke="currentColor" stroke-width="1.5"/>
+ <path d="M-18 -9v18" fill="none" stroke="currentColor" stroke-width="1.5"/>
+ <path d="M-14 -9v18" fill="none" stroke="currentColor" stroke-width="1.5"/>
+ <path d="M-10 -9v18" fill="none" stroke="currentColor" stroke-width="1.5"/>
+ <path d="M-6 -9v18" fill="none" stroke="currentColor" stroke-width="1.5"/>
+ <path d="M-2 -9v18" fill="none" stroke="currentColor" stroke-width="1.5"/>
+ <path d="M2 -9v18" fill="none" stroke="currentColor" stroke-width="1.5"/>
+ <path d="M6 -9v18" fill="none" stroke="currentColor" stroke-width="1.5"/>
+ </g>
+</g>
+</svg>

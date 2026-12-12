@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 60" role="img" aria-label="russ.tools terminal">
+<title>russ.tools terminal</title>
+<style>svg{color:#24251f;--paper:#faf6ec;--print:#e95627}@media(prefers-color-scheme:dark){svg{color:#f8f0da;--paper:#211f1a;--print:#ff7848}}</style>
+<circle cx="40" cy="24" r="23" fill="var(--print)"/>
+<g stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="var(--paper)">
+ <path d="M11 40v11l30 3 12-6v-8Z" fill="currentColor"/>
+ <path d="M6 12q0-2 3-3l12-4 32 2q4 0 4 5v28l-14 6Z"/>
+ <path d="m43 14 12-4v30l-12 6Z" fill="var(--print)"/>
+ <path d="m8 10 32 2q3 0 3 3v28q0 4-4 3L8 43q-3 0-3-3V13q0-3 3-3Z"/>
+ <path d="m12 17 24 1v15l-24-1Z" fill="currentColor"/>
+ <path d="m17 21 4 4-4 3m8 0h5" fill="none" stroke="var(--paper)" stroke-width="2.8"/>
+ <path d="m27 39 9 1" stroke-width="2.7"/>
+ <path d="m13 37 2 .3" stroke="var(--print)"/>
+</g>
+</svg>

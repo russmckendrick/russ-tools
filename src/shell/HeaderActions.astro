@@ -1,16 +1,4 @@
 ---
-/**
- * The header's right-hand side: primary nav plus the theme control.
- *
- * Under Signal these are edge-to-edge cells that fill the header's full
- * height, separated by 1px vertical rules — not pills with gaps, and no icons.
- * The nav used to be icon-only with a label that expanded on hover via a
- * grid-column animation; Signal states its labels outright, which is both
- * plainer and one less thing that moves.
- *
- * The theme toggle is the last cell, so `AppearanceControls` renders inside
- * the same row and inherits the cell rules.
- */
 import AppearanceControls from './AppearanceControls.astro';
 import { TOOLS } from '../tools/registry.mjs';
 
@@ -18,11 +6,6 @@ const { currentPath } = Astro.props;
 
 /**
  * Which tab is open.
- *
- * The nav is drawn as folder tabs, and on every tool page and every help page
- * no tab was open at all — fifteen tools plus their help pages, the bulk of
- * the site, rendering a header that claimed the reader was nowhere. Only the
- * index matched, because the test was `currentPath === '/'`.
  *
  * Matched on the first path segment against the registry rather than on a
  * prefix, so it covers a tool (`/dns-lookup`), its help page

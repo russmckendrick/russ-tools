@@ -1,0 +1,16 @@
+---
+const { tool } = Astro.props;
+---
+
+<button
+  class="rt-pin rt-tap"
+  type="button"
+  data-pin={tool.id}
+  aria-pressed="false"
+  aria-label={`Pin ${tool.title}`}
+  hidden
+>
+  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M6 3h12v18l-6-4-6 4z"/>
+  </svg>
+</button>

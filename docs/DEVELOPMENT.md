@@ -33,7 +33,7 @@ Every script below exists in `package.json`.
 |---|---|---|
 | `pnpm dev` | `astro dev` | Day-to-day development. Note that param deep links 404 here — there is no `_redirects` layer in the dev server. |
 | `pnpm dev:api` | `wrangler pages dev public --port 8788` | The lookup API for `pnpm dev`, in a second terminal — see [The lookup API locally](#the-lookup-api-locally). |
-| `pnpm build` | `generate:sitemap` → `astro build` → `generate:redirects` | Produce `dist/`. Also required before the built-output test suites will run. |
+| `pnpm build` | `generate:sitemap` → `generate:llms` → `astro build` → `generate:redirects` → `patch:webmcp` | Produce `dist/`. Also required before the built-output test suites will run. |
 | `pnpm preview` | `astro preview` | Serve the built `dist/` as static files. Still no `_redirects` handling — for that, use `wrangler pages dev dist`. |
 | `pnpm test` | `vitest run` | The unit and contract suites. |
 | `pnpm test:watch` | `vitest` | Iterating on a test. |
@@ -43,7 +43,7 @@ Every script below exists in `package.json`.
 | `pnpm generate:redirects` | `scripts/generate-redirects.mjs` | Rewrite `dist/_redirects` from the manifests. Runs as part of `build`; requires `dist/` to exist. |
 | `pnpm generate:tokens` | `scripts/generate-tokens.mjs` | Regenerate `src/styles/tokens.generated.css` after editing `DESIGN.md`. Needs network access. |
 | `pnpm generate:og` | `scripts/generate-og.mjs` | Regenerate the committed Open Graph cards in `public/og/`. |
-| `pnpm generate:icons` | `scripts/generate-icons.mjs` | Regenerate `logo.svg`, `favicon.ico` and the touch and home-screen PNGs from `SiteMark.astro`. |
+| `pnpm generate:icons` | `scripts/generate-icons.mjs` | Regenerate `logo.svg`, `favicon.ico` and the touch and home-screen PNGs from `public/art/octopus.svg` and the theme tokens. |
 | `pnpm refresh:all` | `scripts/refresh-all.mjs` | Run every `refresh:*` script and report what changed. The weekly `refresh-data` workflow runs this and opens a pull request. |
 | `pnpm generate:docs` | `scripts/generate-docs.mjs` | Regenerate the tool tables in `README.md` and `docs/README.md`. |
 
@@ -149,6 +149,13 @@ must not render its own `h1`, description, breadcrumb or SEO — the shell alrea
   `useLookupTool` from `@/lib/useLookupTool.js` rather than hand-rolling loading state, a
   cache and a history.
 - Never name a colour. The category hue arrives as `--cat`, already set by `ToolLayout`.
+
+### Add the illustration
+
+Draw `public/art/<id>.svg` using the manifest ID. Keep the manifest icon for small
+interface glyphs. Follow the [Field Guide artwork recipe](FIELD_GUIDE.md#adding-or-changing-artwork)
+for dimensions, dark mode and rendering tests. Check the chapter list, tool page,
+Help page and social preview.
 
 ### 3. Regenerate and test
 

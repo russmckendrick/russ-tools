@@ -1,5 +1,5 @@
 ---
-import ToolIcon from './ToolIcon.astro';
+import Illustration from './Illustration.astro';
 import { TOOLS } from '../tools/registry.mjs';
 import { stripBootSource } from './yourTools.js';
 ---
@@ -21,7 +21,7 @@ import { stripBootSource } from './yourTools.js';
       TOOLS.map((tool) => (
         <li data-tool={tool.id}>
           <a class="rt-mine-link" href={tool.path}>
-            <ToolIcon icon={tool.icon} size={16} />
+            <Illustration id={tool.id} />
             {tool.title}
           </a>
         </li>
