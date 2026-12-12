@@ -18,6 +18,33 @@
  */
 
 export const TOOL_ICONS = {
+  'markdown-editor': '<path d="M2 5h20v14H2zM5 15V9l3 4 3-4v6M17 9v6m-2-2 2 2 2-2"/>',
+  'text-toolbox': '<path d="M3 7V4h12v3M9 4v16m-4 0h8M15 12h6m-6 4h4m-4 4h6"/>',
+  'diagram-playground': '<path d="M8 2h8v6H8zM2 16h7v6H2zM15 16h7v6h-7zM12 8v4H5v4m7-4h7v4"/>',
+  'image-optimiser': '<path d="M3 7V3h4m10 0h4v4m0 10v4h-4M7 21H3v-4M6 6h12v12H6zM6 16l5-5 3 3 2-2 2 2M15 9h.1"/>',
+  'qr-code': '<path d="M2 2h7v7H2zM15 2h7v7h-7zM2 15h7v7H2zM13 13h4v4h-4v5m9-9v4m-4 4h4M5 5h1m12 0h1M5 18h1"/>',
+  'markdown-links': '<path d="M3 5h7M3 10h5M3 15h4m5-1 5-5a3 3 0 0 1 4 4l-3 3m-2-2-5 5a3 3 0 0 1-4-4l3-3"/>',
+  'front-matter': '<path d="M4 2h16v20H4zM4 11h16M8 6h2m4 0h2M8 15h8m-8 3h5"/>',
+  'social-card': '<path d="M2 4h20v16H2zM2 14h20M5 17h9M7 11l4-4 5 5"/>',
+  'fake-data': '<path d="M3 3h18v18H3zM7 7h.1M17 7h.1M7 17h.1M17 17h.1M12 12h.1"/>',
+  'email-headers': '<path d="M2 5h20v14H2zM2 5l10 8L22 5M2 19l7-8m6 0 7 8"/>',
+  'bandwidth': '<path d="M3 18a10 10 0 1 1 18 0H3zM12 16l5-7M5 13h2m5-8v2m7 6h-1"/>',
+  'dns-propagation': '<path d="M2 4h6v6H2zM16 4h6v6h-6zM9 16h6v6H9zM5 10v3h14v-3m-7 3v3M10 6h4"/>',
+  'mac-lookup': '<path d="M4 5h16v14H4zM8 9h8v6H8zM8 2v3m4-3v3m4-3v3M8 19v3m4-3v3m4-3v3M1 9h3m-3 5h3m16-5h3m-3 5h3"/>',
+  'redactor': '<path d="M4 2h16v20H4zM7 6h8m-8 4h10v2H7zM7 16h6v2H7z"/>',
+  'csp': '<path d="M12 2l9 4v5q0 7-9 11-9-4-9-11V6zM8 11l3 3 5-6"/>',
+  'cookie-inspector': '<path d="M21 13A9 9 0 1 1 11 3q-1 5 4 5 0 5 6 5zM8 9h.2m4 5h.2M8 16h.2M17 4h.2m4 4h.2"/>',
+  'metadata': '<path d="M4 2h10l5 5v4M14 2v6h5M4 2v19h6m7-3 5 4M18 15a4 4 0 1 1-8 0 4 4 0 1 1 8 0"/>',
+  'azure-resource-id': '<path d="M2 4h8v6H2zM14 14h8v6h-8zM6 10v7h8M15 4l-2 5m6-5-2 5"/>',
+  'azure-nsg': '<path d="M2 5h20M2 12h20M2 19h20M7 2v6m10 1v6M9 16v6"/>',
+  'azure-policy': '<path d="M6 4H3v18h18V4h-3M8 2h8v5H8zM7 12l2 2 3-4m2 3h3M7 18h10"/>',
+  'graph-permissions': '<path d="M6 5h12L12 19zM9 5a3 3 0 1 1-6 0 3 3 0 1 1 6 0m12 0a3 3 0 1 1-6 0 3 3 0 1 1 6 0M15 19a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/>',
+  'dynamic-groups': '<path d="M11 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0M1 21v-3q6-8 12 0v3M16 8h6m-3-3v6m-3 6h6"/>',
+  'license-comparison': '<path d="M2 3h8v18H2zM14 3h8v18h-8zM5 7h2m-2 4h2m-2 4h2m9-8h2m-2 4h2"/>',
+  'json-query': '<path d="M8 3H5v6l-3 3 3 3v6h3M16 3h3v6l3 3-3 3v6h-3M9 12h6m-3-3 3 3-3 3"/>',
+  'compose': '<path d="M2 11h20l-4 8H6zM4 11V6h5v5m0-5h5v5m0-5h5v5M9 6V2h5v4"/>',
+  'env-editor': '<path d="M3 4h18v16H3zM6 8l4 4-4 4m7-6h5m-5 4h5"/>',
+  'semver': '<path d="M3 6h18M3 18h18M6 3v6m12 6v6M7 12h10m-3-3 3 3-3 3"/>',
   // bgp-explorer: three peers, fully meshed
   route:
     '<circle cx="5" cy="6" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="12" cy="18" r="2"/><path d="M7 6h10M6 7.7l5 8.6M18 7.7l-5 8.6"/>',

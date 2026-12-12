@@ -74,11 +74,11 @@ test.describe('home and shell pages', () => {
     await expect(page.getByRole('heading', { level: 2, name: 'Microsoft & Azure' })).toBeVisible();
     await expect(page.locator('.rt-card-badge')).toHaveCount(0);
 
-    const platformFilter = page.getByRole('radio', { name: 'Microsoft & Azure 10' });
+    const platformFilter = page.getByRole('radio', { name: 'Microsoft & Azure 16' });
     await expect(platformFilter).toBeVisible();
     await expect(page.locator('.rt-card[data-category="azure"]')).toHaveCount(0);
     await expect(page.locator('.rt-card[data-category="microsoft"]')).toHaveCount(0);
-    await expect(page.locator('.rt-card[data-category="microsoft-azure"]')).toHaveCount(10);
+    await expect(page.locator('.rt-card[data-category="microsoft-azure"]')).toHaveCount(16);
 
     await platformFilter.click();
     await expect(platformFilter).toHaveAttribute('aria-checked', 'true');
@@ -86,13 +86,13 @@ test.describe('home and shell pages', () => {
 
     // Filtering hides the rows that do not match, and a section left with
     // none goes with them.
-    await expect(page.locator('.rt-card:visible')).toHaveCount(10);
+    await expect(page.locator('.rt-card:visible')).toHaveCount(16);
     await expect(page.locator('.rt-section:visible')).toHaveCount(1);
 
     // Back clears the filter instead of leaving the site.
     await page.goBack();
     await expect(page).toHaveURL(/\/$/);
-    await expect(page.locator('.rt-card:visible')).toHaveCount(35);
+    await expect(page.locator('.rt-card:visible')).toHaveCount(62);
   });
 
   test('the catalogue rows sit in three flush columns', async ({ page }) => {
@@ -115,7 +115,7 @@ test.describe('home and shell pages', () => {
       };
     });
 
-    expect(total).toBe(35);
+    expect(total).toBe(62);
     expect(lefts, `row left edges: ${lefts}`).toHaveLength(3);
     expect(widths, `row widths: ${widths}`).toHaveLength(1);
   });
@@ -139,17 +139,17 @@ test.describe('home and shell pages', () => {
     await expect(page.locator('#rt-status')).toHaveText('No tool matches \u201Czzzz\u201D');
 
     await page.getByRole('button', { name: 'Clear the filter' }).click();
-    await expect(page.locator('.rt-card:visible')).toHaveCount(35);
+    await expect(page.locator('.rt-card:visible')).toHaveCount(62);
   });
 
   test('a shared category link arrives filtered', async ({ page }) => {
     await page.goto('/#security');
 
-    await expect(page.getByRole('radio', { name: 'Security 7' })).toHaveAttribute(
+    await expect(page.getByRole('radio', { name: 'Security 11' })).toHaveAttribute(
       'aria-checked',
       'true'
     );
-    await expect(page.locator('.rt-card:visible')).toHaveCount(7);
+    await expect(page.locator('.rt-card:visible')).toHaveCount(11);
     // The anchor rides on the first row of the group, so the breadcrumb link
     // every tool page carries still has something to scroll to.
     await expect(page.locator('#security')).toHaveClass(/rt-card/);
@@ -442,7 +442,7 @@ test.describe('the index remembers', () => {
     await expect(group(page, 'Pinned')).toBeHidden();
     await expect(group(page, 'Recent').getByRole('link').first()).toHaveAttribute('href', '/jwt');
     // The catalogue beneath is untouched.
-    await expect(page.locator('.rt-card:visible')).toHaveCount(35);
+    await expect(page.locator('.rt-card:visible')).toHaveCount(62);
   });
 
   test('a tool can be pinned, unpinned and reordered by pinning again', async ({ page }) => {
@@ -482,7 +482,7 @@ test.describe('the index remembers', () => {
     await pin('JWT Decoder/Validator').click();
     await expect(page.locator('#rt-mine')).toBeHidden();
     expect(await stored(page)).toEqual({ pinned: null, recent: null });
-    await expect(page.locator('.rt-card:visible')).toHaveCount(35);
+    await expect(page.locator('.rt-card:visible')).toHaveCount(62);
   });
 
   test('the pin works from the keyboard', async ({ page }) => {
@@ -518,7 +518,7 @@ test.describe('the index remembers', () => {
     await seed(page, { recent: ['base64'] });
     await page.getByRole('button', { name: 'Clear recent tools' }).click();
     await expect(page.locator('#rt-mine')).toBeHidden();
-    await expect(page.getByRole('radio', { name: 'All tools 35' })).toBeFocused();
+    await expect(page.getByRole('radio', { name: 'All tools 62' })).toBeFocused();
   });
 
   test('a stored id the registry no longer has is ignored', async ({ page }) => {
@@ -535,7 +535,7 @@ test.describe('the index remembers', () => {
     // Nothing left to show is the same as nothing stored.
     await seed(page, { pinned: ['network-designer'], recent: ['a-tool-that-never-existed'] });
     await expect(page.locator('#rt-mine')).toBeHidden();
-    await expect(page.locator('.rt-card:visible')).toHaveCount(35);
+    await expect(page.locator('.rt-card:visible')).toHaveCount(62);
   });
 
   test('damaged storage leaves the index standing', async ({ page }) => {
@@ -546,15 +546,15 @@ test.describe('the index remembers', () => {
     });
     await page.reload();
     await expect(page.locator('#rt-mine')).toBeHidden();
-    await expect(page.locator('.rt-card:visible')).toHaveCount(35);
+    await expect(page.locator('.rt-card:visible')).toHaveCount(62);
     await expect(page.getByRole('searchbox', { name: 'Find a tool or paste a value' })).toBeVisible();
   });
 
   test('the filters leave the strip alone', async ({ page }) => {
     await seed(page, { pinned: ['jwt'], recent: ['base64', 'subnet-calculator'] });
 
-    await page.getByRole('radio', { name: 'Network 7' }).click();
-    await expect(page.locator('.rt-card:visible')).toHaveCount(7);
+    await page.getByRole('radio', { name: 'Network 11' }).click();
+    await expect(page.locator('.rt-card:visible')).toHaveCount(11);
     await expect(page).toHaveURL(/#network$/);
     await expect(strip(page).getByRole('link')).toHaveCount(3);
 
@@ -564,7 +564,7 @@ test.describe('the index remembers', () => {
 
     await page.goBack();
     await expect(page).toHaveURL(/\/$/);
-    await expect(page.locator('.rt-card:visible')).toHaveCount(35);
+    await expect(page.locator('.rt-card:visible')).toHaveCount(62);
     await expect(strip(page).getByRole('link')).toHaveCount(3);
   });
 

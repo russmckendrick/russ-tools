@@ -158,6 +158,16 @@ function route(input) {
 
   if (raw.length > MAX_LENGTH) return [];
 
+  const local = (id, label, why) => [{ ...tool(id, label, '/' + id, '/' + id, why), handoff: true }];
+  if (/^set-cookie:\s*[^=;]+=/i.test(raw)) return local('cookie-inspector', 'Cookie Inspector', 'Set-Cookie');
+  if (/^content-security-policy:/i.test(raw)) return local('csp', 'CSP Builder', 'CSP');
+  if (/^\/(?:subscriptions\/[a-f\d-]{36}|providers\/Microsoft\.)/i.test(raw)) {
+    return local('azure-resource-id', 'Azure Resource ID Parser', 'Azure resource ID');
+  }
+  if (/^(?:[\da-f]{2}[:-]){5}[\da-f]{2}$/i.test(raw)) {
+    return local('mac-lookup', 'MAC Address Lookup', 'MAC address');
+  }
+
   const value = subject(raw);
 
   if (isJwt(value)) {

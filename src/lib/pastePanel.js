@@ -1,5 +1,7 @@
 import { refine, suggest } from './paste.js';
-import { stageJwtHandoff } from './jwtHandoff.js';
+import { stageToolHandoff } from './toolHandoff.js';
+
+const usesHandoff = (match) => match.toolId === 'jwt' || match.handoff;
 
 export function wirePastePanel({ autofocus = false, resolve } = {}) {
   const form = document.getElementById('rt-jump');
@@ -10,7 +12,7 @@ export function wirePastePanel({ autofocus = false, resolve } = {}) {
   const go = form.querySelector('.rt-jump-go');
 
   const open = (match, value) => {
-    if (match.toolId === 'jwt' && input.value === value && stageJwtHandoff(value.trim())) {
+    if (usesHandoff(match) && input.value === value && stageToolHandoff(match.toolId, value.trim())) {
       // Don't leave the original value in the form on back navigation.
       input.value = '';
       render();
@@ -28,9 +30,8 @@ export function wirePastePanel({ autofocus = false, resolve } = {}) {
         link.className = 'rt-kbd';
         link.href = match.href;
         link.title = match.why;
-        if (match.toolId === 'jwt') {
+        if (usesHandoff(match)) {
           link.addEventListener('click', (event) => {
-            // A new tab, copied link or context-menu action gets only /jwt.
             if (event.defaultPrevented || event.button !== 0 || event.metaKey ||
                 event.ctrlKey || event.shiftKey || event.altKey) return;
             event.preventDefault();

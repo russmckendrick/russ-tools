@@ -14,43 +14,70 @@ the design system.
 
 | Tool | Category | What it does | Path | Docs |
 |---|---|---|---|---|
+| **Bandwidth Calculator** | Network | Estimate transfer times, required speed and monthly data usage. | `/bandwidth` | [Docs](tools/bandwidth/) |
 | **BGP & ASN Explorer** | Network | Inspect route origins, visibility, related prefixes and RPKI state. | `/bgp-explorer` | [Docs](tools/bgp-explorer/) |
 | **CIDR Workbench** | Network | Collapse, subtract, intersect and find gaps in IPv4 or IPv6 sets. | `/cidr-workbench` | [Docs](tools/cidr-workbench/) |
 | **DNS Lookup Tool** | Network | Inspect and compare DNS records through Google and Cloudflare DoH. | `/dns-lookup` | [Docs](tools/dns-lookup/) |
+| **DNS Propagation Checker** | Network | Compare public DNS answers and TTLs over repeated checks. | `/dns-propagation` | [Docs](tools/dns-propagation/) |
 | **DNS Zone File Linter** | Network | Lint, normalize and compare BIND-style DNS zone files. | `/zone-file-linter` | [Docs](tools/zone-file-linter/) |
 | **Email DNS Analyser** | Network | Check MX, SPF, DMARC, DKIM, MTA-STS and SMTP TLS reporting. | `/email-dns-analyser` | [Docs](tools/email-dns-analyser/) |
+| **Email Header Analyser** | Network | Trace mail hops, delivery delays and reported SPF, DKIM and DMARC results. | `/email-headers` | [Docs](tools/email-headers/) |
+| **MAC Address Lookup** | Network | Identify an IEEE prefix, check address flags and copy standard formats. | `/mac-lookup` | [Docs](tools/mac-lookup/) |
 | **Subnet Calculator** | Network | IPv4 and IPv6 subnet details, with a visual split-and-join divide table. | `/subnet-calculator` | [Docs](tools/subnet-calculator/) |
 | **WHOIS Lookup Tool** | Network | Registration and ownership detail for domains and IPs. | `/whois-lookup` | [Docs](tools/whois-lookup/) |
 | **Azure KQL Query Builder** | Azure | Build Log Analytics queries from scenarios with typed filters. | `/azure-kql` | [Docs](tools/azure-kql/) |
+| **Azure NSG Rule Analyser** | Azure | Review exported security rules for overlaps, duplicates and shadowing. | `/azure-nsg` | [Docs](tools/azure-nsg/) |
+| **Azure Policy Explorer** | Azure | Search built-in policies and initiatives and prepare assignment templates. | `/azure-policy` | [Docs](tools/azure-policy/) |
 | **Azure RBAC Role Explorer** | Azure | Search every built-in Azure role by name or by the action they grant. | `/azure-rbac` | [Docs](tools/azure-rbac/) |
 | **Azure Regions and VM Sizes** | Azure | Look up Azure regions, their pairs and zones, and decode VM size names. | `/azure-regions` | [Docs](tools/azure-regions/) |
+| **Azure Resource ID Parser** | Azure | Split nested Azure IDs and copy portal links and CLI commands. | `/azure-resource-id` | [Docs](tools/azure-resource-id/) |
 | **Azure Resource Naming Tool** | Azure | Build Azure resource names and check each one as you type. | `/azure-naming` | [Docs](tools/azure-naming/) |
 | **Azure Service Tags** | Azure | Search and compare Microsoft Azure service-tag IP ranges. | `/azure-service-tags` | [Docs](tools/azure-service-tags/) |
 | **Conditional Access Analyser** | Microsoft | Explain exported Conditional Access policies and spot the gaps. | `/conditional-access` | [Docs](tools/conditional-access/) |
+| **Entra Dynamic Group Builder** | Microsoft | Build user or device membership rules and try sample directory objects. | `/dynamic-groups` | [Docs](tools/dynamic-groups/) |
 | **Entra ID Lookup** | Microsoft | Identify Entra app IDs, Graph permission IDs, role IDs and AADSTS codes. | `/entra-ids` | [Docs](tools/entra-ids/) |
+| **Microsoft 365 Licence Comparison** | Microsoft | Compare shared and exclusive service plans across Microsoft 365 SKUs. | `/license-comparison` | [Docs](tools/license-comparison/) |
 | **Microsoft 365 License Decoder** | Microsoft | Turn licence GUIDs and SKU part numbers into names and service plans. | `/m365-licenses` | [Docs](tools/m365-licenses/) |
+| **Microsoft Graph Permission Explorer** | Microsoft | Find permissions and consent details for a Graph operation. | `/graph-permissions` | [Docs](tools/graph-permissions/) |
 | **Microsoft Portals (GDAP)** | Microsoft | Deep links into 91 Microsoft portals, scoped to a tenant. | `/microsoft-portals` | [Docs](tools/microsoft-portals/) |
 | **Microsoft Tenant Lookup** | Microsoft | Discover the Microsoft tenant behind any domain. | `/tenant-lookup` | [Docs](tools/tenant-lookup/) |
 | **Certificate & CSR Decoder** | Security | Decode PEM certificates, chains and CSRs without uploading them. | `/cert-decoder` | [Docs](tools/cert-decoder/) |
+| **Cookie Inspector** | Security | Read Set-Cookie attributes, scope, expiry and browser restrictions. | `/cookie-inspector` | [Docs](tools/cookie-inspector/) |
+| **CSP Builder & Analyser** | Security | Build a Content Security Policy and review its source lists. | `/csp` | [Docs](tools/csp/) |
 | **DNSSEC & Delegation Checker** | Security | Verify DS/DNSKEY links and inspect a domain delegation. | `/dnssec-checker` | [Docs](tools/dnssec-checker/) |
+| **File Metadata Inspector** | Security | Inspect photo tags and PDF properties and download a cleaned copy. | `/metadata` | [Docs](tools/metadata/) |
 | **HTTP Security Headers** | Security | Check a site for HSTS, CSP, framing and cookie flags. | `/http-headers` | [Docs](tools/http-headers/) |
 | **JWT Decoder/Validator** | Security | Decode and validate tokens without them leaving the tab. | `/jwt` | [Docs](tools/jwt/) |
 | **Password Generator** | Security | Cryptographically random passwords, generated on-device. | `/password-generator` | [Docs](tools/password-generator/) |
 | **SAML Decoder** | Security | Decode a SAML response, request or assertion without uploading it. | `/saml` | [Docs](tools/saml/) |
+| **Sensitive Data Redactor** | Security | Mask repeated secrets and personal details in logs before sharing. | `/redactor` | [Docs](tools/redactor/) |
 | **SSL Certificate Checker** | Security | Inspect the chain, ciphers and expiry for any host. | `/ssl-checker` | [Docs](tools/ssl-checker/) |
 | **Base64 Encoder/Decoder** | Developer | Encode and decode text and files, including URL-safe output. | `/base64` | [Docs](tools/base64/) |
 | **CRON Expression Builder** | Developer | Build and read cron expressions in plain English. | `/cron` | [Docs](tools/cron-builder/) |
 | **Data Converter** | Developer | Convert between JSON, YAML, TOML, CSV and XML, with validation. | `/data-converter` | [Docs](tools/data-converter/) |
+| **Docker Compose Visualiser** | Developer | Map services, dependencies, ports, networks and storage from Compose YAML. | `/compose` | [Docs](tools/compose/) |
+| **Environment File Editor** | Developer | Convert environment variables and identify duplicate or missing keys. | `/env-editor` | [Docs](tools/env-editor/) |
 | **Hash & HMAC Generator** | Developer | MD5 and SHA digests of text or a file, with HMAC and a compare check. | `/hash` | [Docs](tools/hash/) |
-| **Markdown Table Tool** | Developer | Build, format and re-align Markdown tables from CSV or scratch. | `/markdown-table-tool` | [Docs](tools/markdown-table-tool/) |
+| **JSONPath & JMESPath Playground** | Developer | Query JSON with JSONPath or try JMESPath expressions for Azure CLI. | `/json-query` | [Docs](tools/json-query/) |
 | **Regex Tester** | Developer | Test a regular expression: live highlights, groups, replace and a timeout. | `/regex` | [Docs](tools/regex/) |
+| **SemVer Calculator** | Developer | Compare versions, explain ranges and calculate the next release. | `/semver` | [Docs](tools/semver/) |
 | **Text Diff** | Developer | Compare two texts line by line, with changed words marked. | `/diff` | [Docs](tools/diff/) |
 | **Timestamp Converter** | Developer | Convert Unix epoch seconds, milliseconds and ISO 8601 in any time zone. | `/timestamp` | [Docs](tools/timestamp/) |
 | **URL Parser & Encoder** | Developer | Split a URL into editable parts, and percent-encode or decode text. | `/url` | [Docs](tools/url/) |
 | **UUID / GUID Generator** | Developer | Generate v4 and v7 UUIDs in bulk, or decode one you already have. | `/uuid` | [Docs](tools/uuid/) |
 | **Buzzword Ipsum** | Content | Corporate filler text, for when real words will not do. | `/buzzword-ipsum` | [Docs](tools/buzzword-ipsum/) |
+| **Diagram Playground** | Content | Draw flowcharts and sequence diagrams from Mermaid syntax. | `/diagram-playground` | [Docs](tools/diagram-playground/) |
+| **Fake Data Generator** | Content | Generate synthetic people, businesses and cloud data as JSON, CSV or SQL. | `/fake-data` | [Docs](tools/fake-data/) |
+| **Front Matter Builder** | Content | Create and validate YAML, TOML or JSON for static site posts. | `/front-matter` | [Docs](tools/front-matter/) |
+| **Image Optimiser** | Content | Resize, compress and convert images between PNG, JPEG and WebP. | `/image-optimiser` | [Docs](tools/image-optimiser/) |
+| **Markdown Editor** | Content | Preview GitHub-flavoured Markdown and export clean HTML. | `/markdown-editor` | [Docs](tools/markdown-editor/) |
+| **Markdown Link Checker** | Content | Find broken anchors, duplicate headings and missing image descriptions. | `/markdown-links` | [Docs](tools/markdown-links/) |
+| **Markdown Table Tool** | Content | Build, format and re-align Markdown tables from CSV or scratch. | `/markdown-table-tool` | [Docs](tools/markdown-table-tool/) |
+| **QR Code Generator** | Content | Make downloadable QR codes for text, URLs, Wi-Fi, contacts or email. | `/qr-code` | [Docs](tools/qr-code/) |
+| **Social Card Preview** | Content | Try a headline, description and local image in social link previews. | `/social-card` | [Docs](tools/social-card/) |
+| **Text Toolbox** | Content | Clean up lines, replace text, change case and count words. | `/text-toolbox` | [Docs](tools/text-toolbox/) |
 
-35 tools.
+62 tools.
 <!-- TOOLS:END -->
 
 Tools without a linked document work the same way as the rest; nobody has written one up
@@ -105,7 +132,8 @@ hue comes from the manifest.
 ## Privacy
 
 Local calculations and pasted data stay in the browser. DNS Lookup sends the queried name
-to the chosen Google or Cloudflare DNS-over-HTTPS resolver; Email DNS Analyser and DNSSEC &
+to the chosen Google or Cloudflare DNS-over-HTTPS resolver. DNS Propagation Checker
+queries both providers on each explicit check. Email DNS Analyser and DNSSEC &
 Delegation Checker use Google DNS-over-HTTPS. BGP & ASN Explorer sends the queried address,
 prefix or ASN to RIPEstat. WHOIS, SSL analysis and Microsoft tenant discovery send the
 queried name or address to the site's own API (`/api/*`, the functions in `functions/api/`),

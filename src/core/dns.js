@@ -303,6 +303,7 @@ export async function queryDns(name, type = 'A', options = {}) {
     timeout: apiConfig.endpoints.dns.timeout,
     retries: apiConfig.endpoints.dns.retries,
     signal: options.signal,
+    ...(options.cache ? { cache: options.cache } : {}),
   });
 
   if (!response.ok) {

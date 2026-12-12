@@ -21,7 +21,7 @@ export default {
     'preview and advanced editing features',
 
   // Selects the tool's hue everywhere it appears. A tool never picks a colour.
-  category: 'developer',
+  category: 'content',
   icon: 'table',
   badges: [
     'CSV',

@@ -95,6 +95,11 @@ own path, fragment or compressed configuration contracts. **Opening a suggestion
 can put the value in a URL and browser history.** The receiving tool may make its
 documented lookup. Test with example values.
 
+Azure resource IDs, separated MAC addresses, Set-Cookie headers and Content-Security-Policy
+headers use the same one-use transfer as JWTs. The directory offers a clean tool link.
+Only same-tab activation stages a value, keyed by the receiving tool. The destination
+removes it immediately and rejects values aged a minute or more.
+
 The JWT suggestion always links to `/jwt`. Same-tab activation by click or Enter
 uses the [one-use handoff](../src/lib/jwtHandoff.js) in session storage.
 Opening a new tab or blocking storage leaves the decoder empty. The

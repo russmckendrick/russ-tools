@@ -16,43 +16,70 @@ documentation states its boundary explicitly.
 
 | Tool | Category | What it does | Path | Docs |
 |---|---|---|---|---|
+| **Bandwidth Calculator** | Network | Estimate transfer times, required speed and monthly data usage. | `/bandwidth` | [Docs](docs/tools/bandwidth/) |
 | **BGP & ASN Explorer** | Network | Inspect route origins, visibility, related prefixes and RPKI state. | `/bgp-explorer` | [Docs](docs/tools/bgp-explorer/) |
 | **CIDR Workbench** | Network | Collapse, subtract, intersect and find gaps in IPv4 or IPv6 sets. | `/cidr-workbench` | [Docs](docs/tools/cidr-workbench/) |
 | **DNS Lookup Tool** | Network | Inspect and compare DNS records through Google and Cloudflare DoH. | `/dns-lookup` | [Docs](docs/tools/dns-lookup/) |
+| **DNS Propagation Checker** | Network | Compare public DNS answers and TTLs over repeated checks. | `/dns-propagation` | [Docs](docs/tools/dns-propagation/) |
 | **DNS Zone File Linter** | Network | Lint, normalize and compare BIND-style DNS zone files. | `/zone-file-linter` | [Docs](docs/tools/zone-file-linter/) |
 | **Email DNS Analyser** | Network | Check MX, SPF, DMARC, DKIM, MTA-STS and SMTP TLS reporting. | `/email-dns-analyser` | [Docs](docs/tools/email-dns-analyser/) |
+| **Email Header Analyser** | Network | Trace mail hops, delivery delays and reported SPF, DKIM and DMARC results. | `/email-headers` | [Docs](docs/tools/email-headers/) |
+| **MAC Address Lookup** | Network | Identify an IEEE prefix, check address flags and copy standard formats. | `/mac-lookup` | [Docs](docs/tools/mac-lookup/) |
 | **Subnet Calculator** | Network | IPv4 and IPv6 subnet details, with a visual split-and-join divide table. | `/subnet-calculator` | [Docs](docs/tools/subnet-calculator/) |
 | **WHOIS Lookup Tool** | Network | Registration and ownership detail for domains and IPs. | `/whois-lookup` | [Docs](docs/tools/whois-lookup/) |
 | **Azure KQL Query Builder** | Azure | Build Log Analytics queries from scenarios with typed filters. | `/azure-kql` | [Docs](docs/tools/azure-kql/) |
+| **Azure NSG Rule Analyser** | Azure | Review exported security rules for overlaps, duplicates and shadowing. | `/azure-nsg` | [Docs](docs/tools/azure-nsg/) |
+| **Azure Policy Explorer** | Azure | Search built-in policies and initiatives and prepare assignment templates. | `/azure-policy` | [Docs](docs/tools/azure-policy/) |
 | **Azure RBAC Role Explorer** | Azure | Search every built-in Azure role by name or by the action they grant. | `/azure-rbac` | [Docs](docs/tools/azure-rbac/) |
 | **Azure Regions and VM Sizes** | Azure | Look up Azure regions, their pairs and zones, and decode VM size names. | `/azure-regions` | [Docs](docs/tools/azure-regions/) |
+| **Azure Resource ID Parser** | Azure | Split nested Azure IDs and copy portal links and CLI commands. | `/azure-resource-id` | [Docs](docs/tools/azure-resource-id/) |
 | **Azure Resource Naming Tool** | Azure | Build Azure resource names and check each one as you type. | `/azure-naming` | [Docs](docs/tools/azure-naming/) |
 | **Azure Service Tags** | Azure | Search and compare Microsoft Azure service-tag IP ranges. | `/azure-service-tags` | [Docs](docs/tools/azure-service-tags/) |
 | **Conditional Access Analyser** | Microsoft | Explain exported Conditional Access policies and spot the gaps. | `/conditional-access` | [Docs](docs/tools/conditional-access/) |
+| **Entra Dynamic Group Builder** | Microsoft | Build user or device membership rules and try sample directory objects. | `/dynamic-groups` | [Docs](docs/tools/dynamic-groups/) |
 | **Entra ID Lookup** | Microsoft | Identify Entra app IDs, Graph permission IDs, role IDs and AADSTS codes. | `/entra-ids` | [Docs](docs/tools/entra-ids/) |
+| **Microsoft 365 Licence Comparison** | Microsoft | Compare shared and exclusive service plans across Microsoft 365 SKUs. | `/license-comparison` | [Docs](docs/tools/license-comparison/) |
 | **Microsoft 365 License Decoder** | Microsoft | Turn licence GUIDs and SKU part numbers into names and service plans. | `/m365-licenses` | [Docs](docs/tools/m365-licenses/) |
+| **Microsoft Graph Permission Explorer** | Microsoft | Find permissions and consent details for a Graph operation. | `/graph-permissions` | [Docs](docs/tools/graph-permissions/) |
 | **Microsoft Portals (GDAP)** | Microsoft | Deep links into 91 Microsoft portals, scoped to a tenant. | `/microsoft-portals` | [Docs](docs/tools/microsoft-portals/) |
 | **Microsoft Tenant Lookup** | Microsoft | Discover the Microsoft tenant behind any domain. | `/tenant-lookup` | [Docs](docs/tools/tenant-lookup/) |
 | **Certificate & CSR Decoder** | Security | Decode PEM certificates, chains and CSRs without uploading them. | `/cert-decoder` | [Docs](docs/tools/cert-decoder/) |
+| **Cookie Inspector** | Security | Read Set-Cookie attributes, scope, expiry and browser restrictions. | `/cookie-inspector` | [Docs](docs/tools/cookie-inspector/) |
+| **CSP Builder & Analyser** | Security | Build a Content Security Policy and review its source lists. | `/csp` | [Docs](docs/tools/csp/) |
 | **DNSSEC & Delegation Checker** | Security | Verify DS/DNSKEY links and inspect a domain delegation. | `/dnssec-checker` | [Docs](docs/tools/dnssec-checker/) |
+| **File Metadata Inspector** | Security | Inspect photo tags and PDF properties and download a cleaned copy. | `/metadata` | [Docs](docs/tools/metadata/) |
 | **HTTP Security Headers** | Security | Check a site for HSTS, CSP, framing and cookie flags. | `/http-headers` | [Docs](docs/tools/http-headers/) |
 | **JWT Decoder/Validator** | Security | Decode and validate tokens without them leaving the tab. | `/jwt` | [Docs](docs/tools/jwt/) |
 | **Password Generator** | Security | Cryptographically random passwords, generated on-device. | `/password-generator` | [Docs](docs/tools/password-generator/) |
 | **SAML Decoder** | Security | Decode a SAML response, request or assertion without uploading it. | `/saml` | [Docs](docs/tools/saml/) |
+| **Sensitive Data Redactor** | Security | Mask repeated secrets and personal details in logs before sharing. | `/redactor` | [Docs](docs/tools/redactor/) |
 | **SSL Certificate Checker** | Security | Inspect the chain, ciphers and expiry for any host. | `/ssl-checker` | [Docs](docs/tools/ssl-checker/) |
 | **Base64 Encoder/Decoder** | Developer | Encode and decode text and files, including URL-safe output. | `/base64` | [Docs](docs/tools/base64/) |
 | **CRON Expression Builder** | Developer | Build and read cron expressions in plain English. | `/cron` | [Docs](docs/tools/cron-builder/) |
 | **Data Converter** | Developer | Convert between JSON, YAML, TOML, CSV and XML, with validation. | `/data-converter` | [Docs](docs/tools/data-converter/) |
+| **Docker Compose Visualiser** | Developer | Map services, dependencies, ports, networks and storage from Compose YAML. | `/compose` | [Docs](docs/tools/compose/) |
+| **Environment File Editor** | Developer | Convert environment variables and identify duplicate or missing keys. | `/env-editor` | [Docs](docs/tools/env-editor/) |
 | **Hash & HMAC Generator** | Developer | MD5 and SHA digests of text or a file, with HMAC and a compare check. | `/hash` | [Docs](docs/tools/hash/) |
-| **Markdown Table Tool** | Developer | Build, format and re-align Markdown tables from CSV or scratch. | `/markdown-table-tool` | [Docs](docs/tools/markdown-table-tool/) |
+| **JSONPath & JMESPath Playground** | Developer | Query JSON with JSONPath or try JMESPath expressions for Azure CLI. | `/json-query` | [Docs](docs/tools/json-query/) |
 | **Regex Tester** | Developer | Test a regular expression: live highlights, groups, replace and a timeout. | `/regex` | [Docs](docs/tools/regex/) |
+| **SemVer Calculator** | Developer | Compare versions, explain ranges and calculate the next release. | `/semver` | [Docs](docs/tools/semver/) |
 | **Text Diff** | Developer | Compare two texts line by line, with changed words marked. | `/diff` | [Docs](docs/tools/diff/) |
 | **Timestamp Converter** | Developer | Convert Unix epoch seconds, milliseconds and ISO 8601 in any time zone. | `/timestamp` | [Docs](docs/tools/timestamp/) |
 | **URL Parser & Encoder** | Developer | Split a URL into editable parts, and percent-encode or decode text. | `/url` | [Docs](docs/tools/url/) |
 | **UUID / GUID Generator** | Developer | Generate v4 and v7 UUIDs in bulk, or decode one you already have. | `/uuid` | [Docs](docs/tools/uuid/) |
 | **Buzzword Ipsum** | Content | Corporate filler text, for when real words will not do. | `/buzzword-ipsum` | [Docs](docs/tools/buzzword-ipsum/) |
+| **Diagram Playground** | Content | Draw flowcharts and sequence diagrams from Mermaid syntax. | `/diagram-playground` | [Docs](docs/tools/diagram-playground/) |
+| **Fake Data Generator** | Content | Generate synthetic people, businesses and cloud data as JSON, CSV or SQL. | `/fake-data` | [Docs](docs/tools/fake-data/) |
+| **Front Matter Builder** | Content | Create and validate YAML, TOML or JSON for static site posts. | `/front-matter` | [Docs](docs/tools/front-matter/) |
+| **Image Optimiser** | Content | Resize, compress and convert images between PNG, JPEG and WebP. | `/image-optimiser` | [Docs](docs/tools/image-optimiser/) |
+| **Markdown Editor** | Content | Preview GitHub-flavoured Markdown and export clean HTML. | `/markdown-editor` | [Docs](docs/tools/markdown-editor/) |
+| **Markdown Link Checker** | Content | Find broken anchors, duplicate headings and missing image descriptions. | `/markdown-links` | [Docs](docs/tools/markdown-links/) |
+| **Markdown Table Tool** | Content | Build, format and re-align Markdown tables from CSV or scratch. | `/markdown-table-tool` | [Docs](docs/tools/markdown-table-tool/) |
+| **QR Code Generator** | Content | Make downloadable QR codes for text, URLs, Wi-Fi, contacts or email. | `/qr-code` | [Docs](docs/tools/qr-code/) |
+| **Social Card Preview** | Content | Try a headline, description and local image in social link previews. | `/social-card` | [Docs](docs/tools/social-card/) |
+| **Text Toolbox** | Content | Clean up lines, replace text, change case and count words. | `/text-toolbox` | [Docs](docs/tools/text-toolbox/) |
 
-35 tools.
+62 tools.
 <!-- TOOLS:END -->
 
 ## Quick start

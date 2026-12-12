@@ -26,7 +26,8 @@ describe('nearestTools', () => {
     ['password', 'password-generator'],
     ['ssl', 'ssl-checker'],
     ['cron-builder', 'cron-builder'],
-    ['markdown', 'markdown-table-tool'],
+    ['markdown-table', 'markdown-table-tool'],
+    ['markdown-edit', 'markdown-editor'],
   ])('%s → %s', (segment, id) => {
     expect(best(segment)).toBe(id);
   });
@@ -54,6 +55,13 @@ describe('nearestTools', () => {
     expect(best('tenant-lookup')).toBe('tenant-lookup');
     expect(best('whois-lookup')).toBe('whois-lookup');
     expect(best('dns-lookup')).toBe('dns-lookup');
+  });
+
+  it('keeps all Markdown tools discoverable and drops weak guesses for a clear typo', () => {
+    expect(nearestTools('markdown', catalogue).map(t => t.id).sort()).toEqual([
+      'markdown-editor', 'markdown-links', 'markdown-table-tool',
+    ]);
+    expect(nearestTools('subnet-calcualtor', catalogue).map(t => t.id)).toEqual(['subnet-calculator']);
   });
 
   it('caps the list', () => {

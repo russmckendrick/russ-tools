@@ -81,7 +81,7 @@ const THRESHOLD = 0.55;
  */
 export function nearestTools(segment, tools, limit = 3) {
   const needle = normalise(segment);
-  if (needle.length < 2 || !Array.isArray(tools)) return [];
+  if (/^\/?\./.test(segment) || needle.length < 2 || !Array.isArray(tools)) return [];
 
   return tools
     .map((tool) => ({
@@ -97,6 +97,7 @@ export function nearestTools(segment, tools, limit = 3) {
     }))
     .filter((tool) => tool.score >= THRESHOLD)
     .sort((a, b) => b.score - a.score || a.id.localeCompare(b.id))
+    .filter((tool, _, ranked) => ranked[0].score - tool.score <= 0.2)
     .slice(0, limit);
 }
 

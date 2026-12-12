@@ -17,8 +17,8 @@ import { extractHelpMarkdown } from '../lib/helpMarkdown.js';
  */
 
 describe('manifest contract', () => {
-  it('registers all thirty-five tools', () => {
-    expect(TOOLS).toHaveLength(35);
+  it('registers all sixty-two tools', () => {
+    expect(TOOLS).toHaveLength(62);
   });
 
   it.each(TOOLS.map((t) => [t.id, t]))('%s has a well-formed manifest', (id, tool) => {
@@ -161,6 +161,33 @@ describe('frozen contract #1 — deep links', () => {
     '/whois-lookup',
     '/whois-lookup/:query',
     '/zone-file-linter',
+    '/markdown-editor',
+    '/text-toolbox',
+    '/diagram-playground',
+    '/image-optimiser',
+    '/qr-code',
+    '/markdown-links',
+    '/front-matter',
+    '/social-card',
+    '/fake-data',
+    '/email-headers',
+    '/bandwidth',
+    '/dns-propagation',
+    '/mac-lookup',
+    '/redactor',
+    '/csp',
+    '/cookie-inspector',
+    '/metadata',
+    '/azure-resource-id',
+    '/azure-nsg',
+    '/azure-policy',
+    '/graph-permissions',
+    '/dynamic-groups',
+    '/license-comparison',
+    '/json-query',
+    '/compose',
+    '/env-editor',
+    '/semver',
   ];
 
   // Paths a manifest has explicitly retired: served as a 301 by _redirects,
@@ -170,7 +197,7 @@ describe('frozen contract #1 — deep links', () => {
   it('still carries every route the SPA served', () => {
     // Guards the list itself: a deletion here is a broken bookmark, and is
     // never what someone meant to do.
-    expect(routerPaths.length).toBe(62);
+    expect(routerPaths.length).toBe(89);
   });
 
   it('serves every one of them', () => {

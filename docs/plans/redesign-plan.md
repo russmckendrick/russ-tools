@@ -4252,3 +4252,23 @@ Verified manual overrides, reloads, system changes and reduced motion in
 [Chromium](../../e2e/field-guide.spec.js). Checked the rendered header at
 desktop and phone widths. Regenerated icons and social cards and ran the
 production build, unit tests, lint and full browser suite.
+
+### 2026-12-12 — Expand all five Field Guide chapters
+
+Added 27 manifest-driven tools and moved Markdown Table Tool to Content with its
+route and saved state intact. Each addition has an island, a glyph, two-theme art,
+a Help page with an example and a generated social card. The new working surfaces
+share ruled sections, labelled fields, example loaders, copy controls and downloads.
+The diagram editor restricts source directives and sanitises Pele output. Markdown
+preview keeps remote images offline.
+
+The directory recognises resource IDs, MAC addresses and two HTTP header formats.
+The JWT transfer now also serves those tools with separate one-use keys. Tightened
+the 404 ranking after SemVer Calculator appeared for a Subnet Calculator typo.
+
+The weekly refresh picks up IEEE MA-L, Azure built-in definitions and Microsoft
+Graph operation mappings. Each dataset loads with the tool that uses it. DNS
+Propagation Checker explicitly queries the two existing public DNS providers.
+The new browser suite exercises both desktop and 320px layouts, exports, local
+examples, DNS fixtures and the one-use paste path. It caught an NSG parser error
+that treated scalar protocols as application security groups.

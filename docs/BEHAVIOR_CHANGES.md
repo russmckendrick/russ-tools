@@ -24,6 +24,12 @@ Two rules:
 
 ## Landed
 
+### Directory expansion (2026-12-12)
+
+- Markdown Table Tool moves from Developer to Content. Its path, storage and pinned ID stay the same.
+- The directory recognises separated MAC addresses, Azure resource IDs, Set-Cookie and Content-Security-Policy headers. Same-tab navigation uses the one-use session transfer and keeps each value out of the URL.
+- The 404 page can suggest all three Markdown tools for a partial name. It skips dotfiles and drops suggestions that trail the strongest match by more than 0.2, so a typo in Subnet Calculator no longer suggests SemVer Calculator.
+
 ### Field Guide directory and prefix controls (2026-12-12)
 
 - The directory heading is “Tool index”. A chapter heading opens the illustrated

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 136" role="img" aria-label="Fake Data Generator">
+<title>Fake Data Generator</title>
+<style>svg{color:#22241e;--paper:#faf6ec;--print:#ef6435}@media(prefers-color-scheme:dark){svg{color:#f8f0da;--paper:#211f1a;--print:#fa7745}}</style>
+<defs>
+ <pattern id="hatch" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(32)"><path d="M0 0V4" stroke="currentColor" stroke-width="1.8"/></pattern>
+ <pattern id="dots" width="4" height="4" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".86" fill="currentColor"/></pattern>
+</defs>
+<circle cx="128" cy="55" r="45" fill="var(--print)" stroke="none" stroke-width="2.4"/><ellipse cx="102" cy="112" rx="77" ry="10" fill="url(#dots)" stroke="none" stroke-width="2.4"/>
+<g stroke-linecap="round" stroke-linejoin="round">
+ <path d="M20 42h12m-6-6v12M168 89h12m-6-6v12M163 21h8m-4-4v8" stroke="currentColor" stroke-width="2"/>
+ <g transform="translate(94 65) rotate(7)" stroke="currentColor" stroke-width="2.6">
+  <path d="M-47 0A47 47 0 1 0 47 0A47 47 0 1 0-47 0" fill="url(#hatch)" transform="translate(-6 5)"/>
+  <path d="M-47 0A47 47 0 1 0 47 0A47 47 0 1 0-47 0" fill="var(--paper)"/>
+  
+  <circle cx="-11" cy="7" r="17" fill="var(--print)" stroke="none"/>
+  <path transform="translate(-35 -35) scale(2.92)" d="M3 3h18v18H3zM7 7h.1M17 7h.1M7 17h.1M17 17h.1M12 12h.1" fill="none" stroke-width="1.4"/>
+ </g>
+</g>
+</svg>

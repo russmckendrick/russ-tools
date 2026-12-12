@@ -39,7 +39,7 @@ const TOP_DOWN = /^(\s*(?:flowchart|graph))\s+(?:TD|TB)\b/;
  * @param {boolean} [props.auto] let a wide left-to-right flow turn vertical
  *   on a narrow screen
  */
-export function FlowDiagram({ source, label, caption, actions, auto = false, className }) {
+export function FlowDiagram({ source, label, caption, actions, auto = false, className, sanitize }) {
   const host = React.useRef(null);
   const prefix = React.useId().replace(/[^a-zA-Z0-9_-]/g, '');
   const live = React.useRef(actions);
@@ -86,13 +86,13 @@ export function FlowDiagram({ source, label, caption, actions, auto = false, cla
           turned = true;
         }
       }
-      return { svg: out.svg, natural: out.width, centre: !turned && TOP_DOWN.test(source) };
+      return { svg: sanitize ? sanitize(out.svg) : out.svg, natural: out.width, centre: !turned && TOP_DOWN.test(source) };
     } catch {
       return { svg: '', natural: 0, centre: false };
     }
     // `fonts` is a redraw trigger, not an input.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [source, width, fonts, prefix, auto]);
+  }, [source, width, fonts, prefix, auto, sanitize]);
   const { svg } = drawing;
 
   const floor = Math.round(drawing.natural * MIN_SCALE);
@@ -158,7 +158,7 @@ export function FlowDiagram({ source, label, caption, actions, auto = false, cla
 
   const fire = (event) => {
     const node = event.target.closest?.('.pele-node[data-id]');
-    const action = node && live.current?.[node.dataset.id];
+    const action = node && Object.hasOwn(live.current ?? {}, node.dataset.id) && live.current[node.dataset.id];
     if (!action) return false;
     action.run();
     return true;
