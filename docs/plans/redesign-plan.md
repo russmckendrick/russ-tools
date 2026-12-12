@@ -4228,3 +4228,13 @@ Checked every tool at seven widths from 320px to 1280px, light and dark examples
 the production build, lint, Vitest and the Chromium suite. Added
 [form checks](../../e2e/working-surfaces.spec.js) for focus, alignment, touch
 sizes and highlighting.
+
+### 2026-12-12 — Transparent browser favicon
+
+Removed the paper tile from the generated SVG and the 16px, 32px and 48px ICO
+frames. The touch and maskable PNGs retain their paper background. Updated the
+icon links to refresh cached favicons and advertise the actual ICO sizes.
+
+Checked the built assets for transparent pixels around an opaque mascot and
+viewed them on light and dark backgrounds. The production build, Vitest and
+lint passed with the existing warnings.

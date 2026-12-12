@@ -17,18 +17,18 @@ const paper = token('color-surface-light');
 const mark = stillArt('octopus').match(/<\/style>([\s\S]+)<\/svg>/)?.[1];
 if (!mark) throw new Error('Expected an octopus drawing after the SVG style block');
 
-function iconSvg(size, radius) {
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${size} ${size}">
-  <rect width="100%" height="100%" rx="${radius}" fill="${paper}"/>
+function iconSvg(size, { opaque = false } = {}) {
+  const background = opaque ? `<rect width="100%" height="100%" fill="${paper}"/>` : '';
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${size} ${size}">${background}
   <g transform="translate(${size / 2 - 61} ${size / 2 - 50.5})"
     style="--steel:${paper};--paper:${paper};--edge:${token('color-on-surface-light')};--orange:${token('color-primary-light')}">${mark}</g>
 </svg>\n`;
 }
 
-const tile = iconSvg(128, 26);
-const bleed = iconSvg(190, 0);
+const favicon = iconSvg(128);
+const bleed = iconSvg(190, { opaque: true });
 
-writeFileSync('public/assets/logo.svg', tile);
+writeFileSync('public/assets/logo.svg', favicon);
 
 const browser = await chromium.launch();
 const page = await browser.newPage();
@@ -52,7 +52,7 @@ for (const [file, size] of [
 
 const ICO_SIZES = [16, 32, 48];
 const images = [];
-for (const size of ICO_SIZES) images.push(await raster(tile, size));
+for (const size of ICO_SIZES) images.push(await raster(favicon, size));
 await browser.close();
 
 const header = Buffer.alloc(6);

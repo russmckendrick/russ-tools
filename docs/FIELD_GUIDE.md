@@ -285,8 +285,9 @@ can send during that restoration.
 | Tool catalogue or descriptions | `pnpm generate:docs` | Generated tables in both READMEs |
 
 Regenerate tokens before dependent images. The icon generator extracts the artwork
-following the style block and gives it fixed light colours. The tab uses a tight
-rounded tile. Touch icons leave space for the OS mask. The social generator embeds
+following the style block and gives it fixed light colours. The SVG favicon and
+all three ICO sizes have a transparent background. Touch and maskable PNGs keep
+the paper background and leave space for the OS mask. The social generator embeds
 the SVGs and local Plex fonts in a 1200 × 630 document, waits for fonts, checks
 fit and captures it with Chromium. Georgia uses the local system fallback chain.
 Check long heading wraps when generating on a different OS. Commit generated
