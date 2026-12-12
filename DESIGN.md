@@ -227,12 +227,19 @@ components:
     borderBottomColor: "{colors.on-surface}"
     borderBottomWidth: 1px
   panel:
-    backgroundColor: "{colors.surface-raised}"
+    backgroundColor: "{colors.surface}"
+    borderBottomColor: "{colors.rule}"
+    borderBottomWidth: 1px
+  panel-emphasis:
+    borderBottomColor: "{colors.on-surface}"
+  control-group:
     borderColor: "{colors.outline}"
     borderWidth: 1px
-    rounded: "{rounded.lg}"
-  panel-emphasis:
-    borderColor: "{colors.on-surface}"
+  read-only-field:
+    backgroundColor: "{colors.surface-inset}"
+    borderColor: "{colors.outline}"
+    borderWidth: 1px
+    rounded: "{rounded.md}"
   button-primary:
     backgroundColor: "{colors.primary}"
     textColor: "{colors.on-primary}"
@@ -286,8 +293,8 @@ dark theme. The light theme switches in the `-light` peers. Choose by role.
 | Role | Use |
 | --- | --- |
 | `surface` | Paper behind the entire page, including the masthead and title |
-| `surface-raised` | Input, card, popover and search field |
-| `surface-inset` | Grouped controls, code, recessed detail and secondary surfaces |
+| `surface-raised` | Editable fields, selects, dialogs and popovers |
+| `surface-inset` | Read-only output, code, recessed detail and the tint behind grouped controls |
 | `on-surface` | Headings, values, important labels and strong rules |
 | `on-surface-muted`, `on-surface-faint` | Descriptions, supporting text, metadata and placeholders |
 | `outline` | Decorative dividers between rows and inside cards |
@@ -370,6 +377,14 @@ much empty space in earlier trials. Matched panes such as a conversion input and
 output can share a row where their content supports it. Use the shared Card and
 Button components for changes that should reach every island.
 
+**Cards.** Let the page paper show through. Align a serif title and its actions
+above a single rule, as in the directory. Use `rule` below an ordinary heading
+and `on-surface` below the main result heading. Keep technical values in mono.
+Reserve at least 44px for the header so paired editors line up when only one
+side has actions. A group without a heading sits on a 60% tint of
+`surface-inset`, between two fine `outline` rules. Give it 16px of padding,
+reducing the sides to 12px on phones. Keep the corners square.
+
 **Phones.** A scrollable chip row, code block, wide table or diagram owns its
 overflow. The page itself must fit at 320px. Give the tool body a `minmax(0,1fr)`
 track. Let long prose identifiers wrap with `overflow-wrap:anywhere`. Preserve an
@@ -397,9 +412,17 @@ label is decorative and has an empty `alt`.
 ## Controls, feedback and motion
 
 Use a 1px rule for structure. The radius scale runs from small badges through
-controls and panels to sheets. A narrow solid lower edge gives the primary action
+controls and popovers to sheets. A narrow solid lower edge gives the primary action
 and search field a press state. A primary button moves down one pixel when pressed.
 Preserve the focus outline independently of the pressed state.
+
+Use a 36px height for single-line fields, selects and their neighbouring actions.
+Let selects with a description grow. Leave 6–8px between a label and its field.
+Give editable fields a raised surface, a strong outline and a 6px radius.
+Strengthen the edge on hover and draw a 2px orange outline on focus with a
+2px gap. Read-only output uses inset paper and a fine outline. Keep it focusable
+and selectable. A code editor has one boundary around both the text and its
+highlighting layer. Match the font, padding and line breaks on both layers.
 
 On load the octopus turns its spanner and the computer types `rt`. Chapter
 drawings and selected tool illustrations have short sequences tied to their

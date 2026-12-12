@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Download, Save, X } from 'lucide-react';
 import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
+import { CardFooter } from '@/components/ui/card';
 import { CopyButton } from '@/components/ui/copy-button';
 import { csv, exportRows } from './model';
 
@@ -29,14 +30,14 @@ export function NameResults({ rows, form, remove, save }) {
       setBusy(false);
     }
   };
-  if (!rows.length) return <p className="p-5 text-body-md">Add a resource to preview its name.</p>;
+  if (!rows.length) return <p className="py-5 text-body-md">Add a resource to preview its name.</p>;
   return (
     <>
       <ul className="divide-y divide-outline">
         {rows.map(({ rule, name, error, duplicate, resourceType }) => {
           const label = rule?.label ?? resourceType;
           return (
-            <li key={resourceType} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1 px-4 py-3 md:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)_auto_auto] sm:px-5">
+            <li key={resourceType} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1 py-3 md:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)_auto_auto]">
               <div className="min-w-0 [overflow-wrap:anywhere]">
                 <h3 className="text-title-sm">{label}</h3>
                 {rule && <p className="text-body-sm text-on-surface-muted">{rule.dashes ? 'Hyphens allowed' : 'No hyphens'} · {rule.min}–{rule.max} characters</p>}
@@ -57,7 +58,7 @@ export function NameResults({ rows, form, remove, save }) {
           );
         })}
       </ul>
-      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-outline bg-surface px-4 py-3 sm:px-5">
+      <CardFooter className="justify-between gap-3">
         <p className="text-body-sm text-on-surface-muted" role="status">
           {ready.length} of {rows.length} ready. {partial ? 'Only valid names are copied or exported.' : 'Availability is not checked.'}
         </p>
@@ -69,7 +70,7 @@ export function NameResults({ rows, form, remove, save }) {
             {partial ? 'Copy valid' : 'Copy all'}
           </CopyButton>
         </div>
-      </div>
+      </CardFooter>
     </>
   );
 }

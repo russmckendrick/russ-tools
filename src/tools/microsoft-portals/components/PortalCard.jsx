@@ -18,8 +18,8 @@ const PortalCard = ({ portal, onToggleFavorite }) => {
   const tags = (portal.tags ?? []).filter((tag) => tag !== portal.category).slice(0, 2);
 
   return (
-    <Card className="flex flex-col hover:border-outline-strong">
-      <CardHeader className="flex-1 border-b-0 pb-2">
+    <Card className="flex flex-col border-b border-outline pb-4 hover:border-outline-strong">
+      <CardHeader className="flex-1 justify-start border-b-0 pb-2">
         <div className="flex items-start justify-between gap-2">
           <div className="min-w-0 flex-1">
             <CardTitle className="truncate">{portal.name}</CardTitle>

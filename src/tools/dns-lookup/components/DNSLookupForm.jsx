@@ -53,7 +53,7 @@ const DNSLookupForm = ({
           <div className="md:col-span-2">
             <Label htmlFor="domain">Domain Name</Label>
             <div className="relative">
-              <Globe className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
+              <Globe className="absolute left-3 top-2.5 h-4 w-4 text-muted-foreground" />
               <Input
                 id="domain"
                 placeholder="example.com or mail.example.com"
@@ -67,7 +67,7 @@ const DNSLookupForm = ({
           <div>
             <Label htmlFor="record-type">Record Type</Label>
             <Select value={recordType} onValueChange={setRecordType}>
-              <SelectTrigger>
+              <SelectTrigger id="record-type">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
@@ -82,7 +82,7 @@ const DNSLookupForm = ({
           <div>
             <Label htmlFor="dns-provider">DNS Provider</Label>
             <Select value={dnsProvider} onValueChange={setDnsProvider}>
-              <SelectTrigger>
+              <SelectTrigger id="dns-provider">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>

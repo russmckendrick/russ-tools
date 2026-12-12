@@ -33,7 +33,7 @@ export function ResourcePicker({ selected, onChange }) {
             }} />
         </div>
         <div className="flex flex-wrap items-center gap-2">
-          <select aria-label="Workload group" className="min-w-0 h-9 flex-1 rounded-md border border-outline-strong bg-surface-raised px-2 text-body-sm"
+          <select aria-label="Workload group" className="rt-field h-9 flex-1 px-3 text-body-md"
             value={group} onChange={e => { setGroup(e.target.value); setQuery(''); }}>
             <option value="">All groups</option>
             {workloadGroups.map(g => <option key={g.id} value={g.id}>{g.name}</option>)}

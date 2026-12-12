@@ -103,7 +103,7 @@ export default function SamlDecoder() {
               spellCheck={false}
               autoCapitalize="off"
               autoCorrect="off"
-              className="text-data-sm [overflow-wrap:anywhere]"
+              className="[overflow-wrap:anywhere]"
               placeholder="PHNhbWxwOlJlc3BvbnNlIC4uLg== or <samlp:Response …>"
             />
             <p className="text-body-sm text-on-surface-faint">

@@ -14,7 +14,7 @@ export default function RawPanel({ kql, onChange, onCopy, onSave, onDownload }) 
         <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
           <div className="min-w-0">
             <h3 className="text-title-sm">
-              <Label htmlFor="kql-editor" className="text-title-sm">
+              <Label htmlFor="kql-editor" className="text-headline-md">
                 Query
               </Label>
             </h3>

@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Button } from '@/components/ui/button';
+import { Card, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Alert, AlertDescription } from '@/components/ui/alert';
 import { ArrowLeft, ArrowRight, Check, Copy, Download, Plus, TriangleAlert, Upload } from 'lucide-react';
@@ -187,9 +188,9 @@ const MarkdownTableTool = () => {
           </TabsContent>
           
           <TabsContent value="markdown">
-            <div className="space-y-4">
-              <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
-                <h3 className="text-title-sm">Raw Markdown Output</h3>
+            <Card className="space-y-4">
+              <CardHeader className="flex-row flex-wrap items-center justify-between gap-x-3 gap-y-2">
+                <CardTitle>Raw Markdown Output</CardTitle>
                 <Button
                   variant="outline"
                   size="sm"
@@ -198,9 +199,9 @@ const MarkdownTableTool = () => {
                   <Copy className="w-4 h-4 mr-1" />
                   Copy
                 </Button>
-              </div>
-              
-              <div className="bg-muted/30 rounded-lg p-4">
+              </CardHeader>
+
+              <div className="rounded-md border border-outline bg-surface-inset p-3">
                 <pre className="text-data-md font-mono whitespace-pre-wrap break-all">
                   {exportToMarkdown()}
                 </pre>
@@ -239,7 +240,7 @@ const MarkdownTableTool = () => {
                   </AlertDescription>
                 </Alert>
               )}
-            </div>
+            </Card>
           </TabsContent>
         </Tabs>
 

@@ -83,7 +83,7 @@ export default function ScenarioPicker({ service, scenario, open, onOpenChange, 
         type="button"
         aria-haspopup="dialog"
         onClick={() => onOpenChange(true)}
-        className="rt-tap flex min-h-9 w-full items-center justify-between gap-2 rounded-md border border-outline-strong bg-surface-raised px-[11px] py-1.5 text-left text-body-sm text-on-surface transition-colors duration-140 hover:bg-surface-inset focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-surface-raised"
+        className="rt-field rt-tap flex min-h-9 w-full items-center justify-between gap-2 px-3 py-1 text-left text-body-md"
       >
         <span className="min-w-0 truncate">
           {scenario ? (
@@ -112,7 +112,7 @@ export default function ScenarioPicker({ service, scenario, open, onOpenChange, 
         >
           <DialogTitle className="sr-only">Choose a scenario</DialogTitle>
           <DialogDescription className="sr-only">Search {SCENARIO_COUNT} scenarios by service, name or table.</DialogDescription>
-          <div className="flex items-center gap-2 border-b border-outline px-4 py-3 pr-11">
+          <div className="flex items-center gap-2 border-b border-outline px-4 py-3 pr-11 focus-within:border-ring">
             <Search className="size-4 shrink-0 text-on-surface-faint" aria-hidden="true" />
             <input
               role="combobox"

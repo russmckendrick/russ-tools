@@ -5,7 +5,7 @@ import './kql.css';
 export default function KqlEditor({ id, value, onChange }) {
   const html = useMemo(() => highlightKql(value), [value]);
   return (
-    <div className="kql-editor rounded-md border border-outline-strong bg-surface-raised focus-within:ring-2 focus-within:ring-ring focus-within:ring-offset-2 focus-within:ring-offset-surface-raised">
+    <div className="rt-field kql-editor">
       <pre aria-hidden="true">
         <code dangerouslySetInnerHTML={{ __html: `${html}\n` }} />
       </pre>

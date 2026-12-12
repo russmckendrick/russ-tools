@@ -9,7 +9,6 @@ import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { copyText } from '@/core';
 import { textResult, useWebMCPTool } from '@/lib/useWebMCPTool';
-import { cn } from '@/lib/utils';
 import Results, { Findings } from './components/Results.jsx';
 import SAMPLE from './fixtures/chain.pem?raw';
 import { decodeAll, decodeSync, toPlain } from './lib/decode.js';
@@ -150,7 +149,7 @@ export default function CertDecoder() {
               spellCheck={false}
               autoCapitalize="off"
               autoCorrect="off"
-              className={cn('text-data-sm', isDragActive && 'border-primary bg-surface-inset')}
+              className={isDragActive ? 'border-primary-text bg-surface-inset' : undefined}
               placeholder={'-----BEGIN CERTIFICATE-----\nMIIF…\n-----END CERTIFICATE-----'}
             />
             <p className="text-body-sm text-on-surface-faint">

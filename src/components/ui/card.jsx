@@ -6,9 +6,8 @@ const Card = React.forwardRef(({ className, emphasis = false, ...props }, ref) =
   <div
     ref={ref}
     className={cn(
-      "overflow-hidden rounded-lg border border-outline bg-surface-raised text-on-surface",
-      emphasis && "border-on-surface",
-      "transition-[border-color,background-color,box-shadow] duration-140 ease-out",
+      "rt-ui-card min-w-0 text-on-surface",
+      emphasis && "rt-ui-card-emphasis",
       className
     )}
     {...props}
@@ -20,7 +19,7 @@ const CardHeader = React.forwardRef(({ className, ...props }, ref) => (
   <div
     ref={ref}
     className={cn(
-      "flex flex-col gap-1 border-b border-outline bg-surface px-4 py-3",
+      "rt-card-head flex min-h-11 flex-col justify-center gap-1 border-b border-rule pb-2.5",
       className
     )}
     {...props}
@@ -47,14 +46,14 @@ const CardDescription = React.forwardRef(({ className, ...props }, ref) => (
 CardDescription.displayName = "CardDescription"
 
 const CardContent = React.forwardRef(({ className, ...props }, ref) => (
-  <div ref={ref} className={cn("p-4", className)} {...props} />
+  <div ref={ref} className={cn("rt-card-body min-w-0 pt-4", className)} {...props} />
 ))
 CardContent.displayName = "CardContent"
 
 const CardFooter = React.forwardRef(({ className, ...props }, ref) => (
   <div
     ref={ref}
-    className={cn("flex items-center gap-2 border-t border-outline px-4 py-3", className)}
+    className={cn("flex flex-wrap items-center gap-2 border-t border-outline py-3", className)}
     {...props}
   />
 ))

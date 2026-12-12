@@ -81,11 +81,11 @@ const ConversionHistory = ({
             ) : (
               <div className="space-y-3">
                 {conversionHistory?.map((item, index) => (
-                  <Card key={index} className="border-l-4 border-l-primary/20">
+                  <Card key={index}>
                     <CardContent className="p-4">
-                      <div className="flex items-start justify-between gap-4">
-                        <div className="flex-1 min-w-0">
-                          <div className="flex items-center gap-2 mb-2">
+                      <div className="flex flex-col items-start justify-between gap-3 sm:flex-row">
+                        <div className="w-full min-w-0 sm:flex-1">
+                          <div className="mb-2 flex flex-wrap items-center gap-2">
                             <Badge className={getFormatColor(item.inputFormat || item.fromFormat)}>
                               {(item.inputFormat || item.fromFormat || 'unknown').toUpperCase()}
                             </Badge>
@@ -93,7 +93,7 @@ const ConversionHistory = ({
                             <Badge className={getFormatColor(item.outputFormat || item.toFormat)}>
                               {(item.outputFormat || item.toFormat || 'unknown').toUpperCase()}
                             </Badge>
-                            <span className="text-data-sm font-mono text-muted-foreground ml-auto">
+                            <span className="font-mono text-data-sm text-muted-foreground sm:ml-auto">
                               {formatTimestamp(item.timestamp)}
                             </span>
                           </div>
@@ -101,14 +101,14 @@ const ConversionHistory = ({
                           <div className="space-y-2">
                             <div>
                               <p className="text-body-sm font-medium text-muted-foreground mb-1">Input:</p>
-                              <pre className="text-data-sm font-mono bg-muted p-2 rounded max-h-20 overflow-hidden">
+                              <pre className="text-data-sm font-mono bg-muted p-2 rounded max-h-20 overflow-auto">
                                 {truncateData(item.inputData || item.input || '')}
                               </pre>
                             </div>
                             
                             <div>
                               <p className="text-body-sm font-medium text-muted-foreground mb-1">Output:</p>
-                              <pre className="text-data-sm font-mono bg-muted p-2 rounded max-h-20 overflow-hidden">
+                              <pre className="text-data-sm font-mono bg-muted p-2 rounded max-h-20 overflow-auto">
                                 {truncateData(item.outputData || item.output || '')}
                               </pre>
                             </div>

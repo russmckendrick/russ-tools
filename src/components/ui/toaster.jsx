@@ -1,20 +1,5 @@
 import { Toaster as Sonner } from 'sonner';
 
-/**
- * The one toaster. 155 `toast.*` calls across the tools all surface through
- * this, so its configuration is the difference between fifteen tools that
- * notify consistently and fifteen that each look slightly different.
- *
- * Sonner defaults to a light theme and its own neutral palette, which reads
- * as a floating white card on a near-black page. Here it is a DESIGN.md
- * panel: `surface-raised`, the `outline` hairline, 10px radius, and status
- * colour only on the icon — DESIGN.md's rule that status colours express
- * state and nothing else.
- *
- * `theme="system"` rather than a hardcoded value, and the shell's pre-paint
- * script has already set the matching class on <html>, so both agree on the
- * first frame.
- */
 export function Toaster(props) {
   return (
     <Sonner
@@ -22,11 +7,18 @@ export function Toaster(props) {
       position="bottom-right"
       closeButton
       toastOptions={{
+        style: {
+          '--normal-bg': 'var(--color-surface-raised)',
+          '--normal-border': 'var(--color-rule)',
+          '--normal-text': 'var(--color-on-surface)',
+          '--normal-bg-hover': 'var(--color-surface-inset)',
+          '--normal-border-hover': 'var(--color-outline-strong)',
+          '--border-radius': 'var(--radius-lg)',
+          fontFamily: 'var(--font-sans)',
+        },
         classNames: {
-          toast:
-            'rounded-lg border border-rule bg-surface-raised text-on-surface shadow-lg',
           title: 'text-body-sm font-medium',
-          description: 'text-body-sm text-on-surface-muted',
+          description: 'text-body-sm text-on-surface-muted!',
           actionButton: 'bg-primary text-on-primary',
           cancelButton: 'border border-outline-strong bg-surface-raised text-on-surface',
           closeButton:

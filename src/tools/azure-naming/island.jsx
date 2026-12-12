@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
-import { Card } from '@/components/ui/card';
+import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import { CopyButton } from '@/components/ui/copy-button';
 import { ToolAction } from '@/components/ui/tool-actions';
 import { createToolStorage, generateShareableURL, parseConfigFromURL } from '@/core';
@@ -45,25 +45,27 @@ export default function AzureNamingTool() {
           Share
         </CopyButton>
       </ToolAction>
-      <Card className="space-y-4 p-4 sm:p-5">
-        <div className="flex flex-wrap items-center justify-between gap-2">
+      <Card>
+        <CardHeader className="flex-row flex-wrap items-center justify-between gap-2">
           <h2 className="font-editorial text-headline-md">Naming pattern</h2>
           <div className="flex items-center gap-2">
             <Button variant="ghost" size="sm" onClick={() => setForm(sample)}>Reset</Button>
             <SavedNames history={history} load={value => setForm(restore(value))}
               remove={index => persist(history.filter((_, i) => index !== i))} />
           </div>
-        </div>
-        <NamingFields form={form} update={update} />
+        </CardHeader>
+        <CardContent>
+          <NamingFields form={form} update={update} />
+        </CardContent>
       </Card>
       <Card emphasis>
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-outline bg-surface px-4 py-3 sm:px-5">
+        <CardHeader className="flex-row flex-wrap items-center justify-between gap-3">
           <h2 className="font-editorial text-headline-md">Resource names</h2>
           <div className="flex items-center gap-3">
             {rows.length > 0 && <Button size="sm" variant="ghost" onClick={() => select([])}>Clear all</Button>}
             <ResourcePicker selected={form.resourceType} onChange={select} />
           </div>
-        </div>
+        </CardHeader>
         <NameResults rows={rows} form={form} save={save} remove={id => select(form.resourceType.filter(type => type !== id))} />
       </Card>
     </div>

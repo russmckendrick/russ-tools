@@ -28,10 +28,10 @@ const ValidationDisplay = ({ validationResult, detectedFormat }) => {
   };
 
   return (
-    <Card className={`${getValidationColor()} transition-colors duration-200`}>
-      <CardHeader className="pb-3">
+    <Card className={`${getValidationColor()} border-y p-4 transition-colors duration-200`}>
+      <CardHeader className="border-b-0 pb-0">
         <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             {getValidationIcon()}
             <CardTitle className="text-title-sm">
               Validation Results
@@ -41,7 +41,7 @@ const ValidationDisplay = ({ validationResult, detectedFormat }) => {
             </Badge>
           </div>
           {detectedFormat && (
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               <Zap className="h-4 w-4 text-info" />
               <Badge variant="secondary">
                 Detected: {detectedFormat.toUpperCase()}

@@ -283,6 +283,66 @@
   }
 }
 
+@layer components {
+  .rt-field {
+    @apply min-w-0 rounded-md border border-outline-strong bg-surface-raised text-on-surface;
+    caret-color: var(--color-primary-text);
+    transition: border-color var(--duration-base) ease-out;
+  }
+
+  .rt-field::placeholder,
+  .rt-field > textarea::placeholder {
+    color: var(--color-on-surface-faint);
+  }
+
+  .rt-field:is([readonly], [data-readonly]) {
+    @apply border-outline bg-surface-inset;
+  }
+
+  .rt-field:disabled {
+    @apply cursor-not-allowed opacity-50;
+  }
+
+  @media (hover: hover) {
+    .rt-field:where(:hover:not(:disabled, [readonly], [data-readonly])) {
+      border-color: var(--color-on-surface);
+    }
+  }
+
+  .rt-field:focus-within {
+    border-color: var(--color-ring);
+    outline: 2px solid var(--color-ring);
+    outline-offset: 2px;
+  }
+
+  .rt-field[aria-invalid="true"] {
+    border-color: var(--color-error);
+  }
+
+  :where(:not(.flex, .grid)) > .rt-label:where(:has(+ .rt-field, + div > .rt-field)) {
+    margin-block-end: 6px;
+  }
+}
+
+@layer utilities {
+  .rt-control-group,
+  .rt-ui-card > .rt-card-body:only-child {
+    @apply border-y border-outline bg-surface-inset/60 p-4 max-sm:px-3;
+  }
+
+  .rt-card-head h3:where(.text-title-sm) {
+    @apply font-editorial text-headline-md;
+  }
+
+  .rt-card-head :is(h2, h3) {
+    overflow-wrap: anywhere;
+  }
+
+  .rt-ui-card-emphasis > .rt-card-head {
+    border-color: var(--color-on-surface);
+  }
+}
+
 /*
   Surfaces arrive.
 

@@ -98,7 +98,7 @@ const ConversionForm = ({
         <CardHeader className="pb-3">
           <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
             <div>
-              <CardTitle className="text-title-sm flex items-center gap-2">
+              <CardTitle className="flex flex-wrap items-center gap-2">
                 Input Data
                 {detectedFormat && detectedFormat !== inputFormat && (
                   <Badge variant="secondary" className="text-data-sm font-mono">
@@ -112,7 +112,7 @@ const ConversionForm = ({
             </div>
             <div className="flex items-center gap-2">
               <Select value={inputFormat} onValueChange={setInputFormat}>
-                <SelectTrigger className="w-32">
+                <SelectTrigger aria-label="Input format" className="w-36">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -129,6 +129,7 @@ const ConversionForm = ({
         <CardContent className="space-y-3">
           <div className="relative">
             <CodeEditor
+              label="Input data"
               value={inputData}
               onChange={(e) => setInputData(e.target.value)}
               language={inputFormatDisplay === 'auto' ? 'json' : inputFormatDisplay}
@@ -190,14 +191,14 @@ const ConversionForm = ({
         <CardHeader className="pb-3">
           <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
             <div>
-              <CardTitle className="text-title-sm">Output Data</CardTitle>
+              <CardTitle>Output Data</CardTitle>
               <CardDescription>
                 Converted result
               </CardDescription>
             </div>
             <div className="flex items-center gap-2">
               <Select value={outputFormat} onValueChange={setOutputFormat}>
-                <SelectTrigger className="w-32">
+                <SelectTrigger aria-label="Output format" className="w-36">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -214,6 +215,7 @@ const ConversionForm = ({
         <CardContent className="space-y-3">
           <div className="relative">
             <CodeEditor
+              label="Output data"
               value={outputData}
               language={outputFormat}
               placeholder="Converted data will appear here..."

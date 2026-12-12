@@ -66,7 +66,6 @@ const ConditionalAccessTool = () => {
             placeholder='Paste a Conditional Access policy, an array of them, or a Graph response: { "value": [ ... ] }'
             aria-label="Conditional Access policy JSON"
             rows={10}
-            className="font-mono text-data-sm"
           />
 
           <div className="flex flex-wrap gap-2">

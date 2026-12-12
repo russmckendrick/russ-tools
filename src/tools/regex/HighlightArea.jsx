@@ -1,9 +1,8 @@
 import React, { useMemo } from 'react';
-import { Textarea } from '@/components/ui/textarea';
 import { cn } from '@/lib/utils';
 import { segments } from './lib/regex.js';
 
-const TYPE = 'whitespace-pre-wrap px-[11px] py-2 font-mono text-data-md [overflow-wrap:anywhere]';
+const TYPE = 'whitespace-pre-wrap p-3 font-mono text-data-md [overflow-wrap:anywhere]';
 
 export function HighlightArea({ value, onChange, matches, className, ...props }) {
   const runs = useMemo(() => segments(value, matches), [value, matches]);
@@ -11,8 +10,7 @@ export function HighlightArea({ value, onChange, matches, className, ...props })
   return (
     <div
       className={cn(
-        'grid max-h-[26rem] overflow-auto rounded-md border border-outline-strong bg-surface-raised',
-        'focus-within:ring-2 focus-within:ring-ring focus-within:ring-offset-2 focus-within:ring-offset-surface-raised',
+        'rt-field grid max-h-[26rem] overflow-auto',
         className
       )}
     >
@@ -38,7 +36,7 @@ export function HighlightArea({ value, onChange, matches, className, ...props })
           )
         )}{' '}
       </div>
-      <Textarea
+      <textarea
         value={value}
         onChange={(event) => onChange(event.target.value)}
         spellCheck={false}
@@ -46,8 +44,7 @@ export function HighlightArea({ value, onChange, matches, className, ...props })
         autoCorrect="off"
         className={cn(
           TYPE,
-          'col-start-1 row-start-1 min-h-36 resize-none overflow-hidden rounded-none border-0 bg-transparent',
-          'hover:bg-transparent focus-visible:bg-transparent focus-visible:ring-0 focus-visible:ring-offset-0'
+          'col-start-1 row-start-1 min-h-36 min-w-0 resize-none overflow-hidden bg-transparent outline-none'
         )}
         {...props}
       />

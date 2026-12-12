@@ -34,7 +34,7 @@ const SamplesDialog = ({
       <Button
         key={key}
         variant="outline"
-        className="w-full justify-start h-auto p-4"
+        className="w-full justify-start whitespace-normal h-auto p-3"
         onClick={() => loadSample(format, key)}
       >
         <div className="text-left w-full">

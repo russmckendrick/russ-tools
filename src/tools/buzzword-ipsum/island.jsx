@@ -386,17 +386,13 @@ const BuzzwordIpsumTool = () => {
                   </div>
                 </CardHeader>
                 <CardContent className="space-y-4">
-                  <Card>
-                    <CardContent className="pt-4">
-                      <Textarea
-                        value={generatedText}
-                        onChange={(e) => setGeneratedText(e.target.value)}
-                        rows={12}
-                        className="min-h-[300px] resize-none border-0 focus-visible:ring-0 bg-transparent font-sans text-body-md"
-                      />
-                    </CardContent>
-                  </Card>
-                  
+                  <Textarea
+                    aria-label="Generated text"
+                    value={generatedText}
+                    onChange={(e) => setGeneratedText(e.target.value)}
+                    rows={12}
+                    className="min-h-[300px] font-sans text-body-md"
+                  />
                   <div className="flex justify-between text-data-sm font-mono text-muted-foreground">
                     <span>Word count: {wordCount}</span>
                     <span>Character count: {charCount}</span>

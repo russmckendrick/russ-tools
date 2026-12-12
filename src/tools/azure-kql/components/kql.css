@@ -46,7 +46,7 @@
 .kql-editor > textarea {
   grid-area: 1 / 1;
   margin: 0;
-  padding: 12px 14px;
+  padding: var(--rt-space-md);
   border: 0;
   font: inherit;
   letter-spacing: 0;
@@ -67,8 +67,9 @@
   outline: none;
 }
 
-.kql-editor > textarea::placeholder {
-  color: var(--color-on-surface-faint);
+.kql-editor > pre > code,
+.kql-line > code {
+  font: inherit;
 }
 
 .kql-editor .token.keyword {
@@ -157,6 +158,9 @@
   .kql-pin {
     position: sticky;
     top: 76px;
+    background: var(--color-surface);
+    padding-block: var(--rt-space-md);
+    border-bottom: 1px solid var(--color-outline);
     z-index: 5;
   }
 

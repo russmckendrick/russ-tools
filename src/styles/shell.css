@@ -119,43 +119,24 @@ body > main {
   column-gap: var(--rt-space-gutter);
 }
 
-/* --- Panel ----------------------------------------------------------------
-   Raised ground inside a 1px rule at the panel radius, flat. */
-
-.rt-panel {
-  border: var(--border-structural) solid var(--color-rule);
-  border-radius: var(--radius-lg);
-  background: var(--color-surface-raised);
-  overflow: hidden;
-}
 .rt-panel-head {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 10px;
-  padding: 11px 16px;
-  border-bottom: var(--border-hairline) solid var(--color-outline);
-  background: var(--color-surface-inset);
-  font-size: var(--text-label-caps);
-  font-weight: var(--font-weight-label-caps);
-  letter-spacing: var(--tracking-label-caps);
-  text-transform: uppercase;
-  color: var(--color-on-surface-faint);
+  gap: var(--rt-space-sm);
+  padding-bottom: var(--rt-space-md);
+  border-bottom: var(--border-hairline) solid var(--color-rule);
+  font: var(--text-headline-md) var(--font-editorial);
 }
 .rt-panel-head em {
-  font-style: normal;
   margin-left: auto;
+  font: var(--text-body-sm) var(--font-sans);
   color: var(--color-on-surface-muted);
 }
 .rt-panel-body {
-  padding: 16px;
+  padding-top: var(--rt-space-lg);
   display: grid;
   gap: var(--rt-space-md);
-}
-
-/* An error panel swaps its whole border to the error hue. Colour is never
-   the sole carrier — the word ERROR goes with it. */
-.rt-panel[data-state='error'] {
-  border-color: var(--color-error);
 }
 
 .rt-diagram {
@@ -627,7 +608,7 @@ body > main {
   flattening every background would take the panel grounds, the header bars
   and the table stripes with it, and those ARE the shape.
 */
-.rt-ghosted :is(button, [role='tab'], [role='alert'], [data-slot='badge']) {
+.rt-ghosted :is(button, a.rt-tap, [role='tab'], [role='alert'], [data-slot='badge']) {
   background-color: var(--color-surface-raised);
   border-color: var(--color-outline);
 }

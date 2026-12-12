@@ -33,14 +33,15 @@ const SelectTrigger = React.forwardRef(({ className, children, ...props }, ref) 
   <SelectPrimitive.Trigger
     ref={ref}
     className={cn(
-      "flex min-h-9 w-full items-center justify-between gap-2 rounded-md border border-outline-strong bg-surface-raised px-[11px] py-1.5 text-left text-body-sm text-on-surface transition-[border-color,background-color,box-shadow] duration-140 ease-out hover:bg-surface-inset data-[placeholder]:text-on-surface-faint focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:ring-offset-surface-raised disabled:cursor-not-allowed disabled:opacity-50 [&>span]:min-w-0 [&>span]:truncate",
+      "rt-field rt-tap flex min-h-9 w-full items-center justify-between gap-2 px-3 py-1 text-left text-body-md",
+      "data-[placeholder]:text-on-surface-faint [&>span]:min-w-0 [&>span]:truncate",
       className
     )}
     {...props}
   >
     {children}
     <SelectPrimitive.Icon asChild>
-      <ChevronDown className="h-4 w-4 opacity-50" />
+      <ChevronDown className="size-4 shrink-0 text-on-surface-muted" />
     </SelectPrimitive.Icon>
   </SelectPrimitive.Trigger>
 ))
@@ -116,14 +117,14 @@ const SelectItem = React.forwardRef(({ className, children, ...props }, ref) => 
   <SelectPrimitive.Item
     ref={ref}
     className={cn(
-      "relative flex w-full cursor-default select-none items-center rounded-sm py-1.5 pl-8 pr-2 text-body-sm outline-none focus:bg-surface-inset focus:text-on-surface data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
+      "relative flex w-full cursor-default select-none items-center min-h-9 rounded-sm py-1.5 pl-8 pr-2 text-body-md outline-none data-[state=checked]:text-primary-text focus:bg-surface-inset focus:text-on-surface data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
       className
     )}
     {...props}
   >
     <span className="absolute left-2 flex h-3.5 w-3.5 items-center justify-center">
       <SelectPrimitive.ItemIndicator>
-        <Check className="h-4 w-4" />
+        <Check className="size-4 text-primary-text" />
       </SelectPrimitive.ItemIndicator>
     </span>
 

@@ -125,7 +125,7 @@ const TableEditor = ({
   return (
     <div className="space-y-4" ref={tableRef}>
       {/* Controls */}
-      <div className="flex flex-wrap items-center justify-between gap-3 p-4 bg-muted/30 rounded-lg">
+      <div className="rt-control-group flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2">
           <Switch
             id="has-header"
@@ -152,16 +152,16 @@ const TableEditor = ({
       </div>
 
       {/* Column Alignment Controls */}
-      <div className="flex items-center space-x-2 p-3 bg-muted/30 rounded-lg overflow-x-auto">
+      <div className="flex items-center gap-3 overflow-x-auto p-1">
         <span className="text-body-sm font-medium whitespace-nowrap">Column Alignment:</span>
         {alignments.map((alignment, index) => (
           <div key={index} className="flex items-center space-x-1">
-            <span className="text-data-sm font-mono text-muted-foreground">Col {index + 1}</span>
+            <span className="whitespace-nowrap text-data-sm font-mono text-muted-foreground">Col {index + 1}</span>
             <Select
               value={alignment}
               onValueChange={(value) => onUpdateAlignment(index, value)}
             >
-              <SelectTrigger className="w-[100px] h-8">
+              <SelectTrigger aria-label={`Column ${index + 1} alignment`} className="w-32">
                 <SelectValue>
                   <div className="flex items-center space-x-1">
                     {getAlignmentIcon(alignment)}

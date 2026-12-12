@@ -4210,3 +4210,21 @@ Verified the strict refresh locally, the production build, unit tests and the
 Chromium suite. Checked the naming layout at 320px and in both themes.
 See [naming help](../tools/azure-naming/README.md) and the
 [behaviour ledger](../BEHAVIOR_CHANGES.md).
+
+### 2026-12-12 — Forms and cards on Field Guide paper
+
+Replaced raised frames and contrasting header strips with serif headings and
+single rules. Sections now align with the page edges. Compact groups of controls
+sit on tinted paper between two rules. Inputs, selects and text areas share
+one focus treatment. Read-only values use inset paper and remain selectable.
+
+Aligned paired editors, brought native Azure Naming controls and layered code
+editors into the same system, and moved Data Converter actions beside Help.
+Touch checks exposed a collision between the history date and its Load action.
+Small screens now stack them. Documented the patterns in the
+[maintenance guide](../FIELD_GUIDE.md#forms-and-cards).
+
+Checked every tool at seven widths from 320px to 1280px, light and dark examples,
+the production build, lint, Vitest and the Chromium suite. Added
+[form checks](../../e2e/working-surfaces.spec.js) for focus, alignment, touch
+sizes and highlighting.

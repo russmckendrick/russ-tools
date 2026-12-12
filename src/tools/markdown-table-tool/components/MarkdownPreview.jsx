@@ -279,7 +279,7 @@ const MarkdownPreview = ({ markdown, validation, stats }) => {
         </CardHeader>
         <CardContent>
           {markdown ? (
-            <div className="bg-muted/30 rounded-lg p-4">
+            <div className="rounded-md border border-outline bg-surface-inset p-3">
               <pre className="text-data-md font-mono whitespace-pre-wrap break-all">
                 {markdown}
               </pre>

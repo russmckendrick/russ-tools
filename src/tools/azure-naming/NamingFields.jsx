@@ -6,7 +6,7 @@ import { Label } from '@/components/ui/label';
 import environments from '@/data/environments.json';
 import { regions } from '@/utils/azure/region-parser';
 
-const selectStyle = 'w-full min-w-0 h-10 px-2 rounded-md border border-outline-strong bg-surface-raised text-body-md focus-visible:outline-2 focus-visible:outline-ring';
+const selectStyle = 'rt-field h-9 w-full px-3 text-body-md';
 
 function Field({ title, name, note, children }) {
   return (
@@ -28,7 +28,7 @@ export function NamingFields({ form, update }) {
     <div className="space-y-4">
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-[1.25fr_1fr_1.25fr_0.65fr]">
         <Field title="Workload" name="workload" note="Use letters and numbers. Spaces and underscores become hyphens where supported.">
-          <Input className="h-10" {...bind('workload')} placeholder="e.g. shop" autoComplete="off" />
+          <Input {...bind('workload')} placeholder="e.g. shop" autoComplete="off" />
         </Field>
         <Field title="Environment" name="environment">
           <select className={selectStyle} {...bind('environment')}>
@@ -53,7 +53,7 @@ export function NamingFields({ form, update }) {
           </select>
         </Field>
         <Field title="Instance" name="instance" note="Optional. Use up to five digits, including leading zeroes.">
-          <Input className="h-10" {...bind('instance')} inputMode="numeric" placeholder="Optional" maxLength={5} />
+          <Input {...bind('instance')} inputMode="numeric" placeholder="Optional" maxLength={5} />
         </Field>
       </div>
       <details open={Boolean(form.customPrefix || form.customSuffix || form.randomLength)}>

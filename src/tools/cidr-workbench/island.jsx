@@ -3,6 +3,7 @@ import { useParams } from 'react-router-dom';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
+import { Label } from '@/components/ui/label';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Textarea } from '@/components/ui/textarea';
 import { AlertCircle, Combine, Copy, Download, TriangleAlert } from 'lucide-react';
@@ -44,7 +45,23 @@ export default function CidrWorkbench() {
     <div className="space-y-6">
       <Tabs value={mode} onValueChange={setMode} className="space-y-4">
         <TabsList><TabsTrigger value="normalize">Normalize</TabsTrigger><TabsTrigger value="subtract">Subtract</TabsTrigger><TabsTrigger value="intersect">Intersect</TabsTrigger><TabsTrigger value="gaps">Gaps</TabsTrigger></TabsList>
-        <Card><CardContent className="space-y-4 pt-6"><div className={`grid gap-4 ${mode === 'subtract' || mode === 'intersect' ? 'lg:grid-cols-2' : ''}`}><div><p className="mb-2 text-label-caps text-muted-foreground">{mode === 'subtract' ? 'Starting set' : 'Addresses, ranges or CIDRs'}</p><Textarea value={left} onChange={(event) => setLeft(event.target.value)} rows={13} className="font-mono text-data-sm" aria-label="Primary CIDR set" /></div>{(mode === 'subtract' || mode === 'intersect') && <div><p className="mb-2 text-label-caps text-muted-foreground">{mode === 'subtract' ? 'Remove this set' : 'Compare with this set'}</p><Textarea value={right} onChange={(event) => setRight(event.target.value)} rows={13} className="font-mono text-data-sm" aria-label="Secondary CIDR set" /></div>}</div><p className="text-body-sm text-muted-foreground">One item per line. Accepts IPv4, IPv6, CIDR notation and explicit start-end ranges. Blank lines and # comments are ignored.</p></CardContent></Card>
+        <Card>
+          <CardContent className="space-y-4">
+            <div className={`grid gap-4 ${mode === 'subtract' || mode === 'intersect' ? 'lg:grid-cols-2' : ''}`}>
+              <div>
+                <Label htmlFor="cidr-left">{mode === 'subtract' ? 'Starting set' : 'Addresses, ranges or CIDRs'}</Label>
+                <Textarea id="cidr-left" value={left} onChange={(event) => setLeft(event.target.value)} rows={10} aria-label="Primary CIDR set" />
+              </div>
+              {(mode === 'subtract' || mode === 'intersect') && (
+                <div>
+                  <Label htmlFor="cidr-right">{mode === 'subtract' ? 'Remove this set' : 'Compare with this set'}</Label>
+                  <Textarea id="cidr-right" value={right} onChange={(event) => setRight(event.target.value)} rows={10} aria-label="Secondary CIDR set" />
+                </div>
+              )}
+            </div>
+            <p className="text-body-sm text-muted-foreground">One item per line. Accepts IPv4, IPv6, CIDR notation and explicit start-end ranges. Blank lines and # comments are ignored.</p>
+          </CardContent>
+        </Card>
         <TabsContent value={mode} className="space-y-4">
           {result.errors.length > 0 && <Alert variant="destructive"><AlertCircle aria-hidden="true" /><AlertTitle>{result.errors.length} input line{result.errors.length === 1 ? '' : 's'} could not be read</AlertTitle><AlertDescription>{result.errors.map((error) => `Line ${error.line}: ${error.message}`).join(' · ')}</AlertDescription></Alert>}
           {result.overlaps.length > 0 && <Alert variant="warning"><TriangleAlert aria-hidden="true" /><AlertTitle>{result.overlaps.length} overlap{result.overlaps.length === 1 ? '' : 's'} found</AlertTitle><AlertDescription>{result.overlaps.map(([a, b]) => `${a} overlaps ${b}`).join(' · ')}</AlertDescription></Alert>}

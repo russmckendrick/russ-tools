@@ -386,7 +386,7 @@ const Base64Tool = () => {
                 <Label htmlFor="mode-switch" className="text-body-md font-medium">
                   {mode === 'encode' ? 'Encode to Base64' : 'Decode from Base64'}
                 </Label>
-                <div className="flex items-center space-x-2">
+                <div className="flex min-h-9 items-center space-x-2">
                   <Switch
                     id="mode-switch"
                     checked={mode === 'decode'}
@@ -400,7 +400,7 @@ const Base64Tool = () => {
               <div className="space-y-2">
                 <Label htmlFor="encoding-type" className="text-body-md font-medium">Encoding Type</Label>
                 <Select value={encodingType} onValueChange={setEncodingType}>
-                  <SelectTrigger>
+                  <SelectTrigger id="encoding-type">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
@@ -462,6 +462,7 @@ const Base64Tool = () => {
               ) : (
                 <div className="space-y-2">
                   <Textarea
+                    aria-label="Input"
                     placeholder={mode === 'encode' ?
                       "Enter text to encode..." :
                       "Enter Base64 text to decode..."
@@ -522,6 +523,7 @@ const Base64Tool = () => {
                       <div className="mt-4">
                         <h4 className="text-body-sm font-medium mb-2">Base64 Output:</h4>
                         <Textarea
+                          aria-label="Output"
                           value={outputText}
                           readOnly
                           rows={4}
@@ -534,6 +536,7 @@ const Base64Tool = () => {
               ) : (
                 <div className="space-y-2">
                   <Textarea
+                    aria-label="Output"
                     placeholder="Output will appear here..."
                     value={outputText}
                     readOnly

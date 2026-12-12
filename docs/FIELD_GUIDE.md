@@ -236,6 +236,29 @@ The [social card generator](../scripts/generate-og.mjs) and
 Keep the mascot’s resting pose in the geometry so exported icons work
 without any animation rules.
 
+## Forms and cards
+
+Use [Card](../src/components/ui/card.jsx) with `CardHeader`, `CardTitle` and
+`CardContent` for a ruled section. Put header actions beside the title in a
+wrapping row. The `emphasis` prop strengthens the rule below the heading.
+Use a monospace heading for a technical identifier. A card with just
+`CardContent` gets the tinted background and horizontal rules automatically.
+The same styling is available as `rt-control-group` for a stand-alone toolbar.
+Keep sticky sections opaque while content scrolls beneath them.
+
+[Input](../src/components/ui/input.jsx), [Textarea](../src/components/ui/textarea.jsx)
+and [SelectTrigger](../src/components/ui/select.jsx) share `rt-field` in
+[globals.css](../src/styles/globals.css). Use that class on native selects and
+on the outer element of a layered editor. The wrapper owns focus for the entire
+editor. Set `readOnly` on the text control and `data-readonly` on a wrapper
+when it draws the field. Omit the attribute when editable. Use a matching
+`htmlFor` and `id` on the label and control.
+
+The [browser tests](../e2e/working-surfaces.spec.js) compare input and output
+positions before and after encoding, keyboard focus in both themes, select
+heights on touch screens and the font metrics of the Data Converter overlay.
+Also try long lines in Regex Tester and Write KQL.
+
 ## Working results
 
 The [shared statistics strip](../src/components/ui/stat-strip.jsx) keeps four IPv4
