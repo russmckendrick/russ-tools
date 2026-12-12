@@ -4238,3 +4238,17 @@ icon links to refresh cached favicons and advertise the actual ICO sizes.
 Checked the built assets for transparent pixels around an opaque mascot and
 viewed them on light and dark backgrounds. The production build, Vitest and
 lint passed with the existing warnings.
+
+### 2026-12-12 — The site mark follows the selected theme
+
+The wordmark could keep its dark lettering after a switch to dark paper.
+SiteMark now embeds the original vector drawings in the header and footer.
+The lettering follows the page ink. After review, the octopus keeps a dark
+outline and cream spanner in both themes. The mascot uses scoped class names for
+the spanner and eyes so the two copies can animate without duplicate IDs.
+The transparent favicon and social previews retain their appearance.
+
+Verified manual overrides, reloads, system changes and reduced motion in
+[Chromium](../../e2e/field-guide.spec.js). Checked the rendered header at
+desktop and phone widths. Regenerated icons and social cards and ran the
+production build, unit tests, lint and full browser suite.

@@ -3,7 +3,7 @@
     style="--steel:#faf6ec;--paper:#faf6ec;--edge:#262620;--orange:#ef6435">
 
 <g stroke="var(--edge)" stroke-linecap="round" stroke-linejoin="round" stroke-width="4.2">
- <g id="spanner">
+ <g class="rt-spanner">
  <g transform="rotate(24 95 40)">
   <path d="M91 29C80 24 80 11 89 5v12l7 4 7-4V5c10 6 10 20-2 24l1 37q-6 11-12 0z" fill="var(--steel)"/>
   <path d="M96 33v18" stroke-width="2"/>
@@ -14,7 +14,7 @@
 <g fill="#20211d" stroke="#20211d" stroke-linejoin="round" stroke-linecap="round">
  <path d="M34 28q-7 9-3 25" fill="none" stroke="#fff4d9" stroke-width="3.4"/>
  <path d="M44 23q6-7 12-4M65 18q5-1 8 4" stroke-width="3.5" fill="none"/>
- <g id="eyes">
+ <g class="rt-eyes">
  <g transform="rotate(-9 61 39)">
   <ellipse cx="68" cy="39" rx="10" ry="15" fill="#fff7e6" stroke-width="3.3"/>
   <ellipse cx="51" cy="39" rx="11" ry="15" fill="#fff7e6" stroke-width="3.3"/>

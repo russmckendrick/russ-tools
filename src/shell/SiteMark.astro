@@ -1,7 +1,7 @@
 ---
-import Illustration from './Illustration.astro';
+import { markDrawing } from './artwork.mjs';
 ---
-<span class="rt-logotype">
-  <Illustration id="octopus" eager />
-  <img class="rt-lettering" src="/art/wordmark.svg" width="348" height="52" alt="russ.tools" />
+<span class="rt-logotype" role="img" aria-label="russ.tools">
+  <svg class="rt-mascot" viewBox="0 0 122 101" aria-hidden="true" set:html={markDrawing('octopus')} />
+  <svg class="rt-lettering" viewBox="0 0 348 52" aria-hidden="true" set:html={markDrawing('wordmark')} />
 </span>

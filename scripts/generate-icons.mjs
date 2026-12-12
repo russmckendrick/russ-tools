@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 
 import { readFileSync, writeFileSync } from 'node:fs';
-import { stillArt } from '../src/shell/artwork.mjs';
+import { markDrawing } from '../src/shell/artwork.mjs';
 import { chromium } from '@playwright/test';
 
 const tokens = readFileSync('src/styles/tokens.generated.css', 'utf8');
@@ -14,8 +14,7 @@ const token = (name) => {
 };
 
 const paper = token('color-surface-light');
-const mark = stillArt('octopus').match(/<\/style>([\s\S]+)<\/svg>/)?.[1];
-if (!mark) throw new Error('Expected an octopus drawing after the SVG style block');
+const mark = markDrawing('octopus', { still: true });
 
 function iconSvg(size, { opaque = false } = {}) {
   const background = opaque ? `<rect width="100%" height="100%" fill="${paper}"/>` : '';

@@ -10,7 +10,16 @@
   padding-block: 12px;
   border-bottom: 1px solid var(--color-on-surface);
 }
-.rt-logotype { display: flex; align-items: center; gap: 6px; width: clamp(174px, 18vw, 214px); }
+.rt-logotype {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: clamp(174px, 18vw, 214px);
+  color: var(--color-on-surface);
+  --edge: var(--color-on-surface-light);
+  --steel: var(--color-surface-light);
+  --orange: var(--color-primary);
+}
 .rt-mascot { width: 25%; transform-origin: 50% 90%; }
 .rt-lettering { width: calc(75% - 6px); }
 .rt-header-actions-wrap { position: relative; z-index: 20; }

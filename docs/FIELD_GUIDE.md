@@ -143,6 +143,14 @@ the embedding page’s colour scheme through the media query. Test a manual dark
 selection on a light OS as well as an OS-driven theme. Avoid external resources,
 embedded raster images, scripts and fonts that depend on the host.
 
+The header and footer share [SiteMark](../src/shell/SiteMark.astro). At build
+time, `markDrawing` takes the paths and motion rules after the first style block
+in each logo SVG. Keep the standalone palette in that first block. The lettering
+and orange follow the selected theme. The mascot keeps its dark outline and
+cream spanner in both themes.
+Use prefixed classes and keyframe names for the mascot because both copies
+share the page's CSS scope. The combined mark has one accessible name.
+
 `Illustration.astro` reserves dimensions, marks decorative art as such, and loads
 list art lazily. Use `eager` for the main drawing. The combined chapter maps to
 `cloud.svg`. When adding a chapter update the sequence, group mapping, artwork
@@ -222,6 +230,8 @@ Register the name in [artwork.mjs](../src/shell/artwork.mjs). Its `stillArt`
 helper strips the motion block while preserving both colour schemes and all
 the drawing geometry. [Astro](../src/pages/art/still/[name].svg.js) generates
 `/art/still/<name>.svg` at build time. There is only one drawing to maintain.
+The inline mascot uses the page's reduced-motion media query directly.
+The icon generator requests its still paths from `markDrawing`.
 
 [Illustration.astro](../src/shell/Illustration.astro) uses a picture source to
 select the static file when the visitor prefers reduced motion. This also

@@ -47,13 +47,52 @@ test('the tool bookmark shares its pressed state with the catalogue', async ({ p
   await expect(pin).toHaveAttribute('aria-pressed', 'false');
 });
 
+test('both site marks follow the page theme through overrides, reloads and system changes', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'light', reducedMotion: 'reduce' });
+  await page.goto('/email-dns-analyser');
+  const toggle = page.locator('[data-theme-toggle]');
+  const [outline, steel] = await page.locator('body').evaluate(body => {
+    const style = getComputedStyle(body);
+    return [style.color, style.backgroundColor];
+  });
+  const checkMarks = async (theme) => {
+    await expect(page.locator('html')).toHaveClass(new RegExp(theme));
+    await expect.poll(() => page.evaluate(() => document.body.getAnimations().length)).toBe(0);
+    const ink = await page.locator('body').evaluate(body => getComputedStyle(body).color);
+    for (const region of ['header', 'footer']) {
+      const home = page.locator(region).getByRole('link', { name: 'russ.tools', exact: true });
+      await expect(home.locator('.rt-lettering path').first()).toHaveCSS('fill', ink);
+      const spanner = home.locator('.rt-spanner path').first();
+      await expect(home.locator('.rt-mascot path[fill="var(--orange)"]')).toHaveCSS('stroke', outline);
+      await expect(spanner).toHaveCSS('stroke', outline);
+      await expect(spanner).toHaveCSS('fill', steel);
+    }
+    return ink;
+  };
+
+  const light = await checkMarks('light');
+  await toggle.click();
+  await toggle.click();
+  const dark = await checkMarks('dark');
+  expect(dark).not.toBe(light);
+  await page.reload();
+  expect(await checkMarks('dark')).toBe(dark);
+  await toggle.click();
+  expect(await checkMarks('light')).toBe(light);
+  await page.emulateMedia({ colorScheme: 'dark' });
+  expect(await checkMarks('dark')).toBe(dark);
+  await toggle.click();
+  expect(await checkMarks('light')).toBe(light);
+});
+
 test('reduced motion leaves the artwork visible without an entrance or hover animation', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce', colorScheme: 'dark' });
   await page.goto('/');
   const hero = page.locator('#rt-hero img');
   const art = (name) => new URL(`/art/still/${name}.svg`, page.url()).href;
   await expect(hero).toHaveJSProperty('currentSrc', art('index'));
-  await expect(page.locator('.rt-mascot').first()).toHaveJSProperty('currentSrc', art('octopus'));
+  await expect(page.locator('.rt-spanner').first()).toHaveCSS('animation-name', 'none');
+  await expect(page.locator('.rt-eyes').first()).toHaveCSS('animation-name', 'none');
   const image = await hero.boundingBox();
   const title = await page.locator('h1').boundingBox();
   expect(image.x).toBeGreaterThanOrEqual(title.x + title.width - 1);
@@ -68,6 +107,8 @@ test('reduced motion leaves the artwork visible without an entrance or hover ani
   await page.getByRole('link', { name: 'Microsoft & Azure' }).click();
   await expect(hero).toHaveJSProperty('currentSrc', art('cloud'));
   await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await expect(page.locator('.rt-spanner').first()).toHaveCSS('animation-name', 'rt-spanner-turn');
+  await expect(page.locator('.rt-eyes').first()).toHaveCSS('animation-name', 'rt-eyes-blink');
   await expect(hero).toHaveJSProperty('currentSrc', new URL('/art/cloud.svg', page.url()).href);
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await expect(hero).toHaveJSProperty('currentSrc', art('cloud'));
