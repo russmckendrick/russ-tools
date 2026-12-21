@@ -244,7 +244,7 @@ const APP_SOURCES = [
   {
     key: 'power-platform',
     title: 'Commonly used Microsoft first-party services and portal apps',
-    raw: 'https://raw.githubusercontent.com/MicrosoftDocs/power-platform/main/power-platform/admin/apps-to-allow.md',
+    raw: 'https://learn.microsoft.com/en-us/power-platform/admin/apps-to-allow',
     human: 'https://learn.microsoft.com/power-platform/admin/apps-to-allow',
   },
   {

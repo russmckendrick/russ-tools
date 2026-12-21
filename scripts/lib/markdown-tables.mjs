@@ -1,3 +1,5 @@
+import { setTimeout as delay } from 'node:timers/promises';
+
 /**
  * Pipe tables out of Microsoft Learn markdown, for the refresh scripts.
  *
@@ -63,8 +65,24 @@ export function parseTables(markdown) {
 }
 
 /**
+ * Every `<table>` in a rendered Learn page, as raw cell HTML, in the shape
+ * `parseTables` returns. Learn's markdown joins a cell's `<br>`-separated
+ * lines with no separator, so a cell that is a list has to be read as HTML.
+ *
+ * @param {string} html
+ * @returns {Array<{ header: string[], rows: string[][], line: number }>}
+ */
+export function parseHtmlTables(html) {
+  const cells = (row) => [...row.matchAll(/<t[hd]\b[^>]*>([\s\S]*?)<\/t[hd]>/gi)].map((match) => match[1].trim());
+  return [...html.matchAll(/<table\b[^>]*>([\s\S]*?)<\/table>/gi)].map((table) => {
+    const [header = [], ...rows] = [...table[1].matchAll(/<tr\b[^>]*>([\s\S]*?)<\/tr>/gi)].map((row) => cells(row[1]));
+    return { header, rows, line: html.slice(0, table.index).split('\n').length };
+  });
+}
+
+/**
  * A cell as a reader sees it: no images, footnote markers, link targets,
- * emphasis or HTML, and `<br>` as a space.
+ * emphasis, HTML or backslash escapes, and `<br>` as a space.
  *
  * @param {string} cell
  */
@@ -81,6 +99,7 @@ export function cleanCell(cell) {
     .replace(/&amp;/g, '&')
     .replace(/&lt;/g, '<')
     .replace(/&gt;/g, '>')
+    .replace(/\\([\\`*_{}[\]()#+\-.!|<>~])/g, '$1')
     .replace(/\s+/g, ' ')
     .trim();
 }
@@ -99,15 +118,25 @@ export function cellNumber(cell) {
 
 /**
  * Fetch text, failing loudly: a refresh that swallows a 404 writes a smaller
- * dataset and calls it current.
+ * dataset and calls it current. A 429 or 5xx is retried twice, honouring
+ * `Retry-After` up to a minute; Learn throttles a burst of article reads.
  *
  * @param {string} url
  * @param {Record<string, string>} [headers]
+ * @param {{ request?: typeof fetch, wait?: (ms: number) => Promise<unknown> }} [options]
  */
-export async function fetchText(url, headers = {}) {
-  const res = await fetch(url, { headers });
-  if (!res.ok) throw new Error(`${res.status} ${res.statusText} for ${url}`);
-  return res.text();
+export async function fetchText(url, headers = {}, { request = fetch, wait = delay } = {}) {
+  for (let attempt = 0; ; attempt++) {
+    const res = await request(url, { headers, signal: AbortSignal.timeout(30000) });
+    if (res.ok) return res.text();
+    const seconds = Number(res.headers.get('retry-after')) || 15 * 3 ** attempt;
+    const retryable = res.status === 429 || res.status >= 500;
+    if (!retryable || attempt >= 2 || seconds > 60) {
+      throw new Error(`${res.status} ${res.statusText} for ${url}`);
+    }
+    console.warn(`${res.status} for ${url}, retrying in ${seconds}s`);
+    await wait(seconds * 1000);
+  }
 }
 
 /**

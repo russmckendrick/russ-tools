@@ -77,8 +77,9 @@ Searches stay in the browser. The tool does not use localStorage and makes no ne
   - `https://learn.microsoft.com/en-us/azure/reliability/regions-list` for regions
   - `https://datacenters.microsoft.com/globe/data/geo/regions.json` for region coordinates
   - Natural Earth's 1:110m land outline (`nvkelso/natural-earth-vector`, public domain) for the map
-  - the series articles in `MicrosoftDocs/azure-compute-docs` under `articles/virtual-machines/sizes` for sizes
-  - `articles/virtual-machines/vm-naming-conventions.md` and `sizes/overview.md` in the same repository for the letter meanings and families
+  - the series articles under `https://learn.microsoft.com/en-us/azure/virtual-machines/sizes`, listed from that section's `toc.json` and read as markdown (`Accept: text/markdown`), for sizes
+  - the `vm-naming-conventions` and `sizes/overview` articles, read the same way, for the letter meanings and families
+  - `MicrosoftDocs/azure-compute-docs`, which these used to come from, stopped being public in December 2026
 
 - `lib/regions.js` and `lib/vmSizes.js` are pure functions over the two JSON files in `src/data/azure/`.
 - `lib/map.js` holds the Equal Earth projection and the zoom and pan arithmetic. The refresh script imports its `project()` to draw the land outline, so the outline and the markers cannot disagree.

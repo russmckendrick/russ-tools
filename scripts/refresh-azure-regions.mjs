@@ -15,16 +15,16 @@
  *     comes from.
  *
  *  2. VM sizes: the series articles under
- *     https://github.com/MicrosoftDocs/azure-compute-docs/tree/main/articles/virtual-machines/sizes
- *     listed through the GitHub git-trees API (one unauthenticated request)
- *     and read from raw.githubusercontent.com. Each article tabulates its
- *     sizes; the tables are merged by size name.
+ *     https://learn.microsoft.com/en-us/azure/virtual-machines/sizes
+ *     listed from the section's table of contents (toc.json) and read as
+ *     markdown, like the regions list. The articles' repository
+ *     (MicrosoftDocs/azure-compute-docs) is no longer public. Each article
+ *     tabulates its sizes; the tables are merged by size name.
  *
- *  3. Name parts: articles/virtual-machines/vm-naming-conventions.md in the
- *     same repository, for what each subfamily and feature letter means.
+ *  3. Name parts: the vm-naming-conventions article, for what each
+ *     subfamily and feature letter means.
  *
- *  4. Families: articles/virtual-machines/sizes/overview.md, for the
- *     family-to-workload list.
+ *  4. Families: the sizes overview article, for the family-to-workload list.
  *
  *  5. Region coordinates, for the map:
  *     https://datacenters.microsoft.com/globe/data/geo/regions.json
@@ -56,12 +56,13 @@ import {
   cleanCell,
   fetchText,
   mapLimit,
+  parseHtmlTables,
   parseTables,
   stringifyRows,
   stripFrontMatter,
 } from './lib/markdown-tables.mjs';
 
-import { fetchComputeTree } from './lib/github-tree.mjs';
+import { learnTitle, sizeArticles } from './lib/learn-toc.mjs';
 import { MAP_HEIGHT, MAP_WIDTH, SOUTH_LIMIT, project } from '../src/tools/azure-regions/lib/map.js';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -74,11 +75,13 @@ const COORDINATES_URL = 'https://datacenters.microsoft.com/globe/data/geo/region
 const COORDINATES_HUMAN = 'https://datacenters.microsoft.com/globe/explore';
 const LAND_URL =
   'https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_110m_land.geojson';
-const COMPUTE_REPO = 'MicrosoftDocs/azure-compute-docs';
-const COMPUTE_RAW = `https://raw.githubusercontent.com/${COMPUTE_REPO}/main/articles/virtual-machines`;
+const COMPUTE_LEARN = 'https://learn.microsoft.com/en-us/azure/virtual-machines';
+const COMPUTE_TOC = `${COMPUTE_LEARN}/toc.json`;
+const LEARN_SUFFIX = 'Azure Virtual Machines';
+const fetchArticle = (path) => fetchText(`${COMPUTE_LEARN}/${path}`, { Accept: 'text/markdown' });
+const fetchArticleTables = async (path) => parseHtmlTables(await fetchText(`${COMPUTE_LEARN}/${path}`));
 const SIZES_HUMAN = 'https://learn.microsoft.com/azure/virtual-machines/sizes';
 const NAMING_HUMAN = 'https://learn.microsoft.com/azure/virtual-machines/vm-naming-conventions';
-const SIZES_ROOT = 'articles/virtual-machines/sizes/';
 
 const today = new Date().toISOString().slice(0, 10);
 const write = (path, data, rowKeys) => {
@@ -235,19 +238,12 @@ console.log(`Wrote the land outline to src/data/azure/world-land.json (${landPat
 
 /* ----------------------------------------------------------------- vm sizes */
 
-const tree = await fetchComputeTree();
-if (tree.truncated) {
-  console.error('GitHub truncated the repository tree; the series list would be incomplete.');
+console.log(`Fetching ${COMPUTE_TOC}`);
+const articles = sizeArticles(JSON.parse(await fetchText(COMPUTE_TOC)));
+if (articles.length < 100) {
+  console.error(`The sizes table of contents lists only ${articles.length} articles; its shape has changed.`);
   process.exit(1);
 }
-
-const articles = tree.tree
-  .map((entry) => entry.path)
-  .filter((path) => path.startsWith(SIZES_ROOT) && path.endsWith('.md'))
-  .map((path) => path.slice(SIZES_ROOT.length).split('/'))
-  .filter((parts) => parts.length === 2 && !['lifecycle', 'includes', 'retirement', 'media'].includes(parts[0]))
-  .map(([category, file]) => ({ category, file }))
-  .sort((a, b) => `${a.category}/${a.file}`.localeCompare(`${b.category}/${b.file}`));
 
 console.log(`Reading ${articles.length} articles`);
 
@@ -297,11 +293,10 @@ const series = [];
 const unparsed = [];
 let duplicates = 0;
 
-const texts = await mapLimit(articles, 12, ({ category, file }) => fetchText(`${COMPUTE_RAW}/sizes/${category}/${file}`));
+const texts = await mapLimit(articles, 6, ({ category, id }) => fetchArticle(`sizes/${category}/${id}`));
 
-articles.forEach(({ category, file }, index) => {
+articles.forEach(({ category, id }, index) => {
   const markdown = texts[index];
-  const id = file.replace(/\.md$/, '');
   const tables = parseTables(markdown);
   const found = new Map();
 
@@ -332,7 +327,7 @@ articles.forEach(({ category, file }, index) => {
   }
 
   if (found.size === 0) {
-    if (/-series(-memory)?\.md$/.test(file)) unparsed.push(`${category}/${file}`);
+    if (/-series(-memory)?$/.test(id)) unparsed.push(`${category}/${id}`);
     return;
   }
 
@@ -350,7 +345,7 @@ articles.forEach(({ category, file }, index) => {
     if (!features[key]) features[key] = value;
   });
 
-  const title = cleanCell(/^#\s+(.+)$/m.exec(stripFrontMatter(markdown))?.[1] ?? id);
+  const title = learnTitle(cleanCell(/^#\s+(.+)$/m.exec(stripFrontMatter(markdown))?.[1] ?? id), LEARN_SUFFIX);
   series.push({
     id,
     title,
@@ -380,8 +375,7 @@ if (sizes.size < 500) {
 
 /* ------------------------------------------------------------ naming + families */
 
-const namingMd = await fetchText(`${COMPUTE_RAW}/vm-naming-conventions.md`);
-const namingTable = parseTables(namingMd).find((table) => /^value$/i.test(cleanCell(table.header[0])));
+const namingTable = (await fetchArticleTables('vm-naming-conventions')).find((table) => /^value$/i.test(cleanCell(table.header[0])));
 
 /** `a = AMD-based processor <br>b = …` as `[['a', 'AMD-based processor'], …]`. */
 function letterList(cell) {
@@ -401,9 +395,8 @@ if (features.length < 8) {
   process.exit(1);
 }
 
-const overviewMd = await fetchText(`${COMPUTE_RAW}/sizes/overview.md`);
 const families = [];
-for (const table of parseTables(overviewMd)) {
+for (const table of await fetchArticleTables('sizes/overview')) {
   if (!/^family$/i.test(cleanCell(table.header[0])) || !/^workloads$/i.test(cleanCell(table.header[1]))) continue;
   for (const row of table.rows) {
     const match = /^([A-Za-z]+)-family$/.exec(cleanCell(row[0]));
@@ -431,7 +424,7 @@ write(SIZES_OUT, {
   coverage:
     'Sizes tabulated in the published series articles. Regional availability, zone restrictions and prices need the authenticated Resource SKUs API and are not included.',
   sources: [
-    `https://github.com/${COMPUTE_REPO}/tree/main/articles/virtual-machines/sizes`,
+    COMPUTE_TOC,
     NAMING_HUMAN,
     `${SIZES_HUMAN}/overview`,
   ],

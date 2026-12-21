@@ -66,8 +66,6 @@ jobs:
 
       - name: Refresh every dataset
         id: refresh
-        env:
-          GITHUB_TOKEN: ${{ github.token }}
         run: pnpm refresh:all
 
       - name: Regenerate what is derived from the data
