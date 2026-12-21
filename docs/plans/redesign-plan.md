@@ -4272,3 +4272,17 @@ Propagation Checker explicitly queries the two existing public DNS providers.
 The new browser suite exercises both desktop and 320px layouts, exports, local
 examples, DNS fixtures and the one-use paste path. It caught an NSG parser error
 that treated scalar protocols as application security groups.
+
+### 2026-12-21 — Read Microsoft sources from Learn after two repos went private
+
+The weekly refresh failed because `MicrosoftDocs/azure-compute-docs` and
+`MicrosoftDocs/power-platform` now return 404 on GitHub. The VM sizes, naming
+letters and families are now read from Learn as markdown, and the series list
+comes from the section's `toc.json` instead of the git-trees API. The Power
+Platform first-party app list is read the same way. Learn escapes underscores in
+its markdown, so `cleanCell` now removes backslash escapes. Learn answers about
+two hundred reads and then refuses the address with a bare 429 for several
+minutes, so `fetchText` retries 429 and 5xx responses for up to 7½ minutes and
+pauses every request to that host meanwhile. Naming letters and families are
+read from the rendered HTML, because Learn's markdown drops their `<br>` breaks.
+The retired NCv3 series left the dataset because Learn's TOC no longer lists it.

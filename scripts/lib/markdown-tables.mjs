@@ -1,3 +1,5 @@
+import { setTimeout as delay } from 'node:timers/promises';
+
 /**
  * Pipe tables out of Microsoft Learn markdown, for the refresh scripts.
  *
@@ -63,8 +65,24 @@ export function parseTables(markdown) {
 }
 
 /**
+ * Every `<table>` in a rendered Learn page, as raw cell HTML, in the shape
+ * `parseTables` returns. Learn's markdown joins a cell's `<br>`-separated
+ * lines with no separator, so a cell that is a list has to be read as HTML.
+ *
+ * @param {string} html
+ * @returns {Array<{ header: string[], rows: string[][], line: number }>}
+ */
+export function parseHtmlTables(html) {
+  const cells = (row) => [...row.matchAll(/<t[hd]\b[^>]*>([\s\S]*?)<\/t[hd]>/gi)].map((match) => match[1].trim());
+  return [...html.matchAll(/<table\b[^>]*>([\s\S]*?)<\/table>/gi)].map((table) => {
+    const [header = [], ...rows] = [...table[1].matchAll(/<tr\b[^>]*>([\s\S]*?)<\/tr>/gi)].map((row) => cells(row[1]));
+    return { header, rows, line: html.slice(0, table.index).split('\n').length };
+  });
+}
+
+/**
  * A cell as a reader sees it: no images, footnote markers, link targets,
- * emphasis or HTML, and `<br>` as a space.
+ * emphasis, HTML or backslash escapes, and `<br>` as a space.
  *
  * @param {string} cell
  */
@@ -81,6 +99,7 @@ export function cleanCell(cell) {
     .replace(/&amp;/g, '&')
     .replace(/&lt;/g, '<')
     .replace(/&gt;/g, '>')
+    .replace(/\\([\\`*_{}[\]()#+\-.!|<>~])/g, '$1')
     .replace(/\s+/g, ' ')
     .trim();
 }
@@ -97,17 +116,36 @@ export function cellNumber(cell) {
   return match ? Number(match[0].replace(/,/g, '')) : null;
 }
 
+const pausedUntil = new Map();
+const BACKOFF_SECONDS = [30, 60, 120, 240];
+
 /**
  * Fetch text, failing loudly: a refresh that swallows a 404 writes a smaller
- * dataset and calls it current.
+ * dataset and calls it current. A 429 or 5xx is retried with a growing
+ * backoff, honouring `Retry-After` up to five minutes. The wait is shared by
+ * every request to the same host, because Learn answers about two hundred
+ * reads in quick succession and then refuses the address for several
+ * minutes, and a worker that keeps asking only extends that.
  *
  * @param {string} url
  * @param {Record<string, string>} [headers]
+ * @param {{ request?: typeof fetch, wait?: (ms: number) => Promise<unknown>, now?: () => number }} [options]
  */
-export async function fetchText(url, headers = {}) {
-  const res = await fetch(url, { headers });
-  if (!res.ok) throw new Error(`${res.status} ${res.statusText} for ${url}`);
-  return res.text();
+export async function fetchText(url, headers = {}, { request = fetch, wait = delay, now = Date.now } = {}) {
+  const host = new URL(url).host;
+  for (let attempt = 0; ; attempt++) {
+    const paused = (pausedUntil.get(host) ?? 0) - now();
+    if (paused > 0) await wait(paused);
+    const res = await request(url, { headers, signal: AbortSignal.timeout(30000) });
+    if (res.ok) return res.text();
+    const retryable = res.status === 429 || res.status >= 500;
+    if (!retryable || attempt >= BACKOFF_SECONDS.length) {
+      throw new Error(`${res.status} ${res.statusText} for ${url}`);
+    }
+    const seconds = Math.min(Number(res.headers.get('retry-after')) || BACKOFF_SECONDS[attempt], 300);
+    console.warn(`${res.status} for ${url}, pausing ${host} for ${seconds}s`);
+    pausedUntil.set(host, Math.max(pausedUntil.get(host) ?? 0, now() + seconds * 1000));
+  }
 }
 
 /**
