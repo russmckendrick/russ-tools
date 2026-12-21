@@ -2,7 +2,7 @@ import { mkdtempSync, readFileSync, writeFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { expect, it, vi } from 'vitest';
-import { learnTitle, sizeArticles } from '../../scripts/lib/learn-toc.mjs';
+import { sizeArticles } from '../../scripts/lib/learn-toc.mjs';
 import { cleanCell, fetchText, parseHtmlTables } from '../../scripts/lib/markdown-tables.mjs';
 import { snapshot, reconcile, failureMessage } from '../../scripts/lib/refresh-files.mjs';
 
@@ -76,8 +76,7 @@ it('keeps the line breaks inside a rendered Learn table cell', () => {
 
 it('reads Learn markdown as a reader would', () => {
   expect(cleanCell('Standard\\_A1\\_v2')).toBe('Standard_A1_v2');
-  expect(learnTitle('Av2 sizes series - Azure Virtual Machines', 'Azure Virtual Machines')).toBe('Av2 sizes series');
-  expect(learnTitle('Av2 sizes series', 'Azure Virtual Machines')).toBe('Av2 sizes series');
+  expect(cleanCell('Standard_D15_v2 <sup>1</sup>')).toBe('Standard_D15_v2');
 });
 
 it('restores pending changes on failure and ignores timestamp-only rewrites', () => {

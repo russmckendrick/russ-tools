@@ -4285,4 +4285,8 @@ two hundred reads and then refuses the address with a bare 429 for several
 minutes, so `fetchText` retries 429 and 5xx responses for up to 7½ minutes and
 pauses every request to that host meanwhile. Naming letters and families are
 read from the rendered HTML, because Learn's markdown drops their `<br>` breaks.
+The series articles are read as HTML too: in markdown, Learn writes footnote
+markers as `^1^` inside size names, which lost fifteen Dv2 and Ev3 sizes, and
+joins the feature lines into one. Mbdsv4 and Mbsv4 gained their feature lists,
+which the GitHub source had on one line.
 The retired NCv3 series left the dataset because Learn's TOC no longer lists it.
