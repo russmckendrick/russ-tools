@@ -16,7 +16,3 @@ export function sizeArticles(toc, root = 'sizes/') {
     .map(([category, id]) => ({ category, id }))
     .sort((a, b) => `${a.category}/${a.id}`.localeCompare(`${b.category}/${b.id}`));
 }
-
-export function learnTitle(heading, suffix) {
-  return heading.endsWith(` - ${suffix}`) ? heading.slice(0, -suffix.length - 3) : heading;
-}

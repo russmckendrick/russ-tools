@@ -17,7 +17,8 @@
  *  2. VM sizes: the series articles under
  *     https://learn.microsoft.com/en-us/azure/virtual-machines/sizes
  *     listed from the section's table of contents (toc.json) and read as
- *     markdown, like the regions list. The articles' repository
+ *     rendered HTML. Learn's markdown drops the `<br>` breaks between
+ *     feature lines and writes footnote markers as `^1^` inside size names. The articles' repository
  *     (MicrosoftDocs/azure-compute-docs) is no longer public. Each article
  *     tabulates its sizes; the tables are merged by size name.
  *
@@ -59,10 +60,9 @@ import {
   parseHtmlTables,
   parseTables,
   stringifyRows,
-  stripFrontMatter,
 } from './lib/markdown-tables.mjs';
 
-import { learnTitle, sizeArticles } from './lib/learn-toc.mjs';
+import { sizeArticles } from './lib/learn-toc.mjs';
 import { MAP_HEIGHT, MAP_WIDTH, SOUTH_LIMIT, project } from '../src/tools/azure-regions/lib/map.js';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -77,9 +77,8 @@ const LAND_URL =
   'https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_110m_land.geojson';
 const COMPUTE_LEARN = 'https://learn.microsoft.com/en-us/azure/virtual-machines';
 const COMPUTE_TOC = `${COMPUTE_LEARN}/toc.json`;
-const LEARN_SUFFIX = 'Azure Virtual Machines';
-const fetchArticle = (path) => fetchText(`${COMPUTE_LEARN}/${path}`, { Accept: 'text/markdown' });
-const fetchArticleTables = async (path) => parseHtmlTables(await fetchText(`${COMPUTE_LEARN}/${path}`));
+const fetchArticle = (path) => fetchText(`${COMPUTE_LEARN}/${path}`);
+const fetchArticleTables = async (path) => parseHtmlTables(await fetchArticle(path));
 const SIZES_HUMAN = 'https://learn.microsoft.com/azure/virtual-machines/sizes';
 const NAMING_HUMAN = 'https://learn.microsoft.com/azure/virtual-machines/vm-naming-conventions';
 
@@ -275,14 +274,14 @@ const FEATURES = [
   ['nestedVirtualization', /^nested virtuali[sz]ation$/i],
 ];
 
-/** Older articles list feature support as `- [Premium Storage](…): Supported` lines. */
-function proseFeatures(markdown) {
+/** Older articles list feature support as `Premium Storage: Supported` lines, one per `<br>`. */
+function proseFeatures(html) {
   const found = {};
-  for (const line of markdown.split(/\r?\n/)) {
-    const match = /^\s*(?:[-*]\s+)?\[?([A-Za-z0-9 ]+?)\]?(?:\([^)]*\))?\s*:\s*([^<]+?)\s*(?:<br\s*\/?>)?\s*$/.exec(line);
+  for (const line of html.split(/<br\s*\/?>|<\/(?:p|li|div)>|\r?\n/i)) {
+    const match = /^([A-Za-z0-9 ]+?)\s*:\s*(.+)$/.exec(cleanCell(line));
     if (!match) continue;
     for (const [key, pattern] of FEATURES) {
-      if (pattern.test(match[1].trim()) && !found[key]) found[key] = cleanCell(match[2]);
+      if (pattern.test(match[1].trim()) && !found[key]) found[key] = match[2].trim();
     }
   }
   return found;
@@ -296,8 +295,8 @@ let duplicates = 0;
 const texts = await mapLimit(articles, 4, ({ category, id }) => fetchArticle(`sizes/${category}/${id}`));
 
 articles.forEach(({ category, id }, index) => {
-  const markdown = texts[index];
-  const tables = parseTables(markdown);
+  const html = texts[index];
+  const tables = parseHtmlTables(html);
   const found = new Map();
 
   for (const table of tables) {
@@ -341,11 +340,11 @@ articles.forEach(({ category, id }, index) => {
       }
     }
   }
-  Object.entries(proseFeatures(markdown)).forEach(([key, value]) => {
+  Object.entries(proseFeatures(html)).forEach(([key, value]) => {
     if (!features[key]) features[key] = value;
   });
 
-  const title = learnTitle(cleanCell(/^#\s+(.+)$/m.exec(stripFrontMatter(markdown))?.[1] ?? id), LEARN_SUFFIX);
+  const title = cleanCell(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i.exec(html)?.[1] ?? id);
   series.push({
     id,
     title,

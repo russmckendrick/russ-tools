@@ -77,7 +77,7 @@ Searches stay in the browser. The tool does not use localStorage and makes no ne
   - `https://learn.microsoft.com/en-us/azure/reliability/regions-list` for regions
   - `https://datacenters.microsoft.com/globe/data/geo/regions.json` for region coordinates
   - Natural Earth's 1:110m land outline (`nvkelso/natural-earth-vector`, public domain) for the map
-  - the series articles under `https://learn.microsoft.com/en-us/azure/virtual-machines/sizes`, listed from that section's `toc.json` and read as markdown (`Accept: text/markdown`), for sizes
+  - the series articles under `https://learn.microsoft.com/en-us/azure/virtual-machines/sizes`, listed from that section's `toc.json` and read as rendered HTML, because Learn's markdown drops `<br>` breaks and writes footnotes as `^1^`, for sizes
   - the `vm-naming-conventions` and `sizes/overview` articles, read the same way, for the letter meanings and families
   - `MicrosoftDocs/azure-compute-docs`, which these used to come from, stopped being public in December 2026
 
