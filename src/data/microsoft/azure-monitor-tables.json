@@ -1,7 +1,7 @@
 {
   "source": "https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/",
   "licence": "CC-BY-4.0 (MicrosoftDocs/azure-monitor-docs)",
-  "fetched": "2026-11-14",
+  "fetched": "2026-12-21",
   "tables": {
     "AADManagedIdentitySignInLogs": {
       "AADTenantId": "string",
@@ -2582,6 +2582,7 @@
       "SchemaVersion": "string",
       "ServerLatencyMs": "real",
       "ServiceType": "string",
+      "SessionId": "string",
       "SourceAccessTier": "string",
       "SourceUri": "string",
       "StatusCode": "string",
