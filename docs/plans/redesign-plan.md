@@ -4280,6 +4280,9 @@ The weekly refresh failed because `MicrosoftDocs/azure-compute-docs` and
 letters and families are now read from Learn as markdown, and the series list
 comes from the section's `toc.json` instead of the git-trees API. The Power
 Platform first-party app list is read the same way. Learn escapes underscores in
-its markdown, so `cleanCell` now removes backslash escapes. Learn also throttles
-a burst of reads with a bare 429, so `fetchText` retries 429 and 5xx responses.
+its markdown, so `cleanCell` now removes backslash escapes. Learn answers about
+two hundred reads and then refuses the address with a bare 429 for several
+minutes, so `fetchText` retries 429 and 5xx responses for up to 7½ minutes and
+pauses every request to that host meanwhile. Naming letters and families are
+read from the rendered HTML, because Learn's markdown drops their `<br>` breaks.
 The retired NCv3 series left the dataset because Learn's TOC no longer lists it.

@@ -6,15 +6,40 @@ import { learnTitle, sizeArticles } from '../../scripts/lib/learn-toc.mjs';
 import { cleanCell, fetchText, parseHtmlTables } from '../../scripts/lib/markdown-tables.mjs';
 import { snapshot, reconcile, failureMessage } from '../../scripts/lib/refresh-files.mjs';
 
+function clock() {
+  let time = 0;
+  return { now: () => time, wait: vi.fn(async (ms) => { time += ms; }) };
+}
+
 it('retries a throttled fetch, honouring retry-after', async () => {
   const request = vi.fn()
     .mockResolvedValueOnce(new Response(null, { status: 429, headers: { 'Retry-After': '3' } }))
     .mockResolvedValueOnce(new Response(null, { status: 503 }))
     .mockResolvedValueOnce(new Response('# ok'));
-  const wait = vi.fn();
+  const { now, wait } = clock();
   vi.spyOn(console, 'warn').mockImplementation(() => {});
-  await expect(fetchText('https://example.test/a', {}, { request, wait })).resolves.toBe('# ok');
-  expect(wait.mock.calls).toEqual([[3000], [45000]]);
+  await expect(fetchText('https://retry.test/a', {}, { request, wait, now })).resolves.toBe('# ok');
+  expect(wait.mock.calls).toEqual([[3000], [60000]]);
+});
+
+it('holds every request to a throttled host until its pause ends', async () => {
+  const { now, wait } = clock();
+  vi.spyOn(console, 'warn').mockImplementation(() => {});
+  const throttled = vi.fn()
+    .mockResolvedValueOnce(new Response(null, { status: 429 }))
+    .mockResolvedValueOnce(new Response('first'));
+  await fetchText('https://pause.test/a', {}, { request: throttled, wait, now });
+  const later = vi.fn().mockResolvedValue(new Response('second'));
+  await fetchText('https://pause.test/b', {}, { request: later, wait, now: () => now() - 10000 });
+  expect(wait.mock.calls).toEqual([[30000], [10000]]);
+});
+
+it('gives up after four retries', async () => {
+  const { now, wait } = clock();
+  vi.spyOn(console, 'warn').mockImplementation(() => {});
+  const request = vi.fn().mockResolvedValue(new Response(null, { status: 429 }));
+  await expect(fetchText('https://busy.test/a', {}, { request, wait, now })).rejects.toThrow(/^429 /);
+  expect(request).toHaveBeenCalledTimes(5);
 });
 
 it('fails at once on a 404, which a retry cannot fix', async () => {

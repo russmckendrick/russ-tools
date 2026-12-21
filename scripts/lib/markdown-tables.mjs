@@ -116,26 +116,35 @@ export function cellNumber(cell) {
   return match ? Number(match[0].replace(/,/g, '')) : null;
 }
 
+const pausedUntil = new Map();
+const BACKOFF_SECONDS = [30, 60, 120, 240];
+
 /**
  * Fetch text, failing loudly: a refresh that swallows a 404 writes a smaller
- * dataset and calls it current. A 429 or 5xx is retried twice, honouring
- * `Retry-After` up to a minute; Learn throttles a burst of article reads.
+ * dataset and calls it current. A 429 or 5xx is retried with a growing
+ * backoff, honouring `Retry-After` up to five minutes. The wait is shared by
+ * every request to the same host, because Learn answers about two hundred
+ * reads in quick succession and then refuses the address for several
+ * minutes, and a worker that keeps asking only extends that.
  *
  * @param {string} url
  * @param {Record<string, string>} [headers]
- * @param {{ request?: typeof fetch, wait?: (ms: number) => Promise<unknown> }} [options]
+ * @param {{ request?: typeof fetch, wait?: (ms: number) => Promise<unknown>, now?: () => number }} [options]
  */
-export async function fetchText(url, headers = {}, { request = fetch, wait = delay } = {}) {
+export async function fetchText(url, headers = {}, { request = fetch, wait = delay, now = Date.now } = {}) {
+  const host = new URL(url).host;
   for (let attempt = 0; ; attempt++) {
+    const paused = (pausedUntil.get(host) ?? 0) - now();
+    if (paused > 0) await wait(paused);
     const res = await request(url, { headers, signal: AbortSignal.timeout(30000) });
     if (res.ok) return res.text();
-    const seconds = Number(res.headers.get('retry-after')) || 15 * 3 ** attempt;
     const retryable = res.status === 429 || res.status >= 500;
-    if (!retryable || attempt >= 2 || seconds > 60) {
+    if (!retryable || attempt >= BACKOFF_SECONDS.length) {
       throw new Error(`${res.status} ${res.statusText} for ${url}`);
     }
-    console.warn(`${res.status} for ${url}, retrying in ${seconds}s`);
-    await wait(seconds * 1000);
+    const seconds = Math.min(Number(res.headers.get('retry-after')) || BACKOFF_SECONDS[attempt], 300);
+    console.warn(`${res.status} for ${url}, pausing ${host} for ${seconds}s`);
+    pausedUntil.set(host, Math.max(pausedUntil.get(host) ?? 0, now() + seconds * 1000));
   }
 }
 

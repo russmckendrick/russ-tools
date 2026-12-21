@@ -293,7 +293,7 @@ const series = [];
 const unparsed = [];
 let duplicates = 0;
 
-const texts = await mapLimit(articles, 6, ({ category, id }) => fetchArticle(`sizes/${category}/${id}`));
+const texts = await mapLimit(articles, 4, ({ category, id }) => fetchArticle(`sizes/${category}/${id}`));
 
 articles.forEach(({ category, id }, index) => {
   const markdown = texts[index];
