@@ -12,6 +12,10 @@ Search Azure's built-in RBAC roles by name or by the action they grant, compare 
 4. Open a role to see its Actions, NotActions, DataActions and NotDataActions.
 5. Use **Compare** to see exactly what one role grants that another does not.
 
+## Try an example
+
+Search by action for `Microsoft.Compute/virtualMachines/read`. Open a matching role and look for the specific permission or a wildcard that covers it.
+
 ## Searching by action
 
 This is the part that is hard to do by hand, and it is where the tool earns its place.
@@ -35,9 +39,13 @@ Treat it as a **ranking, not a verdict**. The catalogue only contains operations
 
 ## Where the data comes from
 
-The role definitions are parsed from Microsoft's published built-in roles reference — 19 category pages, each carrying the real ARM definition for every role. The generated date is shown under the search box, and the data ships with the page, so nothing you search for leaves the browser.
+The role definitions are parsed from Microsoft's published built-in roles reference. The category pages include ARM definitions for the roles. The generated date is shown under the search box, and the data ships with the page, so nothing you search for leaves the browser.
 
 It is a snapshot, re-pulled from Microsoft's reference weekly, so a role Microsoft added in the last few days may not be present yet. Reference data is © Microsoft and used under CC-BY-4.0.
+
+## Privacy and saved data
+
+Searches run against the bundled role definitions. This browser saves favourite role IDs so you can return to them.
 
 ## Troubleshooting
 

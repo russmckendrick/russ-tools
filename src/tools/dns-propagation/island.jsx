@@ -1,3 +1,4 @@
+import ResolverMap from './ResolverMap';
 import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Field, Panel, Controls, Grid, Issue, Note } from '@/components/ui/workbench';
@@ -76,6 +77,7 @@ export default function Propagation() {
                 : 'Answers differ'
           }
         >
+          <ResolverMap checks={checks} name={name} type={type} />
           <Grid
             headers={['Time', 'Resolver', 'Status', 'Answer', 'TTL (s)', 'Change']}
             rows={checks.flatMap(({ time, data }, i) =>

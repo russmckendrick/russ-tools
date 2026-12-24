@@ -1,4 +1,5 @@
 @import "./field-guide.css";
+@import "./appearance.css";
 @import "./motion.css";
 
 .rt-shell {
@@ -160,6 +161,8 @@ body > main {
 .rt-diagram-scroll {
   overflow-x: auto;
   padding: var(--rt-space-xl);
+}
+.rt-diagram-canvas, .rt-diagram-scroll {
   background: radial-gradient(circle, color-mix(in srgb, var(--pele-border) 22%, transparent) .8px, transparent 1px)
     center / 16px 16px;
 }
@@ -379,18 +382,72 @@ body > main {
    a pressable key here exactly as a filter is there. */
 
 .rt-help-toc {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--rt-space-md);
-  padding-block: var(--rt-space-2xl) 0;
+  min-width: 0;
+  padding-top: var(--rt-space-xl);
 }
-.rt-help-toc > span {
+.rt-help-links {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  border-block: 1px solid var(--color-on-surface);
+}
+.rt-help-links .rt-chip {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.rt-help-article h2:first-child {
+  margin-top: var(--rt-space-md);
+}
+@media (min-width: 960px) {
+  .rt-tool-body.rt-help-layout {
+    grid-template-columns: minmax(0, 72ch) minmax(0, 30ch);
+    justify-content: space-between;
+    column-gap: var(--rt-space-3xl);
+    padding-top: var(--rt-space-xl);
+  }
+  .rt-help-toc {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: start;
+  }
+  .rt-help-back {
+    grid-column: 1 / -1;
+  }
+}
+.rt-help-toc summary {
+  cursor: pointer;
+  padding-block: var(--rt-space-md);
   font-size: var(--text-label-caps);
   font-weight: var(--font-weight-label-caps);
   letter-spacing: var(--tracking-label-caps);
   text-transform: uppercase;
   color: var(--color-on-surface-faint);
+}
+.rt-help-links .rt-chip + .rt-chip {
+  border-top: 1px solid var(--color-outline);
+}
+.rt-help-toc > a {
+  display: none;
+}
+@media (max-width: 959px) {
+  .rt-help-toc {
+    position: relative;
+    padding: 0;
+    border-block: 1px solid var(--color-on-surface);
+  }
+  .rt-help-toc summary {
+    width: fit-content;
+    min-height: 46px;
+    align-content: center;
+  }
+  .rt-help-toc details:not([open]) + a {
+    display: block;
+    position: absolute;
+    inset: 0 0 auto auto;
+    color: var(--color-primary-text);
+  }
+  .rt-help-links {
+    border-bottom: 0;
+  }
 }
 .rt-help-toc .rt-chip {
   text-decoration: none;

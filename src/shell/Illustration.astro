@@ -1,22 +1,14 @@
 ---
-import { animatedArt } from './artwork.mjs';
+import { drawingSymbol } from './artwork.mjs';
 
-const { id, eager = false } = Astro.props;
-const name = id === 'microsoft-azure' ? 'cloud' : id;
-const src = `/art/${name}.svg`;
-const [width, height] = id === 'index' ? [400, 252] : [200, 136];
+const { id, eager = false, drawings = [id] } = Astro.props;
+const stem = (key) => key === 'microsoft-azure' ? 'cloud' : key;
+const name = stem(id);
+const [width, height] = name === 'index' ? [400, 252] : [200, 136];
 ---
-<picture class="rt-art">
-  {animatedArt.includes(name) && (
-    <source media="(prefers-reduced-motion: reduce)" srcset={`/art/still/${name}.svg`} />
-  )}
-  <img
-    class="rt-illustration"
-    src={src}
-    width={width}
-    height={height}
-    alt=""
-    loading={eager ? 'eager' : 'lazy'}
-    decoding="async"
-  />
-</picture>
+{eager && (
+  <svg class="rt-drawings" width="0" height="0" aria-hidden="true" set:html={drawings.map((key) => drawingSymbol(stem(key))).join('')} />
+)}
+<svg class="rt-illustration" width={width} height={height} viewBox={`0 0 ${width} ${height}`} aria-hidden="true">
+  <use href={`#art-${name}`} />
+</svg>

@@ -13,6 +13,10 @@ Generate one or more passwords or word-based passphrases with cryptographically 
 5. Choose how many to create, from 1 to 100.
 6. Select **Generate Passwords** (or **Generate Passphrases**), then copy an individual value or download the batch.
 
+## Try an example
+
+Set the password length to 20 and generate a sample. Switch to **Passphrase** to compare a word count with a character count.
+
 ## Passphrases
 
 A passphrase is several words picked at random from a fixed list. It is easier to read aloud and to type on a phone than a password of the same strength, which makes it a good fit for the few secrets you have to remember: a password manager's main password, a disk-encryption key, a device login.

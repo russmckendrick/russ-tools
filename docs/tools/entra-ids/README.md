@@ -12,6 +12,10 @@ Paste a GUID from a sign-in log, a consent prompt or an app manifest and find ou
 
 A link such as `/entra-ids/00000003-0000-0000-c000-000000000000` opens straight on the answer.
 
+## Try an example
+
+Search for `User.Read`. Open a result and compare its permission ID with the application ID for Microsoft Graph.
+
 ## What it identifies
 
 - **First-party application**: the application (client) ID, the name, other names Microsoft uses for the same ID, and the page that lists it.
@@ -47,6 +51,10 @@ Microsoft documents only a subset of AADSTS codes and rewords them. For a code t
 ## Privacy and saved data
 
 Nothing you paste leaves the browser. The tool does not use localStorage and makes no network lookups.
+
+## Troubleshooting
+
+If a GUID is unknown, search for the display name. Check whether the ID belongs to a tenant-specific object outside the bundled directory.
 
 <!-- help:end -->
 

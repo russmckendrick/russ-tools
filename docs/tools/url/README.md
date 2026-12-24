@@ -13,6 +13,10 @@ Split a URL into its parts, edit any of them and get the URL rebuilt, with check
 5. Use **Copy URL** on the parts panel, or the copy buttons under **Other forms**.
 6. To encode or decode a piece of text rather than a whole URL, switch to **Encode and decode**.
 
+## Try an example
+
+Parse `https://example.com/docs?topic=networks#dns`. Look for `topic` in the query parameters and `dns` in the fragment.
+
 ## What the parts show
 
 - **Scheme**, **Host** and **Port** are shown as written.

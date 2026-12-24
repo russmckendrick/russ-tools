@@ -1,4 +1,4 @@
-import React from 'react';
+import { useCompactDiagram } from '@/lib/useCompactDiagram';
 import { FlowDiagram } from '@/components/ui/tree-diagram';
 import { daysMatchEither } from '../lib/schedule.js';
 
@@ -25,21 +25,28 @@ export default function CronFlow({ fields }) {
     `  ${id}{{"${name}<br/>${esc(value === '*' ? 'any' : value)}"}}${value === '*' ? ':::muted' : ''}`;
   const either = daysMatchEither(fields.dayOfMonth, fields.dayOfWeek);
 
-  const lines = [
-    'flowchart LR',
-    '  tick(["every minute"])',
-    gate('minute', 'minute', fields.minute),
-    gate('hour', 'hour', fields.hour),
-    gate('month', 'month', fields.month),
-    gate('dom', 'day of month', fields.dayOfMonth),
-    gate('dow', 'day of week', fields.dayOfWeek),
-    '  run(["run"]):::accent',
-    '  tick --> minute --> hour --> month',
-  ];
+  const compact = useCompactDiagram();
+  const lines = ['flowchart LR', '  tick(["Every minute"])', '  run(["Run"]):::accent'];
+  let previous = 'tick';
+  function check(id, name, value) {
+    if (compact && value === '*') return;
+    lines.push(gate(id, name, value), `  ${previous} --> ${id}`);
+    previous = id;
+  }
+  check('minute', 'Minute', fields.minute);
+  check('hour', 'Hour', fields.hour);
+  check('month', 'Month', fields.month);
   if (either) {
-    lines.push('  month --> dom', '  month --> dow', '  dom -->|"either"| run', '  dow -->|"either"| run');
+    lines.push(
+      gate('dom', 'Day of month', fields.dayOfMonth),
+      gate('dow', 'Day of week', fields.dayOfWeek),
+      `  ${previous} --> dom`, `  ${previous} --> dow`,
+      '  dom -->|"either"| run', '  dow -->|"either"| run',
+    );
   } else {
-    lines.push('  month --> dom --> dow --> run');
+    check('dom', 'Day of month', fields.dayOfMonth);
+    check('dow', 'Day of week', fields.dayOfWeek);
+    lines.push(`  ${previous} --> run`);
   }
 
   return (
@@ -50,7 +57,9 @@ export default function CronFlow({ fields }) {
       caption={
         either
           ? 'Day of month and day of week are both set, so the job runs when either matches.'
-          : 'Every check must match for the job to run.'
+          : previous === 'tick'
+            ? 'No time restrictions. The job runs every minute.'
+            : 'Every check must match for the job to run.'
       }
     />
   );

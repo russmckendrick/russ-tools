@@ -85,8 +85,8 @@ export default function SplitTree({ family, rows, names = {}, onSplit, onJoin })
       root={build(rootAddr, rootPrefix)}
       caption={
         rows.length === 1
-          ? 'Press the block to split it in two.'
-          : `${rows.length} blocks. Press a block to split it, or a dashed parent to join its halves.`
+          ? rows[0].splittable ? 'Select the block to split it in two.' : 'This block cannot be divided further.'
+          : `${rows.length} blocks. Select a larger block to split it or a parent to merge its halves.`
       }
     />
   );

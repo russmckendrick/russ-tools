@@ -8,7 +8,7 @@ import PastePanel from '../shell/PastePanel.astro';
 import ToolRow from '../shell/ToolRow.astro';
 import YourTools from '../shell/YourTools.astro';
 import { TOOLS } from '../tools/registry.mjs';
-import { categoryGroupId, categoryLabel } from '../shell/categories.mjs';
+import { CHAPTERS, categoryGroupId, categoryLabel } from '../shell/categories.mjs';
 import Illustration from '../shell/Illustration.astro';
 import { PERSON_SCHEMA, SITE_DESCRIPTION, SITE_NAME, SITE_URL, WEBSITE_ID } from '../shell/site.mjs';
 
@@ -64,8 +64,7 @@ for (const tool of TOOLS) {
   }
 }
 
-const sequence = ['network', 'developer', 'security', 'microsoft-azure', 'content'];
-groups.sort((a, b) => sequence.indexOf(a.id) - sequence.indexOf(b.id));
+groups.sort((a, b) => CHAPTERS.indexOf(a.id) - CHAPTERS.indexOf(b.id));
 const filters = [{ id: 'all', label: 'All tools', count: TOOLS.length }, ...groups];
 ---
 
@@ -80,7 +79,7 @@ const filters = [{ id: 'all', label: 'All tools', count: TOOLS.length }, ...grou
       <h1 class="rt-index-title">Tool <em>index</em></h1>
       <PastePanel catalogue />
     </div>
-    <Illustration id="index" eager />
+    <Illustration id="index" eager drawings={["index", ...groups.map((g) => g.id), ...TOOLS.map((t) => t.id)]} />
   </div>
 
   <YourTools />

@@ -10,6 +10,16 @@ Paste a BIND-style master zone file to parse, lint and normalize it entirely in 
 2. Review errors and warnings, then inspect the canonical record list.
 3. Use **Compare zones** to see records added and removed between revisions.
 
+## Visual guide
+
+Use **Records to display** to follow an NS, MX, CNAME, PTR or SRV record to its target. For MX, the number beside the exchange is its preference.
+
+The map follows one reference and shows the first matching A or AAAA address in the pasted file. A path ending at a name can simply mean the address lives in another zone. No DNS request is made.
+
+## Try an example
+
+Load the example and follow the MX record with preference `10` to `mail.example.com.`. Compare its address with the A record for that name.
+
 ## Checks
 
 - Missing or multiple SOA records and missing apex NS records
@@ -30,5 +40,9 @@ This is a static preflight check, not a replacement for loading the file into th
 ## Privacy and saved data
 
 Zone text and comparisons stay in the browser and are not saved to localStorage.
+
+## Troubleshooting
+
+If a target has the zone name twice, check for a missing final dot. A relative target inherits the current origin.
 
 <!-- help:end -->

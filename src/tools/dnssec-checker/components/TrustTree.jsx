@@ -1,5 +1,5 @@
 import React from 'react';
-import { TreeDiagram } from '@/components/ui/tree-diagram';
+import { BranchDiagram } from '@/components/ui/branch-diagram';
 
 const TONE = { success: 'ok', warning: 'warn', error: 'bad', info: 'muted' };
 const STATE = {
@@ -42,28 +42,27 @@ export default function TrustTree({ result }) {
     edge: 'served by',
   }));
   if (servers.length > MAX_SERVERS) {
-    shown.push({ id: 'ns-more', label: `+${servers.length - MAX_SERVERS} more`, tone: 'muted', edge: 'served by' });
+    shown.push({ id: 'ns-more', summaryOnly: true, label: `+${servers.length - MAX_SERVERS} more`, tone: 'muted', edge: 'served by' });
   }
 
   return (
-    <TreeDiagram
+    <BranchDiagram
       label={`The DNSSEC chain and delegation for ${result.domain}`}
-      caption="Parent zone, then the zone, then its keys and name servers."
-      root={{
+      caption={`${keys.length} key${keys.length === 1 ? '' : 's'} and ${servers.length} name server${servers.length === 1 ? '' : 's'}. Matching keys show the parent DS result.`}
+      picker="Key or name server to display"
+      parent={{
         id: 'parent',
         label: parent,
         sub: `${result.dsRecords.length} DS record${result.dsRecords.length === 1 ? '' : 's'}`,
         tone: result.dsRecords.length ? 'ok' : 'muted',
-        children: [
-          {
-            id: 'zone',
-            label: result.domain,
-            sub: STATE[result.status],
-            edge: result.dsRecords.length ? 'delegates with DS' : 'delegates',
-            tone: result.status === 'success' ? 'accent' : TONE[result.status],
-            children: [...keys, ...shown],
-          },
-        ],
+      }}
+      root={{
+        id: 'zone',
+        label: result.domain,
+        sub: STATE[result.status],
+        edge: result.dsRecords.length ? 'delegates with DS' : 'delegates',
+        tone: result.status === 'success' ? 'accent' : TONE[result.status],
+        children: [...keys, ...shown],
       }}
     />
   );

@@ -6,7 +6,9 @@ Build a Content Security Policy and review its source lists.
 
 ## Quick start
 
-Paste a policy or edit its directives and add source expressions. Copy the header for testing.
+1. Paste a policy into **Content Security Policy**.
+2. Choose a **Directive**, edit **Sources** and select **Set directive**.
+3. Check **Policy review** and use **Copy header** when ready.
 
 ## Try an example
 
@@ -21,5 +23,9 @@ See the [MDN directive reference](https://developer.mozilla.org/en-US/docs/Web/H
 ## Privacy
 
 Processing stays in this tab. Opening a suggestion from the directory passes the value through temporary session storage. The tool removes it on arrival and ignores values older than a minute.
+
+## Troubleshooting
+
+If two sources appear as separate directives, check the separators. Use spaces between sources and a semicolon between directives.
 
 <!-- help:end -->

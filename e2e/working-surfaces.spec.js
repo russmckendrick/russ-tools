@@ -84,3 +84,22 @@ test.describe('touch controls', () => {
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
   });
 });
+
+test('Buzzword Ipsum keeps options above the editable result on desktop and phone', async ({ page }) => {
+  await page.goto('/buzzword-ipsum');
+  const generate = page.getByRole('button', { name: 'Generate text' });
+  const output = page.getByLabel('Generated text');
+  await expect(generate).toBeVisible();
+  await expect(output).toHaveCount(0);
+  await page.getByLabel('Quantity (1–20)').fill('2');
+  await generate.click();
+  await expect(output).not.toHaveValue('');
+  await output.fill('Two words');
+  await expect(page.getByText('Word count: 2', { exact: true })).toBeVisible();
+  for (const width of [1280, 320]) {
+    await page.setViewportSize({ width, height: 800 });
+    const button = await generate.boundingBox();
+    expect((await output.boundingBox()).y).toBeGreaterThan(button.y + button.height);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+  }
+});

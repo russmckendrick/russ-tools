@@ -50,19 +50,29 @@ function parse(line) {
 }
 export default function Cookies() {
   const [text, set] = useState(() => takeToolHandoff('cookie-inspector') ?? '');
+  const rows = text.split(/\r?\n/).filter((line) => line.trim()).map(parse);
+  const flagged = rows.filter((row) => row[6] !== '—').length;
   return (
     <div className="grid grid-cols-1 gap-7">
-      <Editor title="Set-Cookie headers" value={text} onChange={set} example={sample}>
+      <Editor
+        title="Set-Cookie headers"
+        value={text}
+        onChange={set}
+        example={sample}
+        rows={4}
+        placeholder="Paste Set-Cookie response headers"
+      >
         <Note>
           One per line. Cookie values stay out of the report. Secure limits transport to HTTPS and HttpOnly
           restricts script access. SameSite controls cross-site requests.
         </Note>
       </Editor>
-      {text && (
-        <Panel title="Cookie attributes">
+      {rows.length > 0 && (
+        <Panel title="Cookie attributes" emphasis>
+          <Note>{flagged} of {rows.length} headers with findings.</Note>
           <Grid
             headers={['Name', 'Domain', 'Path', 'Lifetime', 'Flags', 'SameSite', 'Findings']}
-            rows={text.split(/\r?\n/).filter(Boolean).map(parse)}
+            rows={rows}
           />
         </Panel>
       )}

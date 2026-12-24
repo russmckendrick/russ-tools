@@ -1,3 +1,4 @@
+import { editorPalettes, paletteCss } from '../../scripts/editor-palettes.mjs';
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -71,15 +72,18 @@ const dark = resolve(base);
 const light = resolve({ ...base, ...blockFrom(css, '.light {') });
 const lightMedia = resolve({ ...base, ...blockFrom(css, ':root:not(.dark) {') });
 
-// Signal ships two themes. The six alternate palettes (Solarized, Catppuccin,
-// Dracula, Nord, Tokyo Night, GitHub) are retired — they multiplied every
-// colour decision by six and made this matrix the largest single constraint on
-// the design. Note the base dark/light pair was never actually measured before:
-// the suite only ever ran over the palettes, and `DEFAULT_PALETTE` meant nobody
-// saw the base theme. It is measured now.
+const palettes = editorPalettes(design);
 const themes = [
   ['ink dark', dark],
   ['paper light', light],
+  ...palettes.flatMap(({ id }) => ['dark', 'light'].map((mode) => [
+    id + ' ' + mode,
+    resolve({
+      ...base,
+      ...(mode === 'light' ? blockFrom(css, '.light {') : {}),
+      ...blockFrom(generated, `:root.${mode}[data-palette="${id}"] {`),
+    }),
+  ])),
 ];
 
 const channel = (v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
@@ -245,16 +249,9 @@ describe('token layer integrity', () => {
     expect(lightMedia).toEqual(light);
   });
 
-  it('has retired the alternate palettes', () => {
-    // Signal ships two themes. Six palettes × 24 tokens made every colour
-    // decision a 12-way problem, and `DEFAULT_PALETTE` meant the base theme
-    // the tokens actually describe was the one nobody ever saw.
-    for (const id of ['solarized', 'catppuccin', 'dracula', 'nord', 'tokyo-night', 'github']) {
-      expect(generated, `--color-${id}-* should be gone`).not.toContain(`--color-${id}-`);
-      expect(css, `[data-palette="${id}"] should be gone`).not.toContain(`data-palette="${id}"`);
-    }
-    expect(generated, 'the raw Solarized ramp should be gone').not.toMatch(/--color-solar-/);
-    expect(css, 'nothing may read a palette attribute').not.toMatch(/data-palette/);
+  it('generates both modes for every editor palette from DESIGN.md', () => {
+    expect(palettes.length).toBeGreaterThan(0);
+    expect(generated).toContain(paletteCss(palettes));
   });
 
   it('emits the complete token contract', () => {

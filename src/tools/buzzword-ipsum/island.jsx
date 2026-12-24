@@ -8,19 +8,16 @@ import { Label } from "@/components/ui/label";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Tooltip, TooltipContent, TooltipTrigger, TooltipProvider } from "@/components/ui/tooltip";
 import {
-  Copy,
   RefreshCw,
   Download,
-  MessageCircle,
   Code
 } from 'lucide-react';
-import { toast } from 'sonner';
-import { copyText, downloadFile } from '@/core';
+import { CopyButton } from '@/components/ui/copy-button';
+import { downloadFile } from '@/core';
 import buzzwordData from './data/buzzwords.json';
 
 const BuzzwordIpsumTool = () => {
   const [generatedText, setGeneratedText] = useState('');
-  const [isGenerating, setIsGenerating] = useState(false);
   const [outputFormat, setOutputFormat] = useState('paragraphs');
   const [quantity, setQuantity] = useState(5);
   const [sentenceLength, setSentenceLength] = useState('medium');
@@ -82,13 +79,8 @@ const BuzzwordIpsumTool = () => {
     return sentences.join(' ');
   }, [generateBuzzwordSentence]);
 
-  const generateContent = useCallback(async () => {
-    setIsGenerating(true);
-    
-    await new Promise(resolve => setTimeout(resolve, 300));
-    
-    let content = [];
-    
+  const generateContent = useCallback(() => {
+    const content = [];
     for (let i = 0; i < quantity; i++) {
       switch (outputFormat) {
         case 'phrases':
@@ -105,65 +97,10 @@ const BuzzwordIpsumTool = () => {
     
     const separator = outputFormat === 'paragraphs' ? '\n\n' : '\n';
     setGeneratedText(content.join(separator));
-    setIsGenerating(false);
-    
-    // Show witty notification
-    const buzzwordNotifications = [
-      'Successfully leveraged synergistic buzzwords!',
-      'Seamlessly deployed corporate jargon!',
-      'Proactively generated strategic content!',
-      'Dynamically optimized thought leadership!',
-      'Efficiently streamlined paradigm shifts!',
-      'Collaboratively innovated disruptive solutions!',
-      'Holistically orchestrated value-added deliverables!'
-    ];
-    const randomNotification = buzzwordNotifications[Math.floor(Math.random() * buzzwordNotifications.length)];
-    
-    toast.success('Content Generated!', {
-      description: randomNotification,
-    });
   }, [outputFormat, quantity, generateBuzzwordPhrase, generateBuzzwordSentence, generateBuzzwordParagraph]);
-
-  const copyToClipboard = async () => {
-    if (await copyText(generatedText)) {
-      // Show witty copy notification
-      const copyNotifications = [
-        'Successfully leveraged clipboard synergies!',
-        'Proactively orchestrated text duplication!',
-        'Seamlessly optimized copy-paste workflows!',
-        'Dynamically streamlined content portability!',
-        'Collaboratively enhanced clipboard utilization!',
-        'Holistically deployed copy operations!',
-        'Efficiently optimized text distribution channels!'
-      ];
-      const randomCopyNotification = copyNotifications[Math.floor(Math.random() * copyNotifications.length)];
-      
-      toast.success('Content Copied!', {
-        description: randomCopyNotification,
-      });
-    } else {
-      toast.error('Failed to copy to clipboard');
-    }
-  };
 
   const downloadText = () => {
     downloadFile(generatedText, `buzzword-ipsum-${Date.now()}.txt`, 'text/plain');
-
-    // Show witty download notification
-    const downloadNotifications = [
-      'Successfully deployed file distribution strategies!',
-      'Proactively architected document delivery systems!',
-      'Seamlessly orchestrated content export workflows!',
-      'Holistically optimized file transmission protocols!',
-      'Dynamically leveraged download optimization!',
-      'Collaboratively streamlined asset deployment!',
-      'Efficiently maximized content portability solutions!'
-    ];
-    const randomDownloadNotification = downloadNotifications[Math.floor(Math.random() * downloadNotifications.length)];
-    
-    toast.success('File Downloaded!', {
-      description: randomDownloadNotification,
-    });
   };
 
   const wordCount = generatedText ? generatedText.split(/\s+/).filter(word => word.length > 0).length : 0;
@@ -277,23 +214,22 @@ const BuzzwordIpsumTool = () => {
           </DialogContent>
         </Dialog>
 
-        <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
-          {/* Options Column */}
+        <div className="grid grid-cols-1 gap-7">
           <Card>
             <CardHeader>
               <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
                 <h3 className="text-title-sm">Options</h3>
                 <Button variant="outline" size="sm" onClick={() => setApiModalOpen(true)}>
                   <Code className="w-4 h-4 mr-2" />
-                  API Usage
+                  API usage
                 </Button>
               </div>
             </CardHeader>
-            <CardContent className="space-y-4">
+            <CardContent className="grid grid-cols-1 items-end gap-3 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_1fr_auto]">
               <div className="space-y-2">
-                <Label>Output Format</Label>
+                <Label htmlFor="buzz-format">Output format</Label>
                 <Select value={outputFormat} onValueChange={setOutputFormat}>
-                  <SelectTrigger>
+                  <SelectTrigger id="buzz-format">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
@@ -305,27 +241,25 @@ const BuzzwordIpsumTool = () => {
               </div>
               
               <div className="space-y-2">
-                <Label>Quantity</Label>
+                <Label htmlFor="buzz-count">Quantity (1–20)</Label>
                 <Input
+                  id="buzz-count"
                   type="number"
                   value={quantity}
                   onChange={(e) => setQuantity(Math.max(1, Math.min(20, parseInt(e.target.value) || 1)))}
                   min={1}
                   max={20}
                 />
-                <p className="text-body-sm text-muted-foreground">
-                  Number of {outputFormat} to generate
-                </p>
               </div>
               
               <div className="space-y-2">
-                <Label>Sentence Length</Label>
+                <Label htmlFor="buzz-length">Sentence length</Label>
                 <Select 
                   value={sentenceLength} 
                   onValueChange={setSentenceLength}
                   disabled={outputFormat === 'phrases'}
                 >
-                  <SelectTrigger>
+                  <SelectTrigger id="buzz-length">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
@@ -336,80 +270,53 @@ const BuzzwordIpsumTool = () => {
                 </Select>
               </div>
 
-              <Button 
-                onClick={generateContent}
-                disabled={isGenerating}
-                className="w-full"
-                size="lg"
-              >
-                {isGenerating ? (
-                  <RefreshCw className="mr-2 h-4 w-4 animate-spin-ccw" />
-                ) : (
-                  <RefreshCw className="mr-2 h-4 w-4" />
-                )}
-                Generate Text
+              <Button onClick={generateContent} className="w-full">
+                <RefreshCw />
+                Generate text
               </Button>
             </CardContent>
           </Card>
           
-          {/* Output Column */}
-          <div className="lg:col-span-3">
-            {generatedText ? (
-              <Card>
-                <CardHeader>
-                  <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
-                    <h3 className="text-title-sm">Generated Text</h3>
-                    <div className="flex gap-2">
-                      <Button 
-                        variant="outline"
-                        onClick={copyToClipboard}
-                        size="sm"
-                      >
-                        <Copy className="mr-2 h-4 w-4" />
-                        Copy
-                      </Button>
-                      <Tooltip>
-                        <TooltipTrigger asChild>
-                          <Button 
-                            variant="outline"
-                            onClick={downloadText}
-                            size="sm"
-                          >
-                            <Download className="h-4 w-4" />
-                          </Button>
-                        </TooltipTrigger>
-                        <TooltipContent>
-                          <p>Download as text file</p>
-                        </TooltipContent>
-                      </Tooltip>
-                    </div>
+          {generatedText && (
+            <Card emphasis>
+              <CardHeader>
+                <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
+                  <h3 className="text-title-sm">Generated text</h3>
+                  <div className="flex gap-2">
+                    <CopyButton variant="outline" size="sm" value={generatedText}>Copy</CopyButton>
+                    <Tooltip>
+                      <TooltipTrigger asChild>
+                        <Button
+                          variant="outline"
+                          aria-label="Download text"
+                          onClick={downloadText}
+                          size="sm"
+                        >
+                          <Download className="h-4 w-4" />
+                        </Button>
+                      </TooltipTrigger>
+                      <TooltipContent>
+                        <p>Download as text file</p>
+                      </TooltipContent>
+                    </Tooltip>
                   </div>
-                </CardHeader>
-                <CardContent className="space-y-4">
-                  <Textarea
-                    aria-label="Generated text"
-                    value={generatedText}
-                    onChange={(e) => setGeneratedText(e.target.value)}
-                    rows={12}
-                    className="min-h-[300px] font-sans text-body-md"
-                  />
-                  <div className="flex justify-between text-data-sm font-mono text-muted-foreground">
-                    <span>Word count: {wordCount}</span>
-                    <span>Character count: {charCount}</span>
-                  </div>
-                </CardContent>
-              </Card>
-            ) : (
-              <Card className="h-[400px] flex items-center justify-center">
-                <div className="text-center">
-                  <MessageCircle className="h-12 w-12 text-muted-foreground mx-auto mb-4" />
-                  <p className="text-muted-foreground">
-                    Generate some buzzword-filled content to get started!
-                  </p>
                 </div>
-              </Card>
-            )}
-          </div>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                <Textarea
+                  aria-label="Generated text"
+                  value={generatedText}
+                  onChange={(e) => setGeneratedText(e.target.value)}
+                  rows={12}
+                  className="min-h-[300px] font-sans text-body-md"
+                />
+                <div role="status" className="flex flex-wrap justify-between gap-2 text-data-sm font-mono text-muted-foreground">
+                  <span>Word count: {wordCount}</span>
+                  <span>Character count: {charCount}</span>
+                </div>
+              </CardContent>
+            </Card>
+          )}
         </div>
       </div>
     </TooltipProvider>

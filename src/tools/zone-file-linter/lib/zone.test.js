@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { diffZones, lintZone, parseZone } from './zone.js';
+import { diffZones, lintZone, parseZone, recordTarget } from './zone.js';
 
 const validZone = `$ORIGIN example.com.
 $TTL 3600
@@ -85,4 +85,18 @@ badsrv IN SRV 0 0 70000 target.example.com.`);
       'invalid-a', 'invalid-aaaa', 'invalid-mx', 'invalid-srv',
     ]));
   });
+});
+
+it('maps relative record targets under the origin active on each line', () => {
+  const { records } = parseZone([
+    '$ORIGIN example.com.',
+    '@ IN MX 10 mail',
+    '$ORIGIN lab.example.com.',
+    'www IN CNAME host',
+    '_sip._tcp IN SRV 0 5 5060 server',
+    'host IN A 192.0.2.2',
+  ].join('\n'));
+  expect(records.map(recordTarget)).toEqual([
+    'mail.example.com.', 'host.lab.example.com.', 'server.lab.example.com.', null,
+  ]);
 });

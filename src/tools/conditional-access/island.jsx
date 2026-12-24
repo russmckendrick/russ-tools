@@ -75,7 +75,7 @@ const ConditionalAccessTool = () => {
             </Button>
             <Button variant="outline" onClick={() => setInput(JSON.stringify(SAMPLE, null, 2))}>
               <FileJson aria-hidden="true" />
-              Load sample
+              Load example
             </Button>
             {input && (
               <Button variant="outline" onClick={() => setInput('')}>
@@ -112,7 +112,7 @@ const ConditionalAccessTool = () => {
             <code className="font-mono text-data-sm">
               Get-MgIdentityConditionalAccessPolicy | ConvertTo-Json -Depth 10
             </code>
-            . Or select <strong>Load sample</strong> to see how it reads.
+            . Or select <strong>Load example</strong> to see how it reads.
           </AlertDescription>
         </Alert>
       )}

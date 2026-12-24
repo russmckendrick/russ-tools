@@ -12,6 +12,10 @@ Compare two pieces of text line by line, with the changed words marked inside ea
 4. Use the switches to ignore whitespace or case.
 5. Use **Copy as unified diff** to take the result away.
 
+## Try an example
+
+Enter `red` and `blue` on separate lines in **Original**. Change the second line to `green` in the other editor. Compare the removed and added lines in the unified diff.
+
 ## Reading the result
 
 - The two numbers in the header are the lines added and the lines removed.

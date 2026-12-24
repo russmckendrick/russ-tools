@@ -16,6 +16,8 @@ export const CATEGORIES = [
   { id: 'content', label: 'Content', schema: 'UtilitiesApplication' },
 ];
 
+export const CHAPTERS = ['network', 'developer', 'security', 'microsoft-azure', 'content'];
+
 export const CATEGORY_IDS = CATEGORIES.map((c) => c.id);
 
 /** @param {CategoryId} id */

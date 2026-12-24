@@ -6,7 +6,9 @@ Inspect photo tags and PDF properties and download a cleaned copy.
 
 ## Quick start
 
-Open a JPEG, PNG, WebP or PDF. Review the available tags and save a separate copy.
+1. Open a JPEG, PNG, WebP or PDF under 40 MB.
+2. Review **Original properties** for details you want to remove.
+3. Choose **Save cleaned copy** and inspect the new file before sharing it.
 
 ## Try an example
 
@@ -19,5 +21,9 @@ Image output is re-encoded. PDF cleanup removes standard document info and catal
 ## Privacy
 
 The tool processes your input in this tab. It does not upload your work or save it between visits.
+
+## Troubleshooting
+
+If a file will not open, check its format and size. Keep the original of a signed PDF because saving a modified copy can invalidate the signature.
 
 <!-- help:end -->

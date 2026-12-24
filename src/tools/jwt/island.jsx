@@ -284,7 +284,7 @@ const JWTTool = () => {
         <Card className="mb-6">
           <CardHeader>
             <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
-              <CardTitle>JWT Token Input</CardTitle>
+              <CardTitle>JWT input</CardTitle>
               <div className="flex items-center gap-2">
                 <Button
                   variant="outline"
@@ -308,7 +308,8 @@ const JWTTool = () => {
           <CardContent>
             <div className="space-y-4">
               <Textarea
-                placeholder="Paste your JWT token here..."
+                aria-label="JWT input"
+                placeholder="Paste a JWT"
                 value={jwtToken}
                 onChange={(e) => setJwtToken(e.target.value)}
                 className="min-h-[100px] font-mono text-data-md"
@@ -367,7 +368,7 @@ const JWTTool = () => {
         <Card className="mb-6">
           <CardHeader>
             <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
-              <CardTitle>Signature Validation (Optional)</CardTitle>
+              <CardTitle>Signature validation (optional)</CardTitle>
               <div className="flex items-center space-x-2">
                 <Switch
                   id="validation-switch"

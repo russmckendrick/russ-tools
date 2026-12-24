@@ -223,12 +223,17 @@ export function parseZone(source) {
   return { origin, defaultTtl, records, findings };
 }
 
+export function recordTarget(record) {
+  const target = targetName(record);
+  return target ? absoluteName(target, record.origin) : null;
+}
+
 function targetName(record) {
+  if (!['MX', 'SRV', 'CNAME', 'NS', 'PTR'].includes(record.type)) return null;
   const values = tokenize(record.data);
   if (record.type === 'MX') return values[1];
   if (record.type === 'SRV') return values[3];
-  if (['CNAME', 'NS', 'PTR'].includes(record.type)) return values[0];
-  return null;
+  return values[0];
 }
 
 function isIpLiteral(value) {

@@ -86,6 +86,7 @@ export default function Playground() {
       </Editor>
       <Panel
         title="Drawing"
+        emphasis
         actions={
           valid && (
             <>
@@ -99,7 +100,16 @@ export default function Playground() {
       >
         <Issue>{valid ? error : 'Choose an example above or check the source format.'}</Issue>
         <div ref={host}>
-          {valid && <FlowDiagram source={source} sanitize={clean} label="Diagram preview" />}
+          {valid && (
+            <FlowDiagram
+              source={source}
+              sanitize={clean}
+              label="Diagram preview"
+              caption={/^\s*sequenceDiagram/.test(source)
+                ? 'Sequence diagram · Read messages from top to bottom.'
+                : 'Flowchart · Follow the connectors between nodes.'}
+            />
+          )}
         </div>
       </Panel>
     </div>

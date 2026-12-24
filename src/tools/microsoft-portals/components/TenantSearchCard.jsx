@@ -39,7 +39,7 @@ const TenantSearchCard = ({
   return (
     <Card className="relative">
       <CardHeader className="pb-3">
-        <CardTitle className="text-title-sm">Tenant Lookup & Portal Access</CardTitle>
+        <CardTitle className="text-title-sm">Tenant lookup and portal access</CardTitle>
         <CardDescription>
           Enter a domain name or email address to find the tenant and generate portal links
         </CardDescription>
@@ -49,7 +49,8 @@ const TenantSearchCard = ({
           <div className="flex flex-col gap-2 sm:flex-row">
             <div className="flex-1">
               <Input
-                placeholder="Enter domain (e.g., contoso.com) or email address..."
+                aria-label="Domain or email address"
+                placeholder="contoso.com or name@contoso.com"
                 value={searchInput}
                 onChange={(e) => setSearchInput(e.target.value)}
                 className="text-data-md font-mono"

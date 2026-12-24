@@ -6,7 +6,15 @@ Find permissions and consent details for a Graph operation.
 
 ## Quick start
 
-Search by endpoint or method, choose an operation and compare permission types.
+1. Use **Search endpoints** to find a resource and filter by **HTTP method**.
+2. Select the **Operation** that matches the request path.
+3. Compare permission types and check **Also requires** for additional permissions.
+
+## Visual guide
+
+Use **Permission paths to display** to compare the permission types for an operation. Each path shows a permission marked least privileged and its admin consent flag.
+
+If the source has no least-privilege markers, there are no paths to draw. Check the table for alternatives and **Also requires** even when a path is shown.
 
 ## Try an example
 
@@ -21,5 +29,9 @@ See [Microsoft Graph operation mappings](https://github.com/microsoftgraph/micro
 ## Privacy
 
 The tool processes your input in this tab. It does not upload your work or save it between visits.
+
+## Troubleshooting
+
+If an operation is missing, search for a shorter resource name, clear the method filter and compare the available path templates.
 
 <!-- help:end -->

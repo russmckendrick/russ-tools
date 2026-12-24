@@ -6,7 +6,9 @@ Preview GitHub-flavoured Markdown and export clean HTML.
 
 ## Quick start
 
-Write headings, lists or tables and open the outline to check the structure.
+1. Write or paste your document in **Markdown**.
+2. Check formatting in **Live preview** and heading order in **Document outline**.
+3. Choose **Save Markdown** to keep editing later, or **Copy HTML** or **Save HTML** for the rendered content.
 
 ## Try an example
 
@@ -19,5 +21,9 @@ HTML export omits active content. Remote images stay offline and appear as label
 ## Privacy
 
 The tool processes your input in this tab. It does not upload your work or save it between visits.
+
+## Troubleshooting
+
+If an external image is missing, check the Markdown path separately. The preview avoids loading remote images.
 
 <!-- help:end -->

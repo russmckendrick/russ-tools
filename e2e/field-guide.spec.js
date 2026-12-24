@@ -5,12 +5,12 @@ test('a chapter link opens an illustrated list and survives history navigation',
   await page.goto('/');
   await page.getByRole('link', { name: 'Microsoft & Azure' }).click();
   await expect(page).toHaveURL(/#microsoft-azure$/);
-  await expect(page.locator('#rt-hero img')).toHaveAttribute('src', '/art/cloud.svg');
+  await expect(page.locator('#rt-hero .rt-illustration use')).toHaveAttribute('href', '#art-cloud');
   await expect(page.locator('#filters [aria-checked=true]')).toBeInViewport({ ratio: 0.95 });
-  await expect(page.locator('#board .rt-card:visible img').first()).toBeVisible();
+  await expect(page.locator('#board .rt-card:visible .rt-illustration').first()).toBeVisible();
   await page.goBack();
   await expect(page.locator('h1')).toHaveText('Tool index');
-  await expect(page.locator('#board .rt-card img:visible')).toHaveCount(0);
+  await expect(page.locator('#board .rt-card .rt-illustration:visible')).toHaveCount(0);
   await page.goForward();
   await expect(page.locator('h1')).toHaveText('Microsoft & Azure');
 });
@@ -88,9 +88,9 @@ test('both site marks follow the page theme through overrides, reloads and syste
 test('reduced motion leaves the artwork visible without an entrance or hover animation', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce', colorScheme: 'dark' });
   await page.goto('/');
-  const hero = page.locator('#rt-hero img');
-  const art = (name) => new URL(`/art/still/${name}.svg`, page.url()).href;
-  await expect(hero).toHaveJSProperty('currentSrc', art('index'));
+  const hero = page.locator('#rt-hero .rt-illustration');
+  await expect(hero.locator('use')).toHaveAttribute('href', '#art-index');
+  await expect(page.locator('#index-cursor')).toHaveCSS('animation-name', 'none');
   await expect(page.locator('.rt-spanner').first()).toHaveCSS('animation-name', 'none');
   await expect(page.locator('.rt-eyes').first()).toHaveCSS('animation-name', 'none');
   const image = await hero.boundingBox();
@@ -99,19 +99,21 @@ test('reduced motion leaves the artwork visible without an entrance or hover ani
   expect(image.y).toBeLessThan(title.y + title.height);
   expect(image.y + image.height).toBeGreaterThan(title.y);
   await page.locator('.rt-brand').hover();
-  for (const selector of ['.rt-mascot', '#rt-hero img', '.rt-section']) {
+  for (const selector of ['.rt-mascot', '#rt-hero .rt-illustration', '.rt-section']) {
     const item = page.locator(selector).first();
     await expect(item).toHaveCSS('animation-name', 'none');
     await expect(item).toHaveCSS('opacity', '1');
   }
   await page.getByRole('link', { name: 'Microsoft & Azure' }).click();
-  await expect(hero).toHaveJSProperty('currentSrc', art('cloud'));
+  await expect(hero.locator('use')).toHaveAttribute('href', '#art-cloud');
+  await expect(page.locator('#cloud-bird')).toHaveCSS('animation-name', 'none');
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await expect(page.locator('.rt-spanner').first()).toHaveCSS('animation-name', 'rt-spanner-turn');
   await expect(page.locator('.rt-eyes').first()).toHaveCSS('animation-name', 'rt-eyes-blink');
-  await expect(hero).toHaveJSProperty('currentSrc', new URL('/art/cloud.svg', page.url()).href);
+  await expect(page.locator('#cloud-bird')).toHaveCSS('animation-name', 'rt-cloud-glide');
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await expect(hero).toHaveJSProperty('currentSrc', art('cloud'));
+  await expect(hero.locator('use')).toHaveAttribute('href', '#art-cloud');
+  await expect(page.locator('#cloud-bird')).toHaveCSS('animation-name', 'none');
 });
 
 test('prefix slider and selector update the same CIDR in both address families', async ({ page }) => {
@@ -148,4 +150,59 @@ test('IPv4 headline values fit their columns', async ({ page }) => {
       node.scrollWidth <= node.clientWidth && node.offsetHeight <= Math.ceil(parseFloat(getComputedStyle(node).lineHeight))
     ))).toBe(true);
   }
+});
+
+test('editor themes recolour drawings and persist independently of the mode', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'dark', reducedMotion: 'reduce' });
+  await page.goto('/');
+  const root = page.locator('html');
+  const dialog = page.getByRole('dialog', { name: 'Themes' });
+  const trigger = page.getByRole('button', { name: 'Themes', exact: true });
+  await trigger.click();
+  const radio = (name) => dialog.getByRole('radio', { name, exact: true });
+  await expect(radio('Field Guide')).toBeChecked();
+  const swatch = dialog.locator('.rt-palette-sample i').first();
+  const original = await swatch.evaluate((node) => getComputedStyle(node).backgroundColor);
+  const colours = new Set();
+  for (const mode of ['Dark', 'Light']) {
+    await radio(mode).check();
+    for (const option of await dialog.locator('[name="palette"]').all()) {
+      await option.check();
+      await expect(root).toHaveAttribute('data-palette', await option.getAttribute('value'));
+      const primary = await page.locator('.rt-palette-done').evaluate((el) => getComputedStyle(el).backgroundColor);
+      await expect(page.locator('#art-index [fill="var(--print)"]').first()).toHaveCSS('fill', primary);
+      await expect(page.locator('#art-cloud [fill="var(--orange)"]').first()).toHaveCSS('fill', primary);
+      await expect(page.locator('#art-azure-nsg [fill="var(--print)"]').first()).toHaveCSS('fill', primary);
+      colours.add(await root.evaluate((el) => getComputedStyle(el).getPropertyValue('--color-surface')));
+    }
+  }
+  expect(colours.size).toBe(16);
+  await radio('Dracula').check();
+  await radio('System').check();
+  await expect(swatch).toHaveCSS('background-color', original);
+  await page.keyboard.press('Escape');
+  await expect(trigger).toBeFocused();
+  await page.goto('/azure-nsg/help');
+  await expect(root).toHaveAttribute('data-palette', 'dracula');
+  await expect(root).toHaveClass(/dark/);
+  await expect(page.locator('.rt-illustration use')).toHaveAttribute('href', '#art-azure-nsg');
+  await page.emulateMedia({ colorScheme: 'light' });
+  await expect(root).toHaveClass(/light/);
+  await expect(root).toHaveAttribute('data-palette', 'dracula');
+});
+
+test('themes work by keyboard in the mobile menu', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 568 });
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Open menu' }).click();
+  await page.getByRole('button', { name: 'Themes', exact: true }).click();
+  await expect(page.getByRole('radio', { name: 'Field Guide' })).toBeFocused();
+  await page.keyboard.press('ArrowDown');
+  await expect(page.locator('html')).toHaveAttribute('data-palette', 'github');
+  await expect(page.locator('html')).toHaveJSProperty('scrollWidth', 320);
+  await page.keyboard.press('Escape');
+  await expect(page.getByRole('dialog')).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Themes', exact: true })).toBeFocused();
+  await page.keyboard.press('Escape');
+  await expect(page.getByRole('button', { name: 'Open menu' })).toBeFocused();
 });

@@ -1,0 +1,109 @@
+.rt-appearance, .rt-palette-trigger, .rt-palette-heading, .rt-palette-dots,
+.rt-palette label, .rt-palette-sample {
+  display: flex;
+  align-items: center;
+}
+.rt-appearance, .rt-palette-trigger { gap: 10px; }
+.rt-palette-trigger {
+  min-height: 44px;
+  font-size: var(--text-body-md);
+  cursor: pointer;
+}
+.rt-palette-trigger:hover { color: var(--color-primary-text); }
+.rt-palette-dots i {
+  height: 14px;
+  width: 14px;
+  border-radius: 50%;
+  border: 1px solid var(--color-surface);
+  background: var(--color-primary);
+}
+.rt-palette-dots i + i { margin-left: -5px; background: var(--color-info); }
+.rt-palette-dots i:last-child { background: var(--color-success); }
+.rt-palette {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(360px, calc(100% - 32px));
+  max-height: calc(100dvh - 32px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  color: var(--color-on-surface);
+  background: var(--color-surface-raised);
+  border: 1px solid var(--color-outline-strong);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-press-lg);
+  font-size: var(--text-body-md);
+  font-weight: 500;
+}
+.rt-palette::backdrop { background: color-mix(in srgb, var(--color-shadow-ink) 36%, transparent); }
+.rt-palette form { padding: 12px 20px 20px; }
+.rt-palette-heading {
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+.rt-palette-heading h2 {
+  font-family: var(--font-editorial);
+  font-size: var(--text-headline-md);
+  letter-spacing: var(--text-headline-md--letter-spacing);
+  font-weight: 400;
+}
+.rt-palette button, .rt-palette label { cursor: pointer; min-height: 44px; }
+.rt-palette-heading button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  margin-right: -10px;
+}
+.rt-palette-modes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border: 1px solid var(--color-outline-strong);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+.rt-palette label { position: relative; gap: 12px; }
+.rt-palette label:hover { background: var(--color-surface-inset); }
+.rt-palette label:has(:focus-visible) {
+  outline: 2px solid var(--color-ring);
+  outline-offset: -3px;
+}
+.rt-palette input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.rt-palette-modes label { justify-content: center; }
+.rt-palette-modes label + label { border-left: 1px solid var(--color-outline-strong); }
+.rt-palette-modes label:has(:checked), .rt-palette-done {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
+.rt-palette-modes label:has(:checked:focus-visible) { outline-color: var(--color-on-primary); }
+.rt-palette-list { margin-block: 14px; }
+.rt-palette-list label {
+  padding: 8px;
+  min-height: 49px;
+  border-bottom: 1px solid var(--color-outline);
+}
+.rt-palette-list label:has(:checked) {
+  color: var(--color-primary-text);
+  background: var(--color-primary-subtle);
+}
+.rt-palette-list svg { margin-left: auto; visibility: hidden; }
+.rt-palette-list :checked ~ svg { visibility: visible; }
+.rt-palette-sample {
+  padding: 5px;
+  gap: 3px;
+  border: 1px solid var(--color-outline);
+  border-radius: var(--radius-sm);
+  background: light-dark(var(--sample-light-surface), var(--sample-dark-surface));
+}
+.rt-palette-sample i { width: 10px; height: 16px; border-radius: 2px; }
+.rt-palette-sample i:first-child { background: light-dark(var(--sample-light-primary), var(--sample-dark-primary)); }
+.rt-palette-sample i:nth-child(2) { background: light-dark(var(--sample-light-info), var(--sample-dark-info)); }
+.rt-palette-sample i:nth-child(3) { background: light-dark(var(--sample-light-success), var(--sample-dark-success)); }
+.rt-palette-sample i:last-child { background: light-dark(var(--sample-light-warning), var(--sample-dark-warning)); }
+.rt-palette-done {
+  width: 100%;
+  border-radius: var(--radius-md);
+}
+.rt-palette-done:hover { background: var(--color-primary-hover); }
+@media (max-width: 740px) {
+  .rt-appearance { justify-content: space-between; border-top: 1px solid var(--color-outline); padding-top: 8px; }
+}

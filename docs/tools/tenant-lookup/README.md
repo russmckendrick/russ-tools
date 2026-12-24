@@ -12,6 +12,16 @@ Discover the public Microsoft tenant metadata, authentication endpoints, DNS con
 4. Copy identifiers or raw results from the relevant result panel.
 5. Save a useful lookup locally so it can be loaded again without repeating the request.
 
+## Visual guide
+
+Follow the domain to the tenant and its returned details. On a phone, use **Tenant detail to display** to isolate one detail or **All branches** to see the overview.
+
+Use the full tenant ID in the results below the diagram when copying or comparing identifiers.
+
+## Try an example
+
+Look up a domain you administer. Follow its tenant branch and compare the complete tenant ID with the one in your directory.
+
 ## Understanding the tabs
 
 - **Tenant Info** shows the tenant ID, display name, domain, tenant type, and other discovered organization metadata.

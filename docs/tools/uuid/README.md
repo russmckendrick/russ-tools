@@ -12,6 +12,10 @@ Generate version 4 and version 7 UUIDs in bulk, format them the way your system 
 4. Select **Regenerate** for a fresh batch, **Copy all** for the whole list, or **Download** for a text file with one UUID per line.
 5. To inspect an existing UUID, open the **Decode** tab and paste it.
 
+## Try an example
+
+Generate a version 4 UUID and paste it into the decoder. Compare the reported version with the first digit of the third group.
+
 ## Versions
 
 - **Version 4** is 122 random bits from the browser's cryptographic random source. Use it when you only need uniqueness.

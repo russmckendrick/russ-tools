@@ -1,3 +1,5 @@
+> **Archived.** The TLD helper and hook described below were removed. For current behaviour see [DNS Lookup](../tools/dns-lookup/) and [WHOIS Lookup](../tools/whois-lookup/).
+
 # TLD Utilities
 
 This module provides utilities for working with Top Level Domains (TLDs), including domain autocomplete functionality and validation.

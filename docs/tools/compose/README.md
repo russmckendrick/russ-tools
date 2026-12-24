@@ -6,7 +6,15 @@ Map services, dependencies, ports, networks and storage from Compose YAML.
 
 ## Quick start
 
-Paste one Compose file with a services mapping. Follow arrows from each service to its dependencies and resources.
+1. Paste a file into **Compose YAML** or choose **Load example**.
+2. Choose **Services to display** and follow the connections from a service.
+3. Check ports and storage in the table, then use **Copy Mermaid** to reuse the drawing.
+
+## Visual guide
+
+Arrows lead from a service to its dependencies. Follow the other lines to see which resources services share.
+
+Use **Services to display** to isolate direct connections. Phones start with the first service. Choose **All services** before copying the whole map. The table always includes every service.
 
 ## Try an example
 
@@ -19,5 +27,9 @@ This is a static view. Variables, external includes, profiles and overrides are 
 ## Privacy
 
 The tool processes your input in this tab. It does not upload your work or save it between visits.
+
+## Troubleshooting
+
+If the map is empty, check indentation. Service names must sit directly under `services:`. For a missing connection, check the referenced name against those keys.
 
 <!-- help:end -->

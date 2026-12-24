@@ -56,8 +56,11 @@ for (const [id, expected] of Object.entries(checks)) {
     if (id === 'metadata' || id === 'image-optimiser')
       await island.locator('input[type=file]').setInputFiles('public/og/default.png');
     await expect(island).toContainText(expected);
-    if (id === 'diagram-playground' || id === 'compose')
-      await expect(island.locator('.rt-diagram svg')).toBeVisible();
+    if ([
+      'diagram-playground', 'compose', 'dns-propagation', 'graph-permissions', 'dynamic-groups',
+      'bandwidth', 'license-comparison', 'azure-resource-id', 'email-headers',
+    ].includes(id))
+      await expect(island.locator('.rt-diagram-scroll > svg')).toBeVisible();
     if (id === 'redactor')
       await expect(island.locator('textarea[readonly]')).toHaveValue(
         'USER_001 from IP_001\npassword=SECRET_001\nIP_001 signed out',

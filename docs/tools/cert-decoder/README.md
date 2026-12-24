@@ -6,10 +6,20 @@ Read an X.509 certificate, a full chain or a PKCS#10 signing request you already
 
 ## Quick start
 
-1. Paste one or more PEM blocks, or drop a `.pem`, `.crt`, `.cer`, `.der` or `.csr` file onto the text box. **Load sample** fills in a three-certificate chain to try.
+1. Paste one or more PEM blocks, or drop a `.pem`, `.crt`, `.cer`, `.der` or `.csr` file onto the text box. **Load example** fills in a three-certificate chain to try.
 2. Read each certificate: subject, issuer, alternative names, validity, key, signature algorithm, usages, fingerprints and revocation URLs.
 3. For more than one certificate, check the chain panel: the certificates are ordered leaf to root, drawn as a tree, and any broken link or expiry is listed beneath it.
 4. Use **Copy PEM** to lift one certificate out of a bundle, or **Copy as JSON** for the whole decode.
+
+## Visual guide
+
+With several certificates, read the tree from the highest issuer down to the leaf. The certificate list runs in reverse, starting at the leaf. Compare an issuer with the subject immediately above it.
+
+Links reflect name and key identifier matches. A connected tree alone cannot establish trust. See [Chain checks](#chain-checks) for the limits.
+
+## Try an example
+
+Choose **Load example**. Find the leaf in the list and match its issuer to the certificate one level above it in the tree.
 
 ## What is decoded
 
@@ -37,10 +47,14 @@ Links are matched by name and key identifier. **Signatures are not verified**, t
 
 Nothing is uploaded and nothing is saved to localStorage. A private key block is never decoded: it is skipped with a warning, and its contents are dropped as soon as the block is recognised. When the paste box on the home page sends a certificate here it travels in the URL fragment (the part after `#`), which the browser does not send to the server.
 
+## Troubleshooting
+
+If you expected a tree, check that the input includes multiple certificate blocks with their BEGIN and END lines. A signing request alone has no issuer chain.
+
 <!-- help:end -->
 
 ## Implementation notes
 
 - Parsing lives in `src/tools/cert-decoder/lib/`: `pem.js` (dependency-free, shared with the home-page paste dispatcher), `x509.js` (decoding, on `@peculiar/asn1-schema`, `@peculiar/asn1-x509` and `@peculiar/asn1-csr`), `chain.js` (ordering and findings) and `decode.js` (the combined entry point and the JSON shape the WebMCP tool returns).
-- The fixtures in `src/tools/cert-decoder/fixtures/` were made by `generate.sh` beside them. Private keys are written to a temporary directory and discarded. Regenerating changes every serial, date and fingerprint, so the expectations in `lib/x509.test.js` and `lib/chain.test.js` have to be re-read from `openssl x509 -text` afterwards. `chain.pem` is also the page's **Load sample**; its leaf is valid until November 2036.
+- The fixtures in `src/tools/cert-decoder/fixtures/` were made by `generate.sh` beside them. Private keys are written to a temporary directory and discarded. Regenerating changes every serial, date and fingerprint, so the expectations in `lib/x509.test.js` and `lib/chain.test.js` have to be re-read from `openssl x509 -text` afterwards. `chain.pem` is also the page's **Load example**; its leaf is valid until November 2036.
 - The WebMCP tool is `decode_certificate`.

@@ -1,5 +1,5 @@
 import React from 'react';
-import { TreeDiagram } from '@/components/ui/tree-diagram';
+import { BranchDiagram } from '@/components/ui/branch-diagram';
 
 const MAX_CHILDREN = 6;
 const RPKI_TONE = { valid: 'ok', unknown: 'warn' };
@@ -9,7 +9,7 @@ function capped(nodes, noun) {
   if (nodes.length <= MAX_CHILDREN) return nodes;
   return [
     ...nodes.slice(0, MAX_CHILDREN),
-    { id: `more-${noun}`, label: `+${nodes.length - MAX_CHILDREN} more`, sub: noun, tone: 'muted' },
+    { id: `more-${noun}`, summaryOnly: true, label: `+${nodes.length - MAX_CHILDREN} more`, sub: noun, tone: 'muted' },
   ];
 }
 
@@ -28,7 +28,9 @@ export default function RouteTree({ result }) {
   if (result.kind === 'asn') {
     const prefixes = (result.prefixes ?? []).map((item) => item.prefix ?? item);
     return (
-      <TreeDiagram
+      <BranchDiagram
+        overview
+        picker="Originated prefix to display"
         label={`${result.resource} and the prefixes it originates`}
         caption={`${prefixes.length} originated prefix${prefixes.length === 1 ? '' : 'es'}.`}
         root={{
@@ -75,14 +77,15 @@ export default function RouteTree({ result }) {
   const covering = result.routing.lessSpecifics[0]?.prefix;
 
   return (
-    <TreeDiagram
+    <BranchDiagram
+      overview
+      picker="Route branch to display"
       label={`Routing for ${result.resource}`}
-      caption="Covering prefix, then this prefix, then its origin and any more specific routes."
-      root={
-        covering && covering !== result.resource
-          ? { id: 'covering', label: covering, sub: 'less specific', tone: 'muted', children: [{ ...self, edge: 'covers' }] }
-          : self
-      }
+      caption="The selected prefix links to its origin and any more specific routes."
+      parent={covering && covering !== result.resource
+        ? { id: 'covering', label: covering, sub: 'less specific', tone: 'muted' }
+        : undefined}
+      root={{ ...self, edge: 'covers' }}
     />
   );
 }

@@ -275,7 +275,7 @@ export function ParseView({ state, onChange }) {
           <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
             <Label htmlFor="url-input">URL</Label>
             <Button type="button" variant="outline" size="sm" onClick={() => onChange(readUrl(SAMPLE_URL))}>
-              Load a sample
+              Load example
             </Button>
           </div>
           <Textarea

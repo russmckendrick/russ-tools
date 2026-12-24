@@ -12,6 +12,16 @@ Query common DNS record types through Google or Cloudflare DNS over HTTPS and ke
 4. Select **Lookup DNS** or press Enter.
 5. Review the records, raw response details, and response metadata.
 
+## Visual guide
+
+In the overview, follow solid lines from the query to each resolver and dashed lines back to the replies. The AD flag records whether the resolver marked the data as authenticated.
+
+Use **Record type to display** when several types are present. Switching the diagram reuses the replies already loaded.
+
+## Try an example
+
+Look up `example.com` in the overview. Switch between A and AAAA to compare IPv4 and IPv6 answers where available.
+
 ## Record types and providers
 
 - **A** and **AAAA** map names to IPv4 and IPv6 addresses.

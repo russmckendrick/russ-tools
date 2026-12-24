@@ -1,22 +1,25 @@
 # The lookup API and the Cloudflare Workers
 
-Five tools need a server: SSL analysis, WHOIS/RDAP, Microsoft tenant discovery (used by two
-tools) and reading another site's HTTP response headers cannot be done from a browser. DNS
-and BGP tools call their named public data providers directly and use none of this.
+[Project overview](../../README.md) · [Documentation](../README.md) · [Local setup](../DEVELOPMENT.md#the-lookup-api-locally) · [Deployment](../DEPLOYMENT.md)
 
-Since 2026-11-14 the lookups are served by the site itself, as **Cloudflare Pages
-Functions** at `/api/ssl`, `/api/whois`, `/api/tenant` and `/api/headers`. They deploy with
-the site, need no CORS because the pages that call them are the same origin, and run
-locally under `wrangler pages dev`. The first three were ported from standalone Workers;
-`/api/headers` was written as a function and never had a Worker.
+Four Cloudflare Pages Functions serve five tools on the same origin as
+russ.tools. DNS and routing tools contact their public providers directly.
 
-The three standalone Workers they were ported from (`ssl.russ.tools`, `whois.russ.tools`,
-`tenant.russ.tools`) were **retired on 2026-11-14** — see
-[Retired standalone workers](#retired-standalone-workers). Those hostnames no longer
-resolve.
+| Function | Tools |
+| --- | --- |
+| `/api/ssl` | [SSL Certificate Checker](../tools/ssl-checker/) |
+| `/api/whois` | [WHOIS Lookup](../tools/whois-lookup/) |
+| `/api/tenant` | [Microsoft Tenant Lookup](../tools/tenant-lookup/) and [Microsoft Portals](../tools/microsoft-portals/) |
+| `/api/headers` | [HTTP Security Headers](../tools/http-headers/) |
 
-There is **no KV, no Durable Object, no D1 binding and no API key** anywhere in this, and
-no rate limiting in the code — see [Abuse and rate limiting](#abuse-and-rate-limiting).
+The functions deploy with the site and run locally under `pnpm dev:api`.
+Callers need no API key. Optional [upstream credentials](#secrets) enable
+full SSL Labs assessments and Microsoft Graph results. The site uses a
+[Cloudflare zone rule](#abuse-and-rate-limiting) for rate limiting.
+
+The [three original lookup Workers](#retired-standalone-workers) were
+retired in November 2026. The [Buzzword generator](#buzzword-generator--buzzwordsrusstools)
+is a separate public Worker with its own deployment.
 
 ## Layout
 
@@ -31,7 +34,7 @@ no rate limiting in the code — see [Abuse and rate limiting](#abuse-and-rate-l
 | `src/test/functions/` | Vitest: the guard, and each handler held to the captured production responses |
 | `e2e/api.spec.js` | Playwright: routing, same-origin access and cross-origin refusal through the Pages runtime |
 | `.dev.vars.example` | names of the local secrets; copy to the gitignored `.dev.vars` |
-| `cloudflare-worker/` | the legacy standalone workers and their wrangler configs, plus `buzzwords.js` |
+| `cloudflare-worker/` | `buzzwords.js` and its Wrangler config |
 
 Pages turns every file under `functions/` into a route, which is why the shared module
 lives in `functions-lib/` instead: importing from outside `functions/` is the documented

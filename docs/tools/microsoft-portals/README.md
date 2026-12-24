@@ -12,6 +12,16 @@ Discover the Microsoft tenant for a domain and generate tenant-scoped links to M
 4. Open a portal in a new tab or copy its generated URL.
 5. Star frequently used portals and use Recent Searches to switch tenants quickly.
 
+## Visual guide
+
+Follow the tenant to each portal family and read the number of links beneath its name. On a phone, use **Portal family to display** to isolate a family or **All branches** to restore the overview.
+
+The catalogue filters work independently. Changing the diagram leaves the list of portal links alone.
+
+## Try an example
+
+Find a family in the diagram. Filter the catalogue by a tag and compare the remaining links with the total shown on that branch.
+
 ## Tenant context and portal links
 
 - The lookup resolves public Microsoft tenant metadata from the supplied domain.

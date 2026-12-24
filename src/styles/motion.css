@@ -19,12 +19,12 @@
 @media (prefers-reduced-motion: no-preference) {
   .rt-brand:is(:hover,:focus-visible) .rt-mascot { animation: rt-nod 480ms ease-in-out; }
   .rt-section, .rt-rise, .rt-hero-main { animation: rt-unfold 320ms ease-out calc(var(--rt-i,0) * 45ms) backwards; }
-  .rt-hero .rt-illustration, .rt-tool-id img { animation: rt-print 460ms cubic-bezier(.22,.8,.33,1); }
+  .rt-hero .rt-illustration, .rt-tool-id .rt-illustration { animation: rt-print 460ms cubic-bezier(.22,.8,.33,1); }
   .rt-pin[aria-pressed="true"] svg { animation: rt-stamp 330ms ease-out; }
-  .rt-section-head img, .rt-mine-link img, .rt-card img, .rt-jump-go svg, .rt-theme-toggle svg {
+  .rt-section-head .rt-illustration, .rt-mine-link .rt-illustration, .rt-card .rt-illustration, .rt-jump-go svg, .rt-theme-toggle svg {
     transition: transform var(--duration-settle) cubic-bezier(.2,.8,.2,1);
   }
-  :is(.rt-section-head,.rt-card,.rt-mine-link):is(:hover,:focus-visible) img { transform: translateY(-3px) rotate(-4deg); }
+  :is(.rt-section-head,.rt-card,.rt-mine-link):is(:hover,:focus-visible) .rt-illustration { transform: translateY(-3px) rotate(-4deg); }
   .rt-theme-toggle:hover svg { transform: rotate(20deg); }
   .rt-jump-go:enabled:hover svg, .rt-jump-row:focus-within .rt-jump-go svg { transform: translateX(3px); }
   .rt-jump-row { transition: box-shadow var(--duration-base) ease; }

@@ -9,8 +9,12 @@ Generate intentionally meaningless corporate filler for mockups, presentations, 
 1. Choose Phrases, Sentences, or Paragraphs.
 2. Set the quantity from 1 to 20.
 3. For sentences or paragraphs, choose a short, medium, or long sentence length.
-4. Select **Generate Text**.
+4. Select **Generate text**.
 5. Edit the generated text if needed, then copy or download it.
+
+## Try an example
+
+Generate two phrases, then switch to sentences. Compare the punctuation and spacing before copying the text into a mock-up.
 
 ## Output formats
 
@@ -18,7 +22,7 @@ Generate intentionally meaningless corporate filler for mockups, presentations, 
 - **Sentences** add capitalization and punctuation around a generated phrase.
 - **Paragraphs** combine several sentences into longer blocks for realistic layouts.
 - The output card reports word and character counts so you can judge how it will fit.
-- **API Usage** documents the separate hosted API for applications that need generated terms programmatically.
+- **API usage** documents the separate hosted API for applications that need generated terms programmatically.
 
 ## Useful tips
 

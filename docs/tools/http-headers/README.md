@@ -13,6 +13,10 @@ Request a public URL and read the security headers it answers with: what each on
 
 Type `http://example.com` to see whether plain HTTP is redirected to HTTPS, and where.
 
+## Try an example
+
+Check `example.com`. Compare the final URL with the one you entered, then open a header finding and read the returned value alongside the recommendation.
+
 ## What is checked
 
 - **Redirect chain**: every hop with its status code and `Location`, up to five redirects. A redirect from HTTPS back to HTTP is a failure; an HTTP redirect to another host before HTTPS is a warning.
@@ -48,6 +52,10 @@ Only the final response is graded. Headers are read from one request to one URL:
 This is one of the tools that leaves the browser. The URL you enter is sent to this site's own API, `/api/headers`, which resolves the hostname through Cloudflare DNS, requests the URL and returns the response headers. Cookie values are dropped on the server and never reach the page. Nothing is stored on the server.
 
 Your recent checks and a five-minute result cache are kept in this browser's localStorage. **Clear history** removes the list.
+
+## Troubleshooting
+
+If a lookup stops after a redirect, check that the destination is a public HTTP or HTTPS hostname on port 80 or 443. IP literals and internal destinations are blocked.
 
 <!-- help:end -->
 

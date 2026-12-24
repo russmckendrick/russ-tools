@@ -1,7 +1,4 @@
-import React from 'react';
-import { FlowDiagram } from '@/components/ui/tree-diagram';
-
-const esc = (text) => String(text).replace(/"/g, '#quot;');
+import { PathDiagram } from '@/components/ui/path-diagram';
 
 /**
  * What has and has not been established about the token, in the order a
@@ -37,22 +34,19 @@ export default function ValidationFlow({ analysis, signature }) {
         : ['not checked', 'muted'];
   const unsigned = String(analysis.algorithm ?? '').toLowerCase() === 'none';
 
-  const source = [
-    'flowchart LR',
-    '  token(["token"])',
-    '  format["Format<br/>three parts"]:::ok',
-    `  alg["Algorithm<br/>${esc(analysis.algorithm ?? 'not stated')}"]:::${unsigned || !analysis.algorithm ? 'bad' : 'ok'}`,
-    `  time["Time claims<br/>${time[0]}"]:::${time[1]}`,
-    `  sig["Signature<br/>${signatureNode[0]}"]:::${signatureNode[1]}`,
-    '  token --> format --> alg --> time --> sig',
-  ].join('\n');
-
+  const nodes = [
+    { title: 'Format', detail: 'Three parts', tone: 'ok' },
+    { title: 'Algorithm', detail: analysis.algorithm ?? 'Not stated', tone: unsigned || !analysis.algorithm ? 'bad' : 'accent' },
+    { title: 'Time claims', detail: time[0], tone: time[1] },
+    { title: 'Signature', detail: signatureNode[0], tone: signatureNode[1] },
+  ];
   return (
-    <FlowDiagram
-      auto
-      className="mb-5"
-      source={source}
-      label="What has been established about this token"
-    />
+    <div className="mb-4">
+      <PathDiagram
+        paths={[{ nodes }]}
+        label="What has been established about this token"
+        caption={`Signature ${signatureNode[0]}. Time claims and signature checks are independent.`}
+      />
+    </div>
   );
 }

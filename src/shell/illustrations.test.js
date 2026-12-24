@@ -30,10 +30,13 @@ describe('Field Guide illustrations', () => {
   it.skipIf(!existsSync('dist/index.html'))('publishes the same art on the index, tool and Help', () => {
     const index = readFileSync('dist/index.html', 'utf8');
     for (const { id, path } of TOOLS) {
-      const src = `src="/art/${id}.svg"`;
+      const src = `href="#art-${id}"`;
       expect(index, id).toContain(src);
+      expect(index, id).toContain(`<symbol id="art-${id}"`);
       for (const route of [path, `${path}/help`]) {
-        expect(readFileSync(`dist${route}.html`, 'utf8'), route).toContain(src);
+        const html = readFileSync(`dist${route}.html`, 'utf8');
+        expect(html, route).toContain(src);
+        expect(html, route).toContain(`<symbol id="art-${id}"`);
       }
     }
   });

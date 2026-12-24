@@ -1,3 +1,4 @@
+import MembershipMap from './MembershipMap';
 import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Field, Panel, Controls, Editor, Output, Grid, Issue, Note } from '@/components/ui/workbench';
@@ -62,10 +63,11 @@ export default function Membership() {
     .map((c) => '(' + type + '.' + c.key + ' -' + c.op + ' "' + c.text + '")')
     .join(' -' + join + ' ');
   const { value, error } = attempt(() =>
-    JSON.parse(input).map((row, i) => [
-      String(row.displayName || i + 1),
-      clauses[join === 'and' ? 'every' : 'some']((c) => test(row, c)) ? 'Matches' : 'Excluded',
-    ]),
+    JSON.parse(input).map((row, i) => ({
+      row,
+      name: String(row.displayName || i + 1),
+      result: clauses[join === 'and' ? 'every' : 'some']((c) => test(row, c)) ? 'Matches' : 'Excluded',
+    })),
   );
   function update(i, field, v) {
     change(clauses.map((c, j) => (j === i ? { ...c, [field]: v } : c)));
@@ -136,7 +138,12 @@ export default function Membership() {
         {error ? (
           <Issue>Enter a JSON array of directory objects.</Issue>
         ) : (
-          valid && <Grid headers={['Object', 'Local preview']} rows={value} />
+          valid && (
+            <>
+              <MembershipMap objects={value} clauses={clauses} join={join} operators={operators} test={test} />
+              <Grid headers={['Object', 'Local preview']} rows={value.map(({ name, result }) => [name, result])} />
+            </>
+          )
         )}
       </Editor>
     </div>

@@ -1,3 +1,4 @@
+import ZoneMap from './ZoneMap';
 import React, { useMemo, useState } from 'react';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Badge } from '@/components/ui/badge';
@@ -44,12 +45,13 @@ export default function ZoneFileLinter() {
       <TabsList><TabsTrigger value="lint">Lint and normalize</TabsTrigger><TabsTrigger value="diff">Compare zones</TabsTrigger></TabsList>
       <TabsContent value="lint" className="space-y-4">
         <Card>
-          <CardHeader className="flex-row flex-wrap items-center justify-between gap-2"><div><h3 className="text-title-sm">Zone file</h3><p className="text-body-sm text-muted-foreground">Paste a BIND-style master file. Analysis updates locally as you type.</p></div><Button variant="outline" size="sm" onClick={() => setZone(SAMPLE)}>Use example</Button></CardHeader>
+          <CardHeader className="flex-row flex-wrap items-center justify-between gap-2"><div><h3 className="text-title-sm">Zone file</h3><p className="text-body-sm text-muted-foreground">Paste a BIND-style master file. Analysis updates locally as you type.</p></div><Button variant="outline" size="sm" onClick={() => setZone(SAMPLE)}>Load example</Button></CardHeader>
           <CardContent><Label htmlFor="zone-source">BIND zone source</Label><Textarea id="zone-source" value={zone} onChange={(event) => setZone(event.target.value)} rows={18} placeholder="$ORIGIN example.com.&#10;@ IN SOA …" /></CardContent>
         </Card>
         {result && <>
           <Card emphasis><CardHeader className="flex-row flex-wrap items-center justify-between gap-2"><div><h3 className="text-title-sm">Findings</h3><p className="text-body-sm text-muted-foreground">{result.records.length} records · {result.counts.error} errors · {result.counts.warning} warnings</p></div><div className="flex gap-2"><Badge variant={result.counts.error ? 'destructive' : 'success'}>{result.counts.error ? 'needs attention' : 'structurally sound'}</Badge></div></CardHeader><CardContent><FindingList result={result} /></CardContent></Card>
-          <Card><CardHeader className="flex-row flex-wrap items-center justify-between gap-2"><div><h3 className="text-title-sm">Normalized records</h3><p className="text-body-sm text-muted-foreground">Owners and supported target names are made absolute, TTLs are seconds, and records are sorted.</p></div><div className="flex flex-wrap gap-2"><Button variant="outline" size="sm" disabled={result.counts.error > 0} onClick={() => copyText(result.normalized)}><Copy aria-hidden="true" /> Copy</Button><Button variant="outline" size="sm" disabled={result.counts.error > 0} onClick={() => downloadFile(result.normalized, 'normalized.zone', 'text/plain')}><Download aria-hidden="true" /> Export</Button></div></CardHeader><CardContent><Textarea readOnly rows={16} value={result.normalized} className="font-mono text-data-sm" /></CardContent></Card>
+          <ZoneMap records={result.records} />
+          <Card><CardHeader className="flex-row flex-wrap items-center justify-between gap-2"><div><h3 className="text-title-sm">Normalized records</h3><p className="text-body-sm text-muted-foreground">Owners and supported target names are made absolute, TTLs are seconds, and records are sorted.</p></div><div className="flex flex-wrap gap-2"><Button variant="outline" size="sm" disabled={result.counts.error > 0} onClick={() => copyText(result.normalized)}><Copy aria-hidden="true" /> Copy</Button><Button variant="outline" size="sm" disabled={result.counts.error > 0} onClick={() => downloadFile(result.normalized, 'normalized.zone', 'text/plain')}><Download aria-hidden="true" /> Export</Button></div></CardHeader><CardContent><Textarea aria-label="Normalized records" readOnly rows={16} value={result.normalized} className="font-mono text-data-sm" /></CardContent></Card>
         </>}
       </TabsContent>
       <TabsContent value="diff" className="space-y-4">

@@ -6,7 +6,9 @@ Search built-in policies and initiatives and prepare assignment templates.
 
 ## Quick start
 
-Filter by name or category. Select a definition and edit parameter values before copying the template.
+1. Use **Search** to find a policy by name, then choose a **Definition**.
+2. Review its effect and fill in **Assignment parameters**.
+3. Check the **ARM assignment template** before copying it.
 
 ## Try an example
 
@@ -21,5 +23,9 @@ See [Azure built-in policies and initiatives](https://github.com/Azure/azure-pol
 ## Privacy
 
 The tool processes your input in this tab. It does not upload your work or save it between visits.
+
+## Troubleshooting
+
+If the template is missing, check **Assignment parameters** for null values and supply each missing value in the expected type.
 
 <!-- help:end -->

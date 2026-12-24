@@ -6,11 +6,21 @@ Paste exported Microsoft Entra Conditional Access policies and read them as plai
 
 ## Quick start
 
-1. Export your policies (see below), or select **Load sample** to see how it reads.
+1. Export your policies (see below), or select **Load example** to see how it reads.
 2. Paste the JSON into the box. A single policy, an array, or a whole Graph response all work.
 3. **Policies** shows each one as who / what / when / then.
 4. **Gaps** runs the checklist over the whole set.
 5. Nothing is uploaded and nothing is kept — close the tab and it is gone.
+
+## Visual guide
+
+Follow **Who**, **What**, **When** and **Then** to see the scope, conditions and controls of one policy. Dashed branches mark exclusions. Check those branches before assuming a user or app is in scope.
+
+Read the policy state in the caption. A report-only policy can show the same controls as an enabled policy without enforcing them.
+
+## Try an example
+
+Choose **Load example** and follow one policy from its users to its controls. Compare the exclusions with the gap checklist.
 
 ## Getting the JSON
 
@@ -56,6 +66,14 @@ This is a **heuristic review of the JSON you pasted, not a tenant assessment.** 
 - sign-in logs, so it cannot tell you what any policy has actually done
 
 Treat every finding as a prompt to go and check something. A finding is not a vulnerability, and an empty report is not a clean bill of health.
+
+## Privacy and saved data
+
+Policy JSON is analysed in this tab. The tool does not upload the export or save the policies between visits.
+
+## Troubleshooting
+
+If a policy is missing, check whether the export includes every page of results. Paste the policy object itself to isolate a formatting issue.
 
 <!-- help:end -->
 

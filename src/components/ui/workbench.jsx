@@ -165,7 +165,7 @@ export function Grid({ headers, rows }) {
         <thead className="sticky top-0 bg-surface">
           <tr>
             {headers.map((h, i) => (
-              <th key={i} className="border-b border-rule p-2">
+              <th key={i} scope="col" className="whitespace-nowrap border-b border-rule p-2">
                 {h}
               </th>
             ))}

@@ -12,6 +12,16 @@ Decode a JSON Web Token, inspect its claims and timestamps, and optionally verif
 4. To verify an RSA, RSA-PSS, or ECDSA signature, switch on **Enable validation**, then either press **Fetch issuer keys** or paste a PEM public key, a JWK, or a JWKS key set.
 5. Copy individual decoded parts as needed, then clear the token when finished.
 
+## Visual guide
+
+Read the format, algorithm and time checks separately from the signature. A token can decode successfully even when it has expired.
+
+**Verified** means the signature check succeeded. **Failed** means it ran and failed. **Not checked** means no check completed. Review the verification details before interpreting that state.
+
+## Try an example
+
+Choose **With Claims**. Compare the decoded algorithm with the signature status, then find the expiry claim in the payload.
+
 ## Decoding and validation
 
 - Decoding reveals the header and payload but does **not** prove that the token is authentic.

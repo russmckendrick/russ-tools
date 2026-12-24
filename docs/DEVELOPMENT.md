@@ -7,7 +7,7 @@ layout, shape and components.
 
 ## Prerequisites
 
-- **Node ≥ 20** (`package.json` `engines`; CI runs Node 22)
+- **Node 22** with the latest patches, as used by CI and `.nvmrc`. The pinned Astro package requires at least 22.23.4 even though the root manifest still lists 20.
 - **pnpm** — `packageManager` pins `pnpm@11.14.0`, and the lockfile is `pnpm-lock.yaml`.
   A stale, gitignored `package-lock.json` may linger in a working copy; ignore it.
 
@@ -37,7 +37,7 @@ Every script below exists in `package.json`.
 | `pnpm preview` | `astro preview` | Serve the built `dist/` as static files. Still no `_redirects` handling — for that, use `wrangler pages dev dist`. |
 | `pnpm test` | `vitest run` | The unit and contract suites. |
 | `pnpm test:watch` | `vitest` | Iterating on a test. |
-| `pnpm test:e2e` | `playwright test` | The deep-link matrix. Needs a Cloudflare runtime — see Testing. |
+| `pnpm test:e2e` | `playwright test` | Browser tests for the directory, tools, Help, deep links and API. See [Playwright](#playwright). |
 | `pnpm lint` | `eslint .` | Zero errors is enforced in CI. |
 | `pnpm generate:sitemap` | `scripts/generate-sitemap.js` | Rewrite `public/sitemap.xml` from the manifests. Runs as part of `build`. |
 | `pnpm generate:redirects` | `scripts/generate-redirects.mjs` | Rewrite `dist/_redirects` from the manifests. Runs as part of `build`; requires `dist/` to exist. |
@@ -46,7 +46,7 @@ Every script below exists in `package.json`.
 | `pnpm generate:icons` | `scripts/generate-icons.mjs` | Regenerate `logo.svg`, `favicon.ico` and the touch and home-screen PNGs from `public/art/octopus.svg` and the theme tokens. |
 | `pnpm refresh:azure-policies`, `pnpm refresh:graph-operations`, `pnpm refresh:mac-vendors` | `scripts/refresh-directory.mjs` | Rebuild the local Azure Policy, Microsoft Graph operation and IEEE MA-L snapshots. Each command updates only its own JSON file. |
 | `pnpm refresh:all` | `scripts/refresh-all.mjs` | Run every `refresh:*` script and report what changed. The weekly `refresh-data` workflow runs this and opens a pull request. |
-| `pnpm generate:docs` | `scripts/generate-docs.mjs` | Regenerate the tool tables in `README.md` and `docs/README.md`. |
+| `pnpm generate:docs` | `scripts/generate-docs.mjs` | Regenerate the two catalogues and their shared SVG logo. |
 
 ## The lookup API locally
 
@@ -99,8 +99,7 @@ do, is in [`cloudflare-workers/README.md`](cloudflare-workers/README.md#who-can-
 
 ## Adding a tool
 
-A tool is one folder. Nothing central is edited — no routing table, no page, no registry
-entry.
+The registry discovers the tool folder automatically. Add the matching Help file, illustration and icon, and update the registry tests for the new inventory and routes.
 
 ```
 src/tools/<id>/
@@ -123,8 +122,8 @@ src/tools/<id>/
 | `shortDescription` | string, ≤ 80 chars | The index card and the sentence under the `h1`. |
 | `description` | string | The meta description and the schema `description`. |
 | `category` | one of `network`, `azure`, `microsoft`, `security`, `developer`, `content` | The hue, the index group, the breadcrumb label, the schema `applicationCategory`. |
-| `icon` | key of `TOOL_ICONS` in `src/shell/icons.mjs` | The tool's drawing. Must be unused by any other tool. |
-| `badges` | string[] | The short capability strings on the index card. |
+| `icon` | key of `TOOL_ICONS` in `src/shell/icons.mjs` | Unique small interface glyph. The larger illustration uses the tool ID. |
+| `badges` | string[] | Additional keywords for the directory search. |
 | `params` | string[] | Deep-link segments, in order. Drives the `_redirects` rewrites and the island's router patterns. Empty array if the tool has none. |
 | `redirectFrom` | string[], optional | Retired paths that 301 here. |
 | `features` | string[] | The schema.org `featureList`. |
@@ -132,9 +131,10 @@ src/tools/<id>/
 | `seo.keywords` | string[] | The keywords meta and the schema `keywords`. |
 | `storageKeys` | string[] | The `rt:<id>:<slot>` slots the tool owns. Enumerated and cleared by `/delete`. |
 | `legacyKeys` | string[] | Pre-rewrite localStorage keys read forward and also cleared by `/delete`. |
+| `help` | function | Imports the Markdown guide as raw text for the Help page and discovery files. |
 | `island` | `() => import('./island.jsx')` | The lazily loaded component. |
 
-Copy an existing manifest as the starting point — `src/tools/dns-lookup/manifest.mjs` for
+Copy an existing manifest as the starting point — `src/tools/azure-nsg/manifest.mjs` for
 a tool with no params, `src/tools/subnet-calculator/manifest.mjs` for one with two.
 
 ### 2. Write the island
@@ -151,7 +151,11 @@ must not render its own `h1`, description, breadcrumb or SEO — the shell alrea
   cache and a history.
 - Never name a colour. The category hue arrives as `--cat`, already set by `ToolLayout`.
 
-### Add the illustration
+### Write the guide and add the illustration
+
+Create `docs/tools/<id>/README.md` and follow the [Help structure](FIELD_GUIDE.md#help-pages).
+Point the manifest’s `help` function at the raw Markdown. Register the small
+interface glyph in `src/shell/icons.mjs`.
 
 Draw `public/art/<id>.svg` using the manifest ID. Keep the manifest icon for small
 interface glyphs. Follow the [Field Guide artwork recipe](FIELD_GUIDE.md#adding-or-changing-artwork)
@@ -310,32 +314,30 @@ rendered DOM proves it was applied.
 
 ## The generator scripts
 
-All five read the manifests (via `src/tools/loadManifests.mjs`, the plain-Node twin of the
-registry) and write files that are otherwise hand-maintained and therefore drift.
+Page and catalogue generators load the manifests with `src/tools/loadManifests.mjs`.
+The token generator reads `DESIGN.md`. The icon and README generators reuse
+the production artwork.
 
 | Script | Output | Committed? | Run by |
 |---|---|---|---|
 | `scripts/generate-sitemap.js` | `public/sitemap.xml` | No — gitignored | `pnpm build`, first step |
-| `scripts/generate-redirects.mjs` | `dist/_redirects` | No — build artefact | `pnpm build`, last step |
+| `scripts/generate-redirects.mjs` | `dist/_redirects` | No — build artefact | `pnpm build`, after Astro |
 | `scripts/generate-tokens.mjs` | `src/styles/tokens.generated.css` | Yes | On demand, after editing `DESIGN.md` |
 | `scripts/generate-og.mjs` | `public/og/<id>.png` and `public/og/default.png` | Yes | On demand |
-| `scripts/generate-docs.mjs` | The tables between `<!-- TOOLS:START -->` and `<!-- TOOLS:END -->` in `README.md` and `docs/README.md` | Yes | On demand |
+| `scripts/generate-docs.mjs` | Both README catalogues and `docs/assets/russ-tools.svg` | Yes | On demand |
 
 Notes worth knowing before running them:
 
 - **Tokens** shells out to `pnpm dlx @google/design.md`, so it needs network access on
   first run. That is why the output is committed and CI never regenerates it — the contrast
   test is what proves the committed file still matches `DESIGN.md`.
-- **Open Graph cards** are drawn by headless Chromium (via `@playwright/test`) rather than
-  satori or sharp, because `@fontsource-variable/inter` ships woff2 only and the
-  alternatives cannot read it without extra packages or a font that happens to exist on the
-  build image. Colours are read out of `tokens.generated.css`, so run `generate:tokens`
-  first if the palette changed. Cards are committed because they change roughly never and a
-  font pipeline has no business on the critical path of a deploy.
+- **Open Graph cards** use headless Chromium, the production artwork and
+  generated tokens. Install the browser with `pnpm exec playwright install chromium`.
+  Run `pnpm generate:tokens` before regenerating cards if their colours change.
+
 - **Docs tables** are pinned by `src/tools/docs.test.js`, so adding a tool without running
   `pnpm generate:docs` fails CI. The two tables differ only in link prefix (`docs/tools/…`
-  from the root README, `tools/…` from `docs/README.md`), and a doc link is only emitted
-  when `docs/tools/<id>/` actually exists.
+  from the root README, `tools/…` from `docs/README.md`). Each tool requires a guide.
 - **Sitemap** takes `lastmod` from each tool's last commit date, not the build clock, and
   omits the field entirely outside a git checkout. Param routes are deliberately absent:
   a deep link is a link into a result, not a page worth indexing.

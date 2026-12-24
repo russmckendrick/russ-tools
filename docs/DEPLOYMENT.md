@@ -7,13 +7,13 @@ same project at `/api/*` and deployed with it — see
 straight from the browser to their named public providers.
 
 There is no server-side rendering and no adapter. A deploy is a directory of files plus
-those three functions, and the only runtime configuration is the functions' secrets.
+those four functions, and the only runtime configuration is the functions' secrets.
 
 ## Requirements
 
 | | |
 |---|---|
-| Node | `>=20` (`engines` in `package.json`; CI uses 22) |
+| Node | Latest Node 22 patch, at least 22.23.4 for the pinned Astro release |
 | Package manager | pnpm, pinned by `packageManager: pnpm@11.14.0` |
 | Lockfile | `pnpm-lock.yaml` |
 | Wrangler | not a dependency — invoked with `pnpm dlx wrangler` |
@@ -61,9 +61,7 @@ The production project is git-connected and builds `main`.
 | Build output directory | `dist` |
 | Root directory | `/` |
 
-If the Pages build image ships a Node older than the `engines` floor, set a `NODE_VERSION`
-environment variable of `20` or higher on the project; there is no other environment
-variable the build reads.
+Use `NODE_VERSION=22` in the Pages build settings to match CI and `.nvmrc`. Check the resolved patch against the installed Astro package.
 
 Pages picks up the top-level `functions/` directory by itself — there is no setting for it
 and no `wrangler.toml`. Do not add a `wrangler.toml` carrying `pages_build_output_dir`: it

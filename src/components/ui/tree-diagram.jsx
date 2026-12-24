@@ -1,6 +1,7 @@
 import * as React from 'react';
 import { register, render } from 'pele/core';
 import flowchart from 'pele/diagrams/flowchart';
+import { DiagramPan } from './diagram-pan';
 import { cn } from '@/lib/utils';
 
 register(flowchart);
@@ -27,6 +28,7 @@ const CONFIG = {
 
 const MIN_SCALE = 0.85;
 
+const HORIZONTAL = /^(\s*(?:flowchart|graph))\s+LR\b/;
 const TOP_DOWN = /^(\s*(?:flowchart|graph))\s+(?:TD|TB)\b/;
 
 /**
@@ -79,6 +81,10 @@ export function FlowDiagram({ source, label, caption, actions, auto = false, cla
     try {
       let out = draw(source, auto);
       let turned = false;
+      if (auto && width && out.width * MIN_SCALE > width && HORIZONTAL.test(source)) {
+        const vertical = draw(source.replace(HORIZONTAL, '$1 TD'), false);
+        if (vertical.width < out.width) out = vertical;
+      }
       if (width && out.width * MIN_SCALE > width && TOP_DOWN.test(source)) {
         const side = draw(source.replace(TOP_DOWN, '$1 LR'), false);
         if (side.width * MIN_SCALE <= width) {
@@ -100,8 +106,13 @@ export function FlowDiagram({ source, label, caption, actions, auto = false, cla
   React.useLayoutEffect(() => {
     const el = host.current;
     if (!el || !scrolls || !drawing.centre) return;
-    el.scrollLeft = (el.scrollWidth - el.clientWidth) / 2;
-  }, [scrolls, drawing.centre, source]);
+    const root = el.querySelector('.pele-node');
+    const box = root?.getBoundingClientRect();
+    const offset = box
+      ? box.left - el.getBoundingClientRect().left + el.scrollLeft + box.width / 2
+      : el.scrollWidth / 2;
+    el.scrollLeft = offset - el.clientWidth / 2;
+  }, [scrolls, drawing.centre, source, width]);
 
   // Pele hands back a string, so the button semantics go on afterwards.
   React.useLayoutEffect(() => {
@@ -181,6 +192,7 @@ export function FlowDiagram({ source, label, caption, actions, auto = false, cla
         }}
         dangerouslySetInnerHTML={{ __html: svg }}
       />
+      {scrolls && <DiagramPan host={host} drawing={svg} />}
       {caption && <figcaption className="rt-diagram-caption">{caption}</figcaption>}
     </figure>
   );

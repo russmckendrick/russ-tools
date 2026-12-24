@@ -27,7 +27,7 @@ for (const activation of ['chip', 'Enter']) {
     else await input.press('Enter');
 
     await expect(page).toHaveURL(/\/jwt$/);
-    const decoder = page.getByPlaceholder('Paste your JWT token here...');
+    const decoder = page.getByLabel('JWT input', { exact: true });
     await expect(decoder).toHaveValue(token);
     await expect(page.getByRole('tabpanel').locator('pre').filter({ hasText: 'Paste-panel test fixture' })).toBeVisible();
     expect(requestData.flat().every((value) => !value.includes(token))).toBe(true);
@@ -52,5 +52,5 @@ test('the JWT shortcut opens a clean decoder when tab storage is unavailable', a
   await page.locator('#rt-jump-input').fill(token);
   await page.locator('#rt-jump-hint a').click();
   await expect(page).toHaveURL(/\/jwt$/);
-  await expect(page.getByPlaceholder('Paste your JWT token here...')).toHaveValue('');
+  await expect(page.getByLabel('JWT input', { exact: true })).toHaveValue('');
 });

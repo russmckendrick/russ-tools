@@ -12,6 +12,16 @@ Request an SSL Labs assessment for a hostname and inspect its certificate, endpo
 4. Review the overall grade, certificate details, endpoint results, chain, protocols, ciphers, and warnings.
 5. Re-run a recent domain from history when you need to compare its current result.
 
+## Visual guide
+
+Open **Certificates** when the assessment includes a chain. Follow the issuers down to the host certificate and check the days remaining on each certificate.
+
+The links use issuer names. Read the assessment findings for chain problems even when the drawing looks complete.
+
+## Try an example
+
+For an assessment of `example.com`, compare the name you entered with the names on the host certificate. Check its expiry separately from the overall grade.
+
 ## Understanding results
 
 - Grades summarize the server configuration reported by SSL Labs; endpoint warnings can reduce the grade.

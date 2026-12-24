@@ -25,6 +25,24 @@ for (const tool of tools) {
     ).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Quick start' })).toBeVisible();
 
+    const contents = page.getByRole('navigation', { name: 'On this page' });
+    const sections = await page.locator('.rt-help-article h2').evaluateAll((nodes) =>
+      nodes.map((node) => '#' + node.id)
+    );
+    expect(await contents.locator('details a').evaluateAll((links) => links.map((link) => link.hash))).toEqual(sections);
+    await expect(page.locator('#quick-start + ol')).toBeVisible();
+    await expect(page.locator('html')).toHaveJSProperty('scrollWidth', page.viewportSize().width);
+
+    await page.setViewportSize({ width: 320, height: 740 });
+    await page.reload();
+    await expect(contents.locator('details')).toHaveJSProperty('open', false);
+    if (sections.includes('#visual-guide')) {
+      await contents.getByRole('link', { name: 'Visual guide' }).click();
+      await expect(page.locator('#visual-guide')).toBeInViewport();
+    }
+    await contents.locator('summary').click();
+    await expect(contents.getByRole('link', { name: 'Troubleshooting' })).toBeVisible();
+    await expect(page.locator('html')).toHaveJSProperty('scrollWidth', 320);
     await page.getByRole('link', { name: `Back to ${tool.title}` }).click();
     await expect(page).toHaveURL(new RegExp(`${tool.path}$`));
   });

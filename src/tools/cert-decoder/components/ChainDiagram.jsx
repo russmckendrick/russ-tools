@@ -34,7 +34,7 @@ export default function ChainDiagram({ certificates, links }) {
   return (
     <TreeDiagram
       label="The certificate chain, from the top issuer down to the leaf certificate"
-      caption={`${count} certificates, top issuer first. Links are matched by name and key identifier; signatures are not verified.`}
+      caption={`${count} certificates, top issuer first. Links use names and key identifiers. Signatures are not verified.`}
       root={tree}
     />
   );

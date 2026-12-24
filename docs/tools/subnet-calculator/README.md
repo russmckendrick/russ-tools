@@ -12,6 +12,16 @@ Calculate IPv4 or IPv6 network details, divide a block visually by splitting and
 4. Review the normalized network, range, masks, totals, address type, and reverse-DNS form.
 5. Use the Divide table to split the network into halves or join siblings back together, or select **Plan by size** to have the subnets allocated for you.
 
+## Visual guide
+
+In **Divide**, select a block to split it into two equal children. Select their parent to join the pair. With the keyboard, focus a block and press **Enter** or **Space**.
+
+Use the table for exact boundaries and for plans over 32 blocks. Copy a share link before recalculating to keep your splits and labels.
+
+## Try an example
+
+Calculate `192.0.2.0/24` and split it once in **Divide**. The two children start at `192.0.2.0` and `192.0.2.128`, each with a `/25` prefix.
+
 ## Calculation details
 
 - The result is the network containing the entered address. For example, `192.168.1.130/25` belongs to `192.168.1.128/25`.

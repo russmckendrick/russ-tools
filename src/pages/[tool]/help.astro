@@ -34,6 +34,7 @@ const { tool } = Astro.props;
 const source = await tool.help();
 const markdown = extractHelpMarkdown(source.default);
 const headings = helpHeadings(markdown);
+const visualGuide = headings.find((h) => h.id === 'visual-guide');
 
 const toolUrl = new URL(tool.path, Astro.site).href;
 const helpUrl = `${toolUrl}/help`;
@@ -76,18 +77,27 @@ const schema = [
       <div class="rt-tool-id rt-rise">
         <div>
           <h1>{tool.title} help</h1>
+          <p>{tool.shortDescription}</p>
         </div>
         <Illustration id={tool.id} eager />
       </div>
   </div>
 
   <div style={`--cat: var(--color-category-${tool.category}); --cat-fill: var(--color-category-fill-${tool.category})`}>
-    <div class="rt-tool-body">
+    <div class="rt-tool-body rt-help-layout">
       <nav class="rt-help-toc" aria-label="On this page">
-        <span>On this page</span>
-        <div class="rt-chips">
-          {headings.map((h) => <a class="rt-chip" href={`#${h.id}`}>{h.title}</a>)}
-        </div>
+        <details open>
+          <summary>On this page</summary>
+          <div class="rt-help-links">
+            {headings.map((h) => <a class="rt-chip" href={`#${h.id}`}>{h.title}</a>)}
+          </div>
+        </details>
+        {visualGuide && <a class="rt-chip" href="#visual-guide">{visualGuide.title}</a>}
+        <script is:inline>
+          if (matchMedia('(max-width: 959px)').matches) {
+            document.currentScript.parentElement.querySelector('details').open = false;
+          }
+        </script>
       </nav>
 
       <HelpArticle markdown={markdown} />

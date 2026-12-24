@@ -28,6 +28,7 @@ export default function PolicyFlow({ policy }) {
   const { who, what, when, then, stateRaw } = policy;
   const off = stateRaw === 'disabled';
 
+  const exclusions = who.exclude.length + what.exclude.length;
   const target = [...what.include, ...what.userActions, ...what.authContexts];
   const controls = [...then.grant.controls, then.grant.authStrength].filter(Boolean);
   const outcome = then.grant.blocks
@@ -56,6 +57,7 @@ export default function PolicyFlow({ policy }) {
     <FlowDiagram
       auto
       className="mb-4"
+      caption={`${policy.state.label} · ${exclusions} exclusion${exclusions === 1 ? '' : 's'}. Full scope and conditions appear below.`}
       source={lines.join('\n')}
       label={`How the policy ${policy.name} evaluates a sign-in`}
     />

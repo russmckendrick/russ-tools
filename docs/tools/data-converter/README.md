@@ -12,6 +12,10 @@ Validate and convert structured data between JSON, YAML, TOML, CSV, and XML in t
 4. Select **Convert** and review both the output and the validation panel.
 5. Copy or download the result from the output controls.
 
+## Try an example
+
+Convert `{"active":true,"count":2}` from JSON to YAML. Convert it back and check that the Boolean and number remain unquoted.
+
 ## Validation, settings, and history
 
 - Validation runs after a short pause and reports the detected format and syntax errors.

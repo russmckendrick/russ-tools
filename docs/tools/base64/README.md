@@ -12,6 +12,10 @@ Encode text or files as Base64 and decode Base64 back to text or image data with
 4. Select **Encode** or **Decode**.
 5. Copy the result or download it as a file.
 
+## Try an example
+
+Encode `hello` without a trailing newline. The padded result is `aGVsbG8=`. Decode it to recover the same five letters.
+
 ## Encoding modes and files
 
 - **Standard Base64** uses the RFC 4648 alphabet with `+` and `/`.

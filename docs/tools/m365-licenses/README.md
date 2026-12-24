@@ -12,6 +12,10 @@ Turn Microsoft 365 licence GUIDs and SKU part numbers into product names and the
 4. Select a service plan in the results table to jump to its reverse lookup.
 5. Use the copy buttons to lift a GUID or part number back into a script.
 
+## Try an example
+
+Search for `ENTERPRISEPACK` by SKU. Pick a listed service plan and use the reverse lookup to find other products that include it.
+
 ## The three names every licence has
 
 Microsoft gives the same licence three identifiers, and which one you meet depends on where you are standing:
@@ -35,6 +39,10 @@ The tool ships Microsoft's published *Product names and service plan identifiers
 Because the data is bundled, **nothing you type leaves the browser** and the tool works offline. The trade-off is that it is a snapshot, re-pulled from Microsoft's reference weekly: a licence Microsoft announced in the last few days may not be in it yet.
 
 The reference data is © Microsoft and used under CC-BY-4.0.
+
+## Privacy and saved data
+
+Searches run against the bundled catalogue. This browser keeps recent search terms, which may be visible to other people using the same browser profile.
 
 ## Troubleshooting
 

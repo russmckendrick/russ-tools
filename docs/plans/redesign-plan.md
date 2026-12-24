@@ -4299,3 +4299,85 @@ inside the Microsoft & Azure landscape stays. Tool illustrations use the
 closer framing (B), with the subject centred in the existing viewBox and
 the background marks and dotted ground removed. Regenerated the default
 and per-tool social cards. Checked both themes and the built illustration tests.
+
+### 2026-12-24 — Tool layout review and NSG traffic maps
+
+Checked every manifest route in Chromium at 320, 390, 768 and 1280px in
+light and dark themes, using initial states and available local examples.
+No page-wide horizontal overflow appeared in those states. Wide tables
+keep their own scroll area and the shared grid keeps column headings intact.
+Standardised the Load example action, clarified empty editors and field labels,
+and added a findings count above the Cookie Inspector table. Buzzword Ipsum
+now places its controls above the editable result and uses shared copy feedback.
+
+The NSG analyser previews an inbound example while the editor is empty.
+Each direction has a Pele map of configured traffic in priority order, with
+five paths per page or one selectable vertical path through 740px. The
+complete rule table stays below each map. The existing pairwise analysis
+still supplies the findings. Browser coverage checks direction separation,
+paging, phone selection, invalid input and the Buzzword Ipsum layout.
+
+### 2026-12-24 — Diagrams for paths and comparisons
+
+The NSG map now shares PathDiagram with Azure Resource ID, email headers,
+Graph permissions, dynamic groups, DNS propagation and the zone file linter.
+Paths use existing parsed data and keep the detailed results available.
+One selectable path runs vertically on phones. ComparisonBars uses the Pele
+Gantt renderer for transfer estimates against a target and distinct service
+plan counts under the current comparison filter.
+
+The mail view exposed a trailing delimiter in the receiving hostname. The
+parser now stops at the semicolon before the date. The zone map resolves
+relative targets using the origin active on each record. No diagram performs
+a lookup. Checked the eight tools and NSG at 320, 390, 768 and 1280px, including
+light and dark themes. Added coverage for input changes, negative delays,
+membership selection, DNS results, the product filter and transfer targets.
+
+### 2026-12-24 — Existing diagram consistency pass
+
+Checked the existing diagrams and Azure map at 320, 390, 768 and 1280px
+with local examples and lookup fixtures. Wide drawings now have keyboard
+and pointer controls, and top-down graphs open on the first node. Narrow
+trees can focus on a branch. BGP still opens with the overview, and the
+subnet tree still supports splitting and merging directly from a node.
+
+DNS Overview compares one record type at a time from the completed lookup.
+Compose can isolate a service and export the displayed connections. Mail DNS
+offers individual checks on phones. Cron skips unrestricted fields there.
+JWT uses the same path renderer as NSG. The other diagrams gained captions
+or clearer detail, and the Azure map keeps its own pan, zoom and selection
+on the shared canvas. Updated the maintenance guide and tool Help pages.
+
+### 2026-12-24 — Tool Help review
+
+Aligned all 62 Help blocks around numbered steps, a worked example, privacy
+and troubleshooting. The 25 tools with diagrams, charts or maps explain how
+to read them under Visual guide. Existing reference sections keep their
+anchors. The page header uses the manifest summary.
+
+Replaced the scrolling contents row with a ruled list beside the article.
+On narrow screens the list folds away and a separate link opens the visual
+guide directly. Checked built pages at 320px, 390px and 1280px. Added tests
+for section order, working contents links and narrow-screen navigation.
+
+### 2026-12-24 — Editor themes and illustration colours
+
+Added the Themes dialog alongside the existing mode control. Field Guide stays
+the default. Seven editor palettes have light and dark variants derived from
+the DESIGN.md table. The picker stores `rt:shell:palette` separately from
+`vite-ui-theme` and leaves the retired palette key alone. All variants run
+through the contrast checks.
+
+Illustrations now reuse inline SVG symbols so the active accent, ink and paper
+reach the artwork, including the recent tools strip. Keeping the symbols in
+the same document preserves the colour of pattern fills. The standalone SVGs
+remain available for social cards and direct visits.
+
+### 2026-12-24 — README and contributor guide review
+
+Both READMEs now use a shared mark generated from the production octopus,
+wordmark and Field Guide colours. The catalogue generator follows the site’s
+chapter order and links to each tool, Help page and Markdown guide. Reviewed
+local setup, lookup boundaries, sharing, saved data, artwork and testing.
+Corrected the Node recommendation against the installed Astro package and
+marked the retired TLD helper and old design proposal as historical.

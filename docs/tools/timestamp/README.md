@@ -12,6 +12,10 @@ Convert a Unix timestamp or an ISO 8601 date into every common notation, in any 
 4. Copy any row of the result with the button beside it.
 5. With the field empty the result follows the clock. **Convert this moment** freezes the current second into the field.
 
+## Try an example
+
+Enter `1704067200` and then `1704067200000`. Both represent midnight UTC on 1 January 2024, in seconds and milliseconds respectively.
+
 ## What it reads
 
 - **Epoch seconds**, such as `1794651210`, including a decimal fraction and negative values for dates before 1970.

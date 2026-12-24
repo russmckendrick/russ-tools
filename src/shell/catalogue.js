@@ -7,8 +7,8 @@ export function wireCatalogue() {
   const chips = [...filters.querySelectorAll('[data-filter]')];
   const hero = document.getElementById('rt-hero');
   const title = hero.querySelector('h1');
-  const illustration = hero.querySelector('img');
-  const still = hero.querySelector('source');
+  const illustration = hero.querySelector('.rt-illustration');
+  const homeDrawing = illustration.cloneNode(true);
   const field = hero.querySelector('input');
   const board = document.getElementById('board');
   const sections = [...board.querySelectorAll('section')];
@@ -37,11 +37,11 @@ export function wireCatalogue() {
     } else {
       title.textContent = heading;
     }
-    const src = section?.querySelector('h2 img').getAttribute('src') ?? '/art/index.svg';
-    still.srcset = section?.querySelector('h2 source')?.srcset ?? (section ? src : '/art/still/index.svg');
-    illustration.src = src;
-    illustration.width = section ? 200 : 400;
-    illustration.height = section ? 136 : 252;
+    const drawing = section?.querySelector('h2 .rt-illustration') ?? homeDrawing;
+    for (const attr of ['viewBox', 'width', 'height']) {
+      illustration.setAttribute(attr, drawing.getAttribute(attr));
+    }
+    illustration.querySelector('use').setAttribute('href', drawing.querySelector('use').getAttribute('href'));
     for (const chip of chips) {
       const selected = chip.dataset.filter === category;
       chip.setAttribute('aria-checked', String(selected));

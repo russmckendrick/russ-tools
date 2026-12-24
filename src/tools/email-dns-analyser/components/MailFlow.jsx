@@ -1,4 +1,6 @@
-import React from 'react';
+import React, { useState } from 'react';
+import { useCompactDiagram } from '@/lib/useCompactDiagram';
+import { Field } from '@/components/ui/workbench';
 import { FlowDiagram } from '@/components/ui/tree-diagram';
 
 const RANK = { error: 3, warning: 2, success: 1, info: 0 };
@@ -20,6 +22,9 @@ const short = (text) => (text.length > 30 ? `${text.slice(0, 29)}…` : text);
  * @param {{ result: object }} props the output of `analyseEmailDns`
  */
 export default function MailFlow({ result }) {
+  const compact = useCompactDiagram();
+  const [selected, select] = useState('mx');
+  const focus = compact ? selected : '';
   const node = (id) => {
     const section = result.sections.find((item) => item.id === id);
     const worst = section.findings.reduce(
@@ -30,7 +35,14 @@ export default function MailFlow({ result }) {
     return `${key}["${esc(section.title)}<br/>${esc(short(worst.title))}"]:::${TONE[worst.severity]}`;
   };
 
-  const source = [
+  const alignment = focus === 'spf' || focus === 'dkim';
+  const source = focus ? [
+    'flowchart TD',
+    `  domain["${esc(result.domain)}"]:::accent`,
+    node(focus),
+    `  domain --- ${focus.replace(/-/g, '')}`,
+    ...(alignment ? [node('dmarc'), `  ${focus} -.->|"aligns for"| dmarc`] : []),
+  ].join('\n') : [
     'flowchart TD',
     `  domain["${esc(result.domain)}"]:::accent`,
     '  subgraph routing["Routing"]',
@@ -55,10 +67,22 @@ export default function MailFlow({ result }) {
   ].join('\n');
 
   return (
-    <FlowDiagram
-      source={source}
-      label={`Mail DNS checks for ${result.domain}`}
-      caption="DMARC passes when SPF or DKIM passes and aligns with the From domain."
-    />
+    <div className="grid min-w-0 grid-cols-1 gap-4">
+      {compact && (
+        <Field
+          label="Mail check to display"
+          value={focus}
+          onChange={select}
+          options={[['', 'All checks'], ...result.sections.map(({ id, title }) => [id, title])]}
+        />
+      )}
+      <FlowDiagram
+        source={source}
+        label={`Mail DNS checks for ${result.domain}`}
+        caption={!focus || alignment || focus === 'dmarc'
+          ? 'DMARC passes when SPF or DKIM passes and aligns with the From domain.'
+          : 'Each check shows its most severe finding. The full report follows below.'}
+      />
+    </div>
   );
 }

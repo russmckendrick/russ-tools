@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { CopyButton } from '@/components/ui/copy-button';
-import { Panel, Editor, Grid, Issue } from '@/components/ui/workbench';
+import { Panel, Editor, Grid, Issue, Field } from '@/components/ui/workbench';
 import { attempt } from '@/lib/toolFiles';
+import { useCompactDiagram } from '@/lib/useCompactDiagram';
 import yaml from 'js-yaml';
 import { FlowDiagram } from '@/components/ui/tree-diagram';
 const sample =
@@ -9,18 +10,24 @@ const sample =
 function list(o) {
   return Array.isArray(o) ? o : Object.keys(o ?? {});
 }
-function diagram(text) {
+function diagram(text, selected, compact) {
   const { services } = yaml.load(text, { schema: yaml.JSON_SCHEMA }) || {};
   if (!services || Array.isArray(services) || typeof services !== 'object' || !Object.keys(services).length)
     throw Error('Provide a services mapping.');
+  const names = Object.keys(services);
+  const focus = names.includes(selected) || selected === '' ? selected : compact && names.length > 1 ? names[0] : '';
   const lines = ['flowchart TD'],
     nodes = new Map(),
     rows = [];
-  function node(type, label) {
+  const drawn = new Set();
+  function node(type, label, visible) {
     const key = type + ' ' + label;
     if (!nodes.has(key)) {
       if (nodes.size > 120) throw Error('Choose a file with fewer than 120 nodes.');
       nodes.set(key, 'n' + nodes.size);
+    }
+    if (visible && !drawn.has(key)) {
+      drawn.add(key);
       lines.push(nodes.get(key) + '["' + key.replace(/[^\w :./$-]/g, '_') + '"]');
     }
     return nodes.get(key);
@@ -31,7 +38,8 @@ function diagram(text) {
         (s.network_mode != null && typeof s.network_mode !== 'string')) {
       throw Error('Check the service definition for ' + name + '.');
     }
-    const id = node('Service', name);
+    const visible = !focus || name === focus;
+    const id = node('Service', name, visible);
     const deps = list(s.depends_on),
       networks = s.network_mode ? [] : list(s.networks ?? ['default']);
     const volumes = (s.volumes ?? []).map((v) =>
@@ -46,8 +54,10 @@ function diagram(text) {
       ['Volume', volumes],
       ['Port', ports],
     ]) {
-      for (const value of values)
-        lines.push(id + (type === 'Service' ? ' --> ' : ' --- ') + node(type, value));
+      for (const value of values) {
+        const target = node(type, value, visible);
+        if (visible) lines.push(id + (type === 'Service' ? ' --> ' : ' --- ') + target);
+      }
     }
     rows.push([
       name,
@@ -58,11 +68,13 @@ function diagram(text) {
       volumes.join(', '),
     ]);
   }
-  return { rows, source: lines.join('\n') };
+  return { rows, names, focus, source: lines.join('\n') };
 }
 export default function Compose() {
   const [text, set] = useState(sample);
-  const { value, error } = attempt(() => diagram(text));
+  const compact = useCompactDiagram();
+  const [selected, select] = useState(null);
+  const { value, error } = attempt(() => diagram(text, selected, compact));
   return (
     <div className="grid grid-cols-1 gap-7">
       <Editor title="Compose YAML" value={text} example={sample} onChange={set} rows={10} />
@@ -71,16 +83,27 @@ export default function Compose() {
       ) : (
         <Panel
           title="Service map"
+          emphasis
           actions={
             <CopyButton size="default" value={value.source}>
               Copy Mermaid
             </CopyButton>
           }
         >
+          {value.names.length > 1 && (
+            <Field
+              label="Services to display"
+              options={[['', 'All services'], ...value.names.map((name) => [name, name])]}
+              value={value.focus}
+              onChange={select}
+            />
+          )}
           <FlowDiagram
             source={value.source}
             label="Compose service relationships"
-            caption="Arrows show dependencies. Lines join services to their ports, networks and storage."
+            caption={value.focus
+              ? `Direct connections for ${value.focus}. Arrows point to dependencies. The export includes this view only.`
+              : 'Arrows point to dependencies. Lines join services to their ports, networks and storage.'}
           />
           <Grid
             headers={['Service', 'Image', 'Depends on', 'Ports', 'Networks', 'Volumes']}

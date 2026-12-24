@@ -226,7 +226,7 @@ const DiffTool = () => {
                 setRight(SAMPLE.right);
               }}
             >
-              Load the sample
+              Load example
             </Button>
             <Button
               type="button"

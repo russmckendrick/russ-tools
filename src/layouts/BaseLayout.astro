@@ -6,6 +6,8 @@
  * inside it and declare what they need in their manifest. That is what keeps
  * the "tool #16 is one new folder" property true.
  */
+import design from '../../DESIGN.md?raw';
+import { editorPalettes } from '../../scripts/editor-palettes.mjs';
 import '../styles/globals.css';
 import '../styles/shell.css';
 import '@fontsource-variable/ibm-plex-sans';
@@ -90,30 +92,20 @@ const schemaNodes = schema ? (Array.isArray(schema) ? schema : [schema]) : [];
       <script type="application/ld+json" set:html={JSON.stringify(node)} />
     ))}
 
-    <!--
-      Theme before first paint. This runs synchronously in the head, so the
-      correct ground is painted rather than flashing the default and
-      correcting. `vite-ui-theme` is the key the React app already writes, so
-      a visitor's existing choice carries straight over to the new shell.
-      Dark is the default; only an explicit light choice, or a system
-      preference with no stored choice, moves off it.
-    -->
-    <script is:inline>
-      (() => {
-        try {
-          const stored = localStorage.getItem('vite-ui-theme') || 'system';
-          const light =
-            stored === 'light' ||
-            (stored === 'system' && window.matchMedia('(prefers-color-scheme: light)').matches);
-          document.documentElement.classList.add(light ? 'light' : 'dark');
-          // The toggle's icon is chosen from this in CSS, so it is correct on
-          // the first frame rather than after hydration.
-          document.documentElement.dataset.themePref = stored;
-        } catch {
-          document.documentElement.classList.add('dark');
-          document.documentElement.dataset.themePref = 'dark';
-        }
-      })();
+    <script define:vars={{ paletteIds: editorPalettes(design).map(({ id }) => id) }}>
+      const root = document.documentElement;
+      let mode = 'system';
+      let palette = 'field-guide';
+      try {
+        const savedMode = localStorage.getItem('vite-ui-theme');
+        const savedPalette = localStorage.getItem('rt:shell:palette');
+        if (['light', 'dark'].includes(savedMode)) mode = savedMode;
+        if (paletteIds.includes(savedPalette)) palette = savedPalette;
+      } catch {}
+      const light = mode === 'light' || (mode === 'system' && matchMedia('(prefers-color-scheme: light)').matches);
+      root.classList.add(light ? 'light' : 'dark');
+      root.dataset.themePref = mode;
+      root.dataset.palette = palette;
     </script>
   </head>
 

@@ -116,6 +116,7 @@ Stored values are tool IDs. Help does not count as a visit.
 | --- | --- |
 | `rt:shell:pinned` | Explicit bookmarks in pin order |
 | `rt:shell:recent` | Newest visits first, deduplicated. Store up to twelve, display up to six after removing pins and unknown IDs. |
+| `rt:shell:palette` | Field Guide or an editor palette. The header picker applies changes immediately and synchronises tabs. |
 | `vite-ui-theme` | System, light or dark. Apply before paint and follow OS changes in system mode. |
 
 The first paint uses a template of links. `stripBootSource` serialises `paintStrip`,
@@ -139,7 +140,7 @@ generator both use the ID for the file stem.
 | `pins.svg`, `matches.svg` | 200 × 136 | Saved data and 404 respectively |
 | `octopus.svg`, `wordmark.svg` | 122 × 101 and 348 × 52 | Masthead, footer and social cards. The octopus also supplies the browser icons. |
 
-Keep orange on the subject. For tool drawings, centre the subject within
+Use `var(--print)` for the accent on the subject. For tool drawings, centre the subject within
 roughly 92% of the width and 88% of the height, preserving its proportions.
 Leave out the background disc, scattered marks and dotted ground. The home
 and chapter scenes keep their small marks and ground texture.
@@ -178,6 +179,21 @@ semantic colours as the surrounding tool. This lets a theme change repaint a
 result in place. Use `surface` on the canvas and behind edge labels, `surface-raised`
 on nodes and `primary-text` for lines and arrowheads. A pale dot grid sits on the
 scrollable area. The caption wraps below it and stays still as the graph pans.
+
+Use [PathDiagram](../src/components/ui/path-diagram.jsx) for independent
+paths and [BranchDiagram](../src/components/ui/branch-diagram.jsx) for a
+tree whose branches readers can inspect individually. At 740px and below,
+the path selector shows one vertical route. The tree selector includes
+**All branches**. Keep interactive trees such as the subnet editor intact.
+[ComparisonBars](../src/components/ui/comparison-bars.jsx) compares values
+on a shared scale using the same Pele renderer as the CIDR charts.
+
+For wide drawings, FlowDiagram centres the first node of a top-down graph
+and adds scroll buttons below the canvas. The caption and buttons stay in
+place as the drawing moves. In browser tests, use `.rt-diagram-scroll > svg`
+to target the drawing because the controls also contain SVG icons. The
+Azure region map uses the same dotted canvas and caption with its own
+geographic pan and zoom controls.
 
 | Check | Expected result |
 | --- | --- |
@@ -243,13 +259,13 @@ the drawing geometry. [Astro](../src/pages/art/still/[name].svg.js) generates
 The inline mascot uses the page's reduced-motion media query directly.
 The icon generator requests its still paths from `markDrawing`.
 
-[Illustration.astro](../src/shell/Illustration.astro) uses a picture source to
-select the static file when the visitor prefers reduced motion. This also
-works when the browser fails to pass that preference through to an embedded
-SVG. [The catalogue](../src/shell/catalogue.js) updates both URLs on chapter
-changes. The picture uses `display: contents` to preserve existing layout.
-Hide the source element explicitly so it cannot occupy a grid cell beside
-the heading.
+[Illustration.astro](../src/shell/Illustration.astro) defines each drawing
+once per page. The index reuses the same SVG symbols for the hero, chapters,
+cards, pinned and recent tools. `drawingSymbol` scopes local IDs, pattern
+references and animations. Keep the palette in the first style block of each
+source file. The page supplies ink, paper and the active accent through
+`currentColor`, `--paper`, `--print` and the older `--orange` alias. The
+motion block uses the page’s reduced-motion preference directly.
 
 The [social card generator](../scripts/generate-og.mjs) and
 [icon generator](../scripts/generate-icons.mjs) use the same `stillArt` helper.
@@ -295,14 +311,32 @@ recommends saving a share link before changing a planned network. A page load
 with `?config` restores its saved plan. Ignore the empty selection event Radix
 can send during that restoration.
 
+## Help pages
+
+Edit the block between `<!-- help:start -->` and `<!-- help:end -->` in
+`docs/tools/<id>/README.md`. Both the prerendered article and the discovery
+text use that block. Keep second-level headings plain and unique so each
+contents link lands on the right section.
+
+Start with numbered steps under **Quick start**. For a diagram, map or chart,
+put **Visual guide** next. Explain how to read one path or comparison, where
+the full values live and what changes on a phone. Follow with **Try an example**
+and any tool-specific reference sections. Finish with privacy and
+**Troubleshooting**. Mention saved values, shared URLs and external requests
+where they apply.
+
+The contents open beside the article on wide screens. Below 960px they start
+collapsed with a direct link to the visual guide when present. Check both the
+expanded list and the shortcut when changing navigation.
+
 ## Generated files
 
 | Change | Run | Inspect |
 | --- | --- | --- |
-| YAML colour, type, radius or spacing | `pnpm generate:tokens` | `src/styles/tokens.generated.css`, both themes and contrast tests |
+| YAML colour, type, radius, spacing or editor palette table | `pnpm generate:tokens` | `src/styles/tokens.generated.css`, all palettes and contrast tests |
 | Mascot or icon colours | `pnpm generate:icons` | `public/assets/logo.svg`, `favicon.ico`, Apple and Android PNGs |
 | Title, description, illustration, identity or card palette | `pnpm generate:og` | `public/og/default.png` and affected tool cards |
-| Tool catalogue or descriptions | `pnpm generate:docs` | Generated tables in both READMEs |
+| Tool catalogue, summaries, mascot, wordmark or default colours | `pnpm generate:docs` | Both README catalogues and `docs/assets/russ-tools.svg` |
 
 Regenerate tokens before dependent images. The icon generator extracts the artwork
 following the style block and gives it fixed light colours. The SVG favicon and
@@ -336,7 +370,7 @@ after the test server stops.
   privacy, bookmarks, reduced motion, the prefix controls and long Help strings.
 - [Deep links](../e2e/deeplinks.spec.js) cover the dispatcher, redirects, saved
   state and island behaviour. [Help checks](../e2e/help.spec.js) cover documentation
-  links and action placement.
+  links, section anchors, mobile navigation, page width and action placement.
 
 For a visual pass check 320px, 390px, tablet widths on both sides of 740px and
 900px, and a wide desktop. Tab through the shell, open and dismiss the menu, use a

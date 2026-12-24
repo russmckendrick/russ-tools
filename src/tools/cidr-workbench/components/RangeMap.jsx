@@ -53,9 +53,11 @@ export default function RangeMap({ lanes }) {
 
         const lines = ['gantt', '  dateFormat x', '  axisFormat %Q'];
         let id = 0;
+        let omitted = 0;
         for (const lane of lanes) {
           const ranges = lane.ranges.filter((range) => range.family === family);
           if (ranges.length === 0) continue;
+          omitted += Math.max(0, ranges.length - MAX_BARS);
           lines.push(`  section ${text(lane.label)}`);
           for (const range of ranges.slice(0, MAX_BARS)) {
             // A result range may be a slice of an input and still carry the
@@ -78,7 +80,7 @@ export default function RangeMap({ lanes }) {
             key={family}
             source={lines.join('\n')}
             label={`IPv${family} ranges on one address line`}
-            caption={`${formatAddress(min, family)} to ${formatAddress(max, family)}`}
+            caption={`IPv${family} · ${formatAddress(min, family)} to ${formatAddress(max, family)}${omitted ? ' · ' + omitted + ' additional ranges omitted' : ''}`}
           />
         );
       })}

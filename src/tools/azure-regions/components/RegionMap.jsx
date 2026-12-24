@@ -1,7 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Maximize2, Minus, Plus } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent } from '@/components/ui/card';
 import { cn } from '@/lib/utils';
 import {
   MAP_ASPECT,
@@ -57,7 +56,7 @@ function Marker({ place, unit, state, onSelect, onHover }) {
         r={4.5 * unit}
         vectorEffect="non-scaling-stroke"
         strokeWidth={1.5}
-        className={cn('stroke-primary', region.zones ? 'fill-primary' : 'fill-surface-raised')}
+        className={cn('stroke-primary-text', region.zones ? 'fill-primary' : 'fill-surface-raised')}
       />
     </g>
   );
@@ -184,46 +183,46 @@ export function RegionMap({ regions, matches, selectedName, onSelect }) {
   const status = hover ?? selected;
 
   return (
-    <Card>
-      <CardContent className="space-y-3 pt-4">
-        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
-          <p className="min-h-5 min-w-0 flex-1 basis-56 text-body-sm text-on-surface-muted">
-            {status
-              ? `${status.region.displayName} · ${status.region.name} · ${status.region.location ?? status.region.geography} · ${zoneLabel(status.region).toLowerCase()}`
-              : 'Select a marker for a region’s pair and codes. Drag to move the map; filtering the list zooms it.'}
-          </p>
-          <div className="flex gap-1">
-            <Button
-              variant="outline"
-              size="icon"
-              aria-label="Zoom out"
-              disabled={!zoomed}
-              onClick={() => setView((current) => zoomBy(clampView(current, aspect), 1 / 1.6, aspect))}
-            >
-              <Minus aria-hidden="true" />
-            </Button>
-            <Button
-              variant="outline"
-              size="icon"
-              aria-label="Zoom in"
-              disabled={view.k >= MAX_ZOOM}
-              onClick={() => setView((current) => zoomBy(clampView(current, aspect), 1.6, aspect))}
-            >
-              <Plus aria-hidden="true" />
-            </Button>
-            <Button
-              variant="outline"
-              size="icon"
-              aria-label="Reset the map"
-              disabled={!zoomed && Math.abs(view.cx - WORLD.cx) < 1}
-              onClick={() => setView(WORLD)}
-            >
-              <Maximize2 aria-hidden="true" />
-            </Button>
-          </div>
+    <div className="space-y-3">
+      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+        <p className="min-h-5 min-w-0 flex-1 basis-56 text-body-sm text-on-surface-muted">
+          {status
+            ? `${status.region.displayName} · ${status.region.name} · ${status.region.location ?? status.region.geography} · ${zoneLabel(status.region).toLowerCase()}`
+            : 'Select a marker for a region’s pair and codes. Drag to pan or filter the list to zoom.'}
+        </p>
+        <div className="flex gap-1">
+          <Button
+            variant="outline"
+            size="icon"
+            aria-label="Zoom out"
+            disabled={!zoomed}
+            onClick={() => setView((current) => zoomBy(clampView(current, aspect), 1 / 1.6, aspect))}
+          >
+            <Minus aria-hidden="true" />
+          </Button>
+          <Button
+            variant="outline"
+            size="icon"
+            aria-label="Zoom in"
+            disabled={view.k >= MAX_ZOOM}
+            onClick={() => setView((current) => zoomBy(clampView(current, aspect), 1.6, aspect))}
+          >
+            <Plus aria-hidden="true" />
+          </Button>
+          <Button
+            variant="outline"
+            size="icon"
+            aria-label="Reset the map"
+            disabled={!zoomed && Math.abs(view.cx - WORLD.cx) < 1}
+            onClick={() => setView(WORLD)}
+          >
+            <Maximize2 aria-hidden="true" />
+          </Button>
         </div>
+      </div>
 
-        <div className="h-64 overflow-hidden rounded-md border border-outline bg-surface-inset sm:aspect-[1000/435] sm:h-auto">
+      <figure className="rt-diagram" aria-label="Azure region locations">
+        <div className="rt-diagram-canvas h-64 overflow-hidden sm:aspect-[1000/435] sm:h-auto">
           <svg
             ref={svgRef}
             viewBox={viewBox(view, aspect)}
@@ -254,7 +253,7 @@ export function RegionMap({ regions, matches, selectedName, onSelect }) {
                 vectorEffect="non-scaling-stroke"
                 strokeWidth={1.5}
                 strokeDasharray="4 3"
-                className="stroke-on-surface-muted"
+                className="stroke-primary-text"
               />
             )}
             {places
@@ -293,43 +292,44 @@ export function RegionMap({ regions, matches, selectedName, onSelect }) {
             )}
           </svg>
         </div>
-
-        <ul className="flex flex-wrap gap-x-4 gap-y-1 text-body-sm text-on-surface-muted" aria-label="Map key">
-          <li className="flex items-center gap-1.5">
-            <span className="size-2.5 rounded-full border border-primary bg-primary" aria-hidden="true" />
-            Availability zones
-          </li>
-          <li className="flex items-center gap-1.5">
-            <span className="size-2.5 rounded-full border border-primary bg-surface-raised" aria-hidden="true" />
-            No zones
-          </li>
-          {selected && pair && (
+        <figcaption className="rt-diagram-caption">
+          <ul className="flex flex-wrap gap-x-4 gap-y-1" aria-label="Map key">
             <li className="flex items-center gap-1.5">
-              <span className="w-4 border-t border-dashed border-on-surface-muted" aria-hidden="true" />
-              Paired with
+              <span className="size-2.5 rounded-full border border-primary-text bg-primary" aria-hidden="true" />
+              Availability zones
             </li>
-          )}
-        </ul>
+            <li className="flex items-center gap-1.5">
+              <span className="size-2.5 rounded-full border border-primary-text bg-surface-raised" aria-hidden="true" />
+              No zones
+            </li>
+            {selected && pair && (
+              <li className="flex items-center gap-1.5">
+                <span className="w-4 border-t border-dashed border-primary-text" aria-hidden="true" />
+                Paired with {pair.region.displayName}
+              </li>
+            )}
+          </ul>
+        </figcaption>
+      </figure>
 
-        {unplaced.length > 0 && (
-          <p className="text-body-sm text-on-surface-muted">
-            Not drawn, because Microsoft’s globe data gives no position for them:{' '}
-            {unplaced.map((region, index) => (
-              <React.Fragment key={region.name}>
-                {index > 0 && ', '}
-                <button
-                  type="button"
-                  className="text-primary-text underline-offset-2 hover:underline"
-                  onClick={() => onSelect(region.name)}
-                >
-                  {region.displayName}
-                </button>
-              </React.Fragment>
-            ))}
-            .
-          </p>
-        )}
-      </CardContent>
-    </Card>
+      {unplaced.length > 0 && (
+        <p className="text-body-sm text-on-surface-muted">
+          Not drawn, because Microsoft’s globe data gives no position for them:{' '}
+          {unplaced.map((region, index) => (
+            <React.Fragment key={region.name}>
+              {index > 0 && ', '}
+              <button
+                type="button"
+                className="text-primary-text underline-offset-2 hover:underline"
+                onClick={() => onSelect(region.name)}
+              >
+                {region.displayName}
+              </button>
+            </React.Fragment>
+          ))}
+          .
+        </p>
+      )}
+    </div>
   );
 }

@@ -12,6 +12,16 @@ Two Azure references in one place: the region list, with pairs and availability 
 
 A link such as `/azure-regions/uksouth` or `/azure-regions/Standard_D4s_v5` opens straight on that region or size.
 
+## Visual guide
+
+A filled marker means the region has availability zones. A hollow marker means it does not. Select a region and look for a dashed line to its paired region.
+
+Use the list to find regions without map coordinates. See [The map](#the-map) for zoom and navigation controls.
+
+## Try an example
+
+Search for `germany`. Watch the map frame the filtered regions, then select a marker and compare its name with the region list.
+
 ## Regions
 
 - Search matches the programmatic name, the display name, the geography, the area and the physical location.
@@ -22,8 +32,6 @@ A link such as `/azure-regions/uksouth` or `/azure-regions/Standard_D4s_v5` open
 - **Restricted access** marks regions Microsoft reserves for specific scenarios, such as disaster recovery within a geography.
 
 ## The map
-
-The map draws every region Microsoft publishes a position for. A filled marker has availability zones; a hollow one does not.
 
 - Select a marker to open that region. Its paired region gets a dashed ring and a line between the two.
 - Filtering the list zooms the map to what is left, so choosing an area or typing `germany` frames it.
@@ -68,6 +76,10 @@ A handful of rows carry typing mistakes from the source articles (a missing fami
 ## Privacy and saved data
 
 Searches stay in the browser. The tool does not use localStorage and makes no network lookups.
+
+## Troubleshooting
+
+If a region disappears, clear the filters and reset the map. Check the list for regions without a published position.
 
 <!-- help:end -->
 

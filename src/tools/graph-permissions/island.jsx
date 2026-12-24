@@ -1,3 +1,4 @@
+import PermissionMap from './PermissionMap';
 import { useState } from 'react';
 import { Field, Panel, Controls, Grid, Note } from '@/components/ui/workbench';
 import data from '@/data/graph-operations.json';
@@ -51,9 +52,9 @@ export default function GraphPermissions() {
       {current && (
         <Panel title={current} emphasis>
           <Note>
-            Least privilege markers come from the published mapping. Check additional requirements and tenant
-            consent policy before requesting access.
+            Least privilege markers come from the published mapping. Check tenant consent policy before requesting access.
           </Note>
+          <PermissionMap operation={current} rows={rows} labels={labels} />
           <Grid
             headers={['Permission', 'Type', 'Admin consent', 'Least privilege', 'Also requires']}
             rows={rows.map(([name, scheme, consent, least, extra]) => [

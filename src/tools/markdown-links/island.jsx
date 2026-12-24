@@ -8,13 +8,19 @@ export default function MarkdownLinks() {
   const { value, error } = attempt(() => inspectMarkdown(text));
   return (
     <div className="grid grid-cols-1 gap-7">
-      <Editor title="Markdown document" example={sample} value={text} onChange={set} />
+      <Editor
+        title="Markdown document"
+        example={sample}
+        value={text}
+        onChange={set}
+        placeholder="Paste Markdown to check links, images and heading anchors"
+      />
       {error ? (
         <Issue>{error}</Issue>
       ) : (
         text && (
           <Panel
-            title={value.issues.length ? value.issues.length + ' findings' : 'No local issues found'}
+            title={value.issues.length ? value.issues.length + (value.issues.length === 1 ? ' finding' : ' findings') : 'No local issues found'}
             emphasis
           >
             <Note>{value.links.length} links and images checked. External destinations are not fetched.</Note>

@@ -6,8 +6,6 @@ Build Kusto (KQL) queries for Azure Monitor Logs from ready-made scenarios with 
 
 ## Quick start
 
-The page opens on a working query (failed Entra ID sign-ins the first time, and wherever you left off after that).
-
 1. Select the **Scenario** field, or press `/`, and search: a service, a table name or a word such as "failed" or "WAF".
 2. Pick a **Time range** with the 1h, 24h, 7d and 30d buttons, or choose another under **Other**.
 3. Add filters with the column buttons under **Filters**. The query and the sentence above it change as you type.
@@ -15,9 +13,13 @@ The page opens on a working query (failed Entra ID sign-ins the first time, and 
 
 There is no Generate button and nothing is sent anywhere: the query is built in your browser and is never run.
 
+## Try an example
+
+Search for `failed` and choose a sign-in scenario. Switch from **1h** to **24h** and compare the time filter in the generated query. Your browser remembers where you left off.
+
 ## What it covers
 
-34 services and 181 scenarios:
+Choose a scenario by service or table.
 
 - **Azure Firewall** (Network): `AZFWNetworkRule`, `AZFWApplicationRule`, `AZFWDnsQuery`, `AZFWThreatIntel`, `AZFWIdpsSignature`, `AZFWNatRule`
 - **Application Gateway** (Network): `AGWAccessLogs`, `AGWFirewallLogs`, `AzureDiagnostics`
@@ -115,6 +117,10 @@ Filters marked **from the scenario** are what make the scenario what it is (for 
 - It does not run queries or connect to Azure.
 - It does not open the query in the portal. Microsoft publishes no link format for the Logs blade, and the ones the portal generates need your workspace's resource ID, so copy and paste is the reliable route.
 - It does not cover NSG flow logs in `AzureNetworkAnalytics_CL`, which is outside the table reference. VNet flow logs are covered.
+
+## Privacy and saved data
+
+The builder keeps your last configuration, saved queries and recent selections in this browser. Anyone with a share link can read the configuration it contains. Check filters for sensitive values before sharing.
 
 ## Troubleshooting
 

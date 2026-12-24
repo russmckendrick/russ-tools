@@ -6,7 +6,9 @@ Resize, compress and convert images between PNG, JPEG and WebP.
 
 ## Quick start
 
-Choose an image and set a maximum width. Adjust quality for lossy output and compare byte sizes.
+1. Choose a PNG, JPEG or WebP image.
+2. Set **Maximum width (px)** and **Output format**. Adjust **Quality (%)** for lossy formats.
+3. Compare the preview and **Size change** before choosing **Download**.
 
 ## Try an example
 
@@ -19,5 +21,9 @@ Re-encoding flattens animations and drops original metadata. JPEG uses a white b
 ## Privacy
 
 The tool processes your input in this tab. It does not upload your work or save it between visits.
+
+## Troubleshooting
+
+A positive size change means the output grew. Try a smaller width or reduce quality for a lossy format, then compare again.
 
 <!-- help:end -->

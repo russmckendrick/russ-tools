@@ -1,4 +1,5 @@
 ---
+import PalettePicker from './PalettePicker.astro';
 import AppearanceControls from './AppearanceControls.astro';
 import { TOOLS } from '../tools/registry.mjs';
 
@@ -80,6 +81,7 @@ const toolsCurrent = path === '/' ? 'page' : inTools ? 'true' : undefined;
 
     <AppearanceControls />
   </div>
+  <PalettePicker />
 </div>
 
 <script>
@@ -100,12 +102,8 @@ const toolsCurrent = path === '/' ? 'page' : inTools ? 'true' : undefined;
       menuToggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
     });
 
-    // On `document`, not on the menu. The old listener was scoped to the menu
-    // and so only fired when focus was already inside it — which it was, but
-    // only because opening the palette picker moved it there. With the picker
-    // gone, an open menu that nothing has focused swallowed Escape entirely.
     document.addEventListener('keydown', (event) => {
-      if (event.key !== 'Escape') return;
+      if (event.key !== 'Escape' || menuWrap.querySelector('dialog[open]')) return;
       if (menuToggle.getAttribute('aria-expanded') !== 'true') return;
       close(true);
     });

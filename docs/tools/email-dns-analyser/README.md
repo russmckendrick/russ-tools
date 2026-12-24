@@ -11,6 +11,16 @@ Check the DNS records that control mail delivery, authentication and transport p
 3. Select **Analyse mail DNS**.
 4. Review the evidence under Mail routing, SPF, DMARC, DKIM, MTA-STS and TLS reporting.
 
+## Visual guide
+
+Follow SPF and DKIM towards DMARC. Each check shows its highest-severity finding. Read the section below for other findings, including any limits on the check.
+
+On a phone, use **Mail check to display** to focus on one check or **All checks** to restore the overview.
+
+## Try an example
+
+Check `example.com` and compare the MX and SPF sections. One describes where mail arrives and the other describes which senders the domain authorises.
+
 ## Understanding findings
 
 - Errors identify invalid or conflicting policy, such as multiple SPF records or an include loop.

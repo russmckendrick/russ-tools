@@ -1,3 +1,4 @@
+import { ComparisonBars } from '@/components/ui/comparison-bars';
 import { useState } from 'react';
 import { StatStrip, Stat } from '@/components/ui/stat-strip';
 import { Field, Panel, Controls, Rows, Issue } from '@/components/ui/workbench';
@@ -14,7 +15,9 @@ export default function Bandwidth() {
     [daily, setDaily] = useState('1');
   const bytes = size * units[unit],
     bps = (speed * rates[rate] * eff) / 100,
-    secs = (bytes * 8) / bps;
+    secs = (bytes * 8) / bps,
+    deadline = target * 60,
+    difference = Math.abs(deadline - secs);
   return (
     <div className="grid grid-cols-1 gap-7">
       <Panel title="Transfer details">
@@ -30,7 +33,7 @@ export default function Bandwidth() {
           <Field label="Transfers per day" type="number" value={daily} onChange={setDaily} />
         </Controls>
       </Panel>
-      {[bytes, bps, +target, +daily, +eff, secs].every((v) => Number.isFinite(v) && v > 0) && eff <= 100 ? (
+      {[bytes, bps, deadline, +daily, +eff, secs].every((v) => Number.isFinite(v) && v > 0) && eff <= 100 ? (
         <Panel title="Transfer estimate" emphasis>
           <StatStrip compact>
             <Stat
@@ -54,6 +57,16 @@ export default function Bandwidth() {
             />
             <Stat label="30 days of transfers" value={format((bytes * daily * 30) / 1e9) + ' GB'} />
           </StatStrip>
+          <ComparisonBars
+            label="Estimated transfer time against target"
+            bars={[
+              { name: 'Estimate · ' + format(secs) + ' s', value: secs, accent: true },
+              { name: 'Target · ' + format(deadline) + ' s', value: deadline },
+            ]}
+            caption={difference < 0.001
+              ? 'The estimate matches the target within a millisecond.'
+              : format(difference) + (secs > deadline ? ' seconds over target.' : ' seconds to spare.')}
+          />
           <Rows
             items={[
               ['Decimal', format(bytes / 1e9) + ' GB'],

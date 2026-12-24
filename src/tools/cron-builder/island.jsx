@@ -426,9 +426,7 @@ const CronBuilderTool = () => {
               </CardContent>
             </Card>
 
-            <div className="max-sm:order-last">
-              <CronFlow fields={fields} />
-            </div>
+            {validation.valid && <CronFlow fields={fields} />}
 
             {/* Field Selectors */}
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">

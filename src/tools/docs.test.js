@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync, readdirSync } from 'node:fs';
-import { toolTable } from '../../scripts/generate-docs.mjs';
-import { extractHelpMarkdown } from '../lib/helpMarkdown.js';
+import { readmeMark, toolTable } from '../../scripts/generate-docs.mjs';
+import { extractHelpMarkdown, helpHeadings } from '../lib/helpMarkdown.js';
 
 /**
  * The tool inventory in the READMEs, pinned to the registry.
@@ -34,6 +34,13 @@ describe('generated tool tables', () => {
     });
   }
 
+  it('uses the production mascot and wordmark in both READMEs', () => {
+    expect(readFileSync('docs/assets/russ-tools.svg', 'utf8')).toBe(readmeMark());
+    for (const [file, prefix] of TARGETS) {
+      expect(readFileSync(file, 'utf8')).toContain(`src="${prefix}assets/russ-tools.svg"`);
+    }
+  });
+
   it('links each doc relative to the file it is written in', () => {
     // The two tables differ only by link prefix, and getting that wrong
     // yields links that 404 on GitHub while looking right in review.
@@ -53,6 +60,16 @@ describe('help blocks', () => {
   const docs = readdirSync('docs/tools', { withFileTypes: true })
     .filter((entry) => entry.isDirectory())
     .map((entry) => `docs/tools/${entry.name}/README.md`);
+
+  it.each(docs)('%s has a numbered start and a consistent section order', (file) => {
+    const help = extractHelpMarkdown(readFileSync(file, 'utf8'));
+    const ids = helpHeadings(help).map(({ id }) => id);
+    expect(help).toMatch(/^## Quick start\s+1\. /);
+    expect(new Set(ids).size).toBe(ids.length);
+    expect(ids[1] === 'visual-guide' ? ids[2] : ids[1]).toBe('try-an-example');
+    expect(ids.at(-2)).toContain('privacy');
+    expect(ids.at(-1)).toBe('troubleshooting');
+  });
 
   it.each(docs)('%s has no table the help page cannot draw', (file) => {
     const help = extractHelpMarkdown(readFileSync(file, 'utf8'));

@@ -6,7 +6,9 @@ Compare versions, explain ranges and calculate the next release.
 
 ## Quick start
 
-Enter two versions and a dependency range. Try a caret or tilde range to compare its boundaries.
+1. Enter the installed release in **Current version**.
+2. Enter another release in **Compare with** and check their order.
+3. Set **Dependency range** and check which versions satisfy it.
 
 ## Try an example
 
@@ -19,5 +21,9 @@ Uses npm range semantics. Prereleases have special matching rules and build meta
 ## Privacy
 
 The tool processes your input in this tab. It does not upload your work or save it between visits.
+
+## Troubleshooting
+
+If a version fails to parse, enter all three parts, such as `1.2.0`. Put operators such as `^` in **Dependency range**.
 
 <!-- help:end -->

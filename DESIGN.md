@@ -319,6 +319,32 @@ a future change to a badge from recolouring an action. Pair solid badges with
 `on-category-fill`. The Astro slot called `band` is a placement hook and inherits the
 page surface.
 
+## Editor palettes
+
+Field Guide remains the default. The optional editor palettes adapt familiar
+editor colours to the same roles in both modes. This table supplies the
+additional inputs to `pnpm generate:tokens`. Derive secondary ink, outlines
+and tints from each row. Use the active accent for the site mark, controls,
+category labels, illustrations and diagrams. Standalone SVGs retain their
+own light and dark colours for file previews.
+
+| Palette | Mode | Surface | Raised | Inset | Ink | Primary | Links | Success | Warning | Error | Info |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| GitHub | dark | #0d1117 | #161b22 | #21262d | #e6edf3 | #58a6ff | #79c0ff | #56d364 | #e3b341 | #ff8585 | #79c0ff |
+| GitHub | light | #ffffff | #f6f8fa | #eaeef2 | #1f2328 | #65acff | #0556b5 | #116329 | #794600 | #b62324 | #0556b5 |
+| Dracula | dark | #282a36 | #303241 | #393b4c | #f8f8f2 | #bd93f9 | #d2afff | #50fa7b | #f1fa8c | #ff939f | #8be9fd |
+| Dracula | light | #f8f6ff | #ffffff | #ece8f5 | #282a36 | #b48aee | #7134ab | #166336 | #804500 | #b01d52 | #155a86 |
+| Monokai | dark | #272822 | #30312a | #383932 | #f8f8f2 | #f977a9 | #ff92be | #a6e22e | #e6db74 | #ff8888 | #66d9ef |
+| Monokai | light | #faf9f4 | #fffffb | #efede5 | #272822 | #ff79a6 | #a40c52 | #396414 | #814708 | #ab2424 | #005d77 |
+| Nord | dark | #2e3440 | #363d4b | #3b4252 | #eceff4 | #88c0d0 | #98d9e8 | #b3d59a | #ebcb8b | #ffacae | #9cc9fc |
+| Nord | light | #eceff4 | #f8fafd | #e3e9f0 | #2e3440 | #88c0d0 | #205478 | #305f3c | #784410 | #9b2f42 | #234e88 |
+| Solarized | dark | #002b36 | #073642 | #103f49 | #fdf6e3 | #42c8bf | #58dfd4 | #b1cf42 | #f2bd48 | #ff9086 | #74bcff |
+| Solarized | light | #fdf6e3 | #fffbf0 | #eee8d5 | #073642 | #42c8bf | #00625e | #455e00 | #784600 | #a52725 | #095793 |
+| Tokyo Night | dark | #1a1b26 | #202333 | #292e42 | #c0caf5 | #7aa2f7 | #9dbbff | #9ece6a | #e0af68 | #f7768e | #7dcfff |
+| Tokyo Night | light | #e6e7ed | #f5f6fc | #dfe1ec | #252b48 | #87a7fc | #27479b | #345921 | #75420e | #a01d42 | #145586 |
+| Catppuccin | dark | #1e1e2e | #262639 | #313244 | #cdd6f4 | #cba6f7 | #cba6f7 | #a6e3a1 | #f9e2af | #f38ba8 | #89dceb |
+| Catppuccin | light | #eff1f5 | #ffffff | #e6e9ef | #34344b | #c29aff | #7022b8 | #27621e | #7b460e | #b10c40 | #134bc1 |
+
 ## Diagrams
 
 Graphs follow the selected page theme, including when a reader overrides the

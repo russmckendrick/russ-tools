@@ -13,6 +13,10 @@ Test a regular expression against sample text, with the matches highlighted wher
 5. Open **Replace**, type a replacement and copy the result.
 6. Use **Copy link** at the top of the page to share the pattern, flags, text and replacement.
 
+## Try an example
+
+Enter `([a-z]+)-([0-9]+)` and test it against `item-42`. The full match is `item-42` and the capture groups contain `item` and `42`.
+
 ## Which flavour this is
 
 The pattern runs on your browser's own `RegExp`, so the flavour is **ECMAScript (JavaScript)**, in whatever version your browser implements.

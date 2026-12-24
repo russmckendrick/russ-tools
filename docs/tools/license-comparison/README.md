@@ -6,7 +6,15 @@ Compare shared and exclusive service plans across Microsoft 365 SKUs.
 
 ## Quick start
 
-Find products by name, part number or GUID and add them to the comparison. Filter to differences to narrow the table.
+1. Search by product name, SKU or GUID.
+2. Choose a **Matching product** and select **Add product**. Repeat until you have two to six products.
+3. Compare the plans in the table or enable **Differences only** to hide plans common to all selections.
+
+## Visual guide
+
+Each bar counts distinct service plans for one product. Use the table to identify the plans behind the counts. Equal totals can represent different plans.
+
+**Differences only** removes plans shared by every selected product from both views. With three or more products, a plan shared by two can still appear. A product with no remaining plans has no bar.
 
 ## Try an example
 
@@ -21,5 +29,9 @@ See [Microsoft product and service plan identifiers](https://learn.microsoft.com
 ## Privacy
 
 The tool processes your input in this tab. It does not upload your work or save it between visits.
+
+## Troubleshooting
+
+If the chart empties, turn off **Differences only**. Products with identical plan sets have nothing left to compare under that filter.
 
 <!-- help:end -->

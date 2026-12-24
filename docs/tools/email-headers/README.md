@@ -6,7 +6,15 @@ Trace mail hops, delivery delays and reported SPF, DKIM and DMARC results.
 
 ## Quick start
 
-Paste the original message headers, including folded Received lines. Read from the earliest recorded hop.
+1. Paste **Raw email headers**, including the Received lines, or choose **Load example**.
+2. Follow the **Delivery journey** from the earliest recorded handoff.
+3. Compare the sender details with **Reported authentication**.
+
+## Visual guide
+
+Use **Delivery hops to display** to follow one or more handoffs. Each path comes from one `Received` header. Compare the receiving server on one path with the sending server on the next.
+
+Read the UTC times in order. The delay measures the gap between recorded receipts and can include time spent in a queue.
 
 ## Try an example
 
@@ -19,5 +27,9 @@ Reported authentication results and timestamps can be forged. Negative delays ma
 ## Privacy
 
 The tool processes your input in this tab. It does not upload your work or save it between visits.
+
+## Troubleshooting
+
+If there is no journey, open the original message source and include its Received lines before the first blank line. A forwarded message body may omit them.
 
 <!-- help:end -->

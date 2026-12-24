@@ -11,6 +11,16 @@ Compare a domain's DS and DNSKEY records and inspect the surrounding delegation.
 3. Review the chain findings, key tags and DS digests.
 4. Inspect the delegated name servers and their returned addresses.
 
+## Visual guide
+
+Follow the parent delegation to the zone and compare the DS records with the child keys. A digest match checks that link only. The server branches show up to six name servers.
+
+On a phone, use **Key or name server to display** to isolate one branch or **All branches** to return. Use the chain findings for the individual checks.
+
+## Try an example
+
+Check `example.com`. Compare the parent DS key tags with the child DNSKEY entries, then read the digest findings for each candidate.
+
 ## Chain results
 
 A matching DS/DNSKEY pair means the published child key reproduces a digest in the parent delegation. The Authenticated Data flag reports whether the recursive resolver validated the returned address answer.

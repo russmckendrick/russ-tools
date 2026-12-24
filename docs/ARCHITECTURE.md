@@ -10,10 +10,10 @@ the current shape came about.
 
 ## The short version
 
-The site is an [Astro](https://astro.build) 7 static build. Every page is prerendered to
-HTML at build time; each tool is a single React island mounted inside that HTML. There is
-no server at runtime: the output is a directory of files served by Cloudflare Pages, plus
-a `_redirects` file that handles deep links.
+[Astro](https://astro.build) prerenders the site. Cloudflare Pages serves
+the HTML, CSS, JavaScript and artwork. Each tool hydrates a React island.
+Pages Functions handle four lookup endpoints under `/api`, and the generated
+`_redirects` file maps deep links onto the corresponding static pages.
 
 - **JavaScript and JSX only.** This is deliberately not a TypeScript project. JSDoc plus
   editor inference is as far as the type layer goes.
@@ -116,7 +116,7 @@ produced by `ToolLayout`, not by the island.
    only knows this one tool's routes, so a cross-tool link would change the address bar and
    render nothing.
 
-The theme needs nothing from the island: it is a class and a `data-theme-pref` attribute
+The theme needs nothing from the island: it uses a mode class, `data-theme-pref` and `data-palette`
 on `<html>`, written by `BaseLayout`'s pre-paint script.
 
 ## The manifest is the contract
@@ -234,14 +234,14 @@ icon renderer (`tool-icon.jsx`) sharing `src/shell/icons.mjs` with the Astro
 ### `src/shell/`
 
 [Field Guide](FIELD_GUIDE.md) gives a detailed file map. `SiteMark` assembles
-the mascot and wordmark. `Illustration` loads standalone, theme-aware SVGs from
+the mascot and wordmark. `Illustration` renders theme-aware SVG symbols from
 `public/art/`. Tool illustrations use the manifest ID. `icons.mjs` separately
 holds the small UI glyphs.
 
 `catalogue.js` enhances the static list and supplies a resolver to the shared
 paste handler. It handles chapter fragments, history navigation and the shareable
 name filter. `yourToolsStrip.js` keeps bookmarks synchronised with tool headers.
-`appearance-controls.js` handles the theme cycle.
+`appearance-controls.js` handles the palette picker, colour mode and cross-tab updates.
 
 Shell CSS classes in `src/styles/shell.css` are all `rt-`-prefixed. An unprefixed class
 here collides with a Tailwind utility of the same name — `.grid` did exactly that, and the
@@ -280,17 +280,21 @@ text, 3:1 for large text, UI boundaries and the `on-surface-dim` metadata step).
 generator needs the network on first run, which is why its output is committed and CI
 never runs it.
 
-There are two themes. The six alternate palettes (Solarized, Catppuccin, Dracula, Nord,
-Tokyo Night, GitHub) were retired with the Signal redesign, along with the picker and the
-`russ-tools-palette` key; that key is left in `localStorage` but nothing reads it. The
-pre-paint script reads `vite-ui-theme` and stamps `class` and `data-theme-pref` on
-`<html>` before the first frame.
+Field Guide and the editor palettes in [DESIGN.md](../DESIGN.md#editor-palettes)
+each support light and dark mode. The pre-paint script reads `vite-ui-theme`
+and `rt:shell:palette`. Missing or invalid settings fall back to system mode
+and Field Guide. The old `russ-tools-palette` key remains untouched.
+
+`scripts/editor-palettes.mjs` reads the editor colour table and derives
+semantic tokens for both modes. The picker previews the same source colours.
+The contrast suite measures each mode of every palette, including graph labels,
+status colours, buttons and focus rings.
 
 Three colour roles exist because a single token could not do both jobs:
 
 | Pair | Why |
 |---|---|
-| `category-*` / `category-fill-*` | the text hue is deepened in light mode to clear 4.5:1 on paper; the fill is identical in both themes because the ink on it is always graphite |
+| `category-*` / `category-fill-*` | the text hue clears 4.5:1 on the page and the fill pairs with `on-category-fill` |
 | `primary` / `primary-text` | the orange action fill takes dark ink. The text colour deepens on paper and also supplies `--color-ring` |
 | `on-primary` / `on-status` | the accent takes graphite ink in both themes; the status hues are bright in dark and deep in light, so their ink flips |
 
@@ -403,6 +407,9 @@ non-browser client that forges those headers.
 DNS lookups use public DNS-over-HTTPS endpoints directly (`dns.google/resolve` and
 `1.1.1.1/dns-query`), with no worker in between.
 
+JWT decoding runs locally. Choosing **Fetch issuer keys** sends requests for
+public metadata and keys to the issuer and its key endpoint.
+
 The BGP & ASN Explorer calls the public RIPEstat Data API directly. Azure Service Tags
 ships a checked-in Microsoft snapshot and performs its searches and diffs locally.
 
@@ -436,7 +443,7 @@ from the registry, shows sizes, and `clearTool` removes the namespaced and legac
 generations together — per tool or all tools. Site preferences (theme, palette) and
 unrelated origin storage are outside that control.
 
-The shell owns two keys of its own, `rt:shell:pinned` and `rt:shell:recent`: arrays of
+The index stores two lists under `rt:shell:pinned` and `rt:shell:recent`: arrays of
 tool ids behind the index's "Your tools" strip. `src/shell/yourTools.js` is the whole of
 the logic and is unit-tested as a pure module. `ToolLayout.astro` records a visit;
 `YourTools.astro` inlines `paintStrip` from that same module as a script directly after

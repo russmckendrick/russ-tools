@@ -83,7 +83,7 @@ export default function SamlDecoder() {
             <div className="flex flex-wrap items-center gap-2">
               <Button variant="outline" size="sm" onClick={() => setText(sample())}>
                 <FlaskConical aria-hidden="true" />
-                Load sample
+                Load example
               </Button>
               <Button variant="outline" size="sm" onClick={() => setText('')} disabled={!text}>
                 <Trash2 aria-hidden="true" />

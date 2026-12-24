@@ -9,6 +9,10 @@
 3. Check each name as you type. Remove unwanted rows with the cross, or use **Clear all** to start a new selection.
 4. Copy an individual name or use **Copy all**, **CSV** or **Excel**. When any row has an error, only valid names are copied or exported.
 
+## Try an example
+
+Replace `shop` with `store` in the default example. Compare the separators in the resource group and storage account names. **Reset** restores the original workload.
+
 ## Naming pattern
 
 The default example makes `rg-shop-dev-uks-001` for a resource group and `stshopdevuks001` for a storage account. Both names use the same workload, environment, region and instance.
@@ -32,6 +36,10 @@ Validation checks the bundled patterns and lengths. It cannot establish availabi
 **Save** keeps the most recent ten sets in this browser. Open **Saved** to copy an original set, load its settings under the current rules or delete it. Older configurations can produce different names when abbreviations change.
 
 **Share** copies a link containing your settings, including any random values. Anyone with the link can read the settings. Keep confidential data out of shared names. Generation and exports run locally without an Azure lookup.
+
+## Troubleshooting
+
+If a separator disappears, compare the resource rules. Storage accounts allow only lowercase letters and digits. Shorten the workload if a generated name exceeds its limit.
 
 <!-- help:end -->
 

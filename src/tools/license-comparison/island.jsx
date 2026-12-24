@@ -1,3 +1,4 @@
+import { ComparisonBars } from '@/components/ui/comparison-bars';
 import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Field, Panel, Controls, Toggle, Grid, Note } from '@/components/ui/workbench';
@@ -19,6 +20,11 @@ export default function Comparison() {
   const next = matches.find((s) => s.guid === picked) ?? matches[0];
   const ids = [...new Set(selection.flatMap((s) => s.plans))];
   const common = ids.filter((id) => selection.every((s) => s.plans.includes(id)));
+  const bars = selection.map((sku, i) => {
+    const value = new Set(sku.plans).size - (diff ? common.length : 0);
+    const label = sku.partNumber.length > 20 ? 'Product ' + (i + 1) : sku.partNumber;
+    return { name: label + ' · ' + value, value, label };
+  });
   const rows = ids
     .filter((id) => !diff || !common.includes(id))
     .map((id) => [
@@ -52,9 +58,10 @@ export default function Comparison() {
           </Button>
         </Controls>
         <Note>Compare up to six products. Microsoft licensing reference · {data.generatedAt}</Note>
-        {selection.map((s) => (
+        {selection.map((s, i) => (
           <div className="flex items-center justify-between gap-2" key={s.guid}>
             <span>
+              {bars[i].label !== s.partNumber && bars[i].label + ' · '}
               {s.name} · {s.partNumber}
             </span>
             <Button
@@ -76,6 +83,18 @@ export default function Comparison() {
           <Note>
             {common.length} shared plans and {ids.length - common.length} differences.
           </Note>
+          <ComparisonBars
+            label="Service plan counts by product"
+            bars={bars}
+            caption={diff
+              ? 'Plans per product after removing those common to every selection.'
+              : 'Total listed plans per product, including shared plans.'}
+          />
+          {bars.some(({ value }) => !value) && (
+            <Note>
+              No plans in this view for {selection.filter((_, i) => !bars[i].value).map((sku) => sku.name).join(', ')}.
+            </Note>
+          )}
           <Grid headers={['Service plan', ...selection.map((s) => s.name)]} rows={rows} />
         </Panel>
       ) : (

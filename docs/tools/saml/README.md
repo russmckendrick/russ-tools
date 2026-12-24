@@ -7,9 +7,13 @@ Read a SAML 2.0 response, request or assertion copied out of a browser trace. It
 ## Quick start
 
 1. Copy the `SAMLResponse` or `SAMLRequest` value from your browser's network tab or a SAML tracer extension. The whole redirect URL or form body works too.
-2. Paste it into the box. **Load sample** fills in a synthetic response to try.
+2. Paste it into the box. **Load example** fills in a synthetic response to try.
 3. Read the summary: who issued it, who it is about, which service it is for, and how long it is valid.
 4. Check the findings beneath the summary, then the attribute table, the signatures and the re-indented XML.
+
+## Try an example
+
+Load the example and compare the issuer with the audience. The issuer identifies who issued the assertion and the audience identifies the intended recipient.
 
 ## What it accepts
 
@@ -49,6 +53,10 @@ Responses, authentication requests, logout requests and responses, and bare asse
 ## Privacy and saved data
 
 Nothing is uploaded and nothing is saved to localStorage. The message is decoded with the browser's own XML parser, which does not fetch external entities. The sample is synthetic: an all-zero tenant ID, an `example.com` user and placeholder signature values.
+
+## Troubleshooting
+
+If decoding fails, copy the complete SAML field value again. Check for truncation and for plus signs converted to spaces during copying.
 
 <!-- help:end -->
 

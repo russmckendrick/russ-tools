@@ -12,6 +12,10 @@ Create, import, edit, validate, preview, and export Markdown tables with spreads
 4. Open **Raw Markdown** to copy the generated table directly.
 5. Select **Export** to copy or download another supported format.
 
+## Try an example
+
+Enter `Name` and `Region` as column headings and add a row containing `demo` and `west`. Check the separator row in the Markdown output.
+
 ## Import and export
 
 - Paste Markdown, CSV, TSV, or JSON, with automatic delimiter detection available for delimited text.

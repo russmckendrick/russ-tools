@@ -6,7 +6,9 @@ Try a headline, description and local image in social link previews.
 
 ## Quick start
 
-Enter a domain, title and description and choose an image to check its crop.
+1. Enter the **Domain**, **Title** and **Description**.
+2. Choose a **Local image** with the composition you plan to publish.
+3. Check **Approximate previews** for cropped images and truncated text.
 
 ## Try an example
 
@@ -19,5 +21,9 @@ Previews approximate layouts. Real clients may crop and truncate text differentl
 ## Privacy
 
 The tool processes your input in this tab. It does not upload your work or save it between visits.
+
+## Troubleshooting
+
+If text or a face gets cropped, shorten the title or choose an image with the subject near the centre. Check each preview separately.
 
 <!-- help:end -->

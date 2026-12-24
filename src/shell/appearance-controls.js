@@ -1,57 +1,67 @@
-/**
- * The theme toggle. Was theme + palette; the six alternate palettes were
- * retired with the Signal redesign, so this is now only the mode cycle.
- *
- * `russ-tools-palette` is deliberately left in localStorage rather than
- * deleted. Nothing reads it any more, so a stored value degrades to the only
- * theme pair there is — and clearing a key we no longer own is not this
- * module's business.
- */
 function initAppearanceControls() {
   const modeButton = document.querySelector('[data-theme-toggle]');
-  if (!modeButton) return;
+  const trigger = document.querySelector('.rt-palette-trigger');
+  const dialog = document.querySelector('#rt-themes');
+  if (!modeButton || !dialog || !trigger) return;
 
   const root = document.documentElement;
   const modes = ['system', 'light', 'dark'];
-  const modeLabels = {
+  const labels = {
     system: 'Theme: follow system. Switch to light.',
     light: 'Theme: light. Switch to dark.',
     dark: 'Theme: dark. Follow the system instead.',
   };
   const media = window.matchMedia('(prefers-color-scheme: light)');
+  const colours = [...dialog.querySelectorAll('[name="palette"]')];
+  const keys = { mode: 'vite-ui-theme', palette: 'rt:shell:palette' };
+  let mode = root.dataset.themePref;
+  let palette = root.dataset.palette;
 
-  const readMode = () => {
-    try {
-      const stored = localStorage.getItem('vite-ui-theme');
-      return modes.includes(stored) ? stored : 'system';
-    } catch {
-      return 'system';
-    }
-  };
-
-  const applyMode = (mode) => {
+  function apply() {
     const light = mode === 'light' || (mode === 'system' && media.matches);
     root.classList.toggle('light', light);
     root.classList.toggle('dark', !light);
     root.dataset.themePref = mode;
-    modeButton.setAttribute('aria-label', modeLabels[mode]);
-    modeButton.setAttribute('title', modeLabels[mode]);
-  };
+    root.dataset.palette = palette;
+    modeButton.setAttribute('aria-label', labels[mode]);
+    modeButton.title = labels[mode];
+    for (const input of dialog.querySelectorAll('input')) {
+      input.checked = input.value === (input.name === 'mode' ? mode : palette);
+    }
+    const selected = colours.find((input) => input.checked);
+    trigger.title = 'Themes · ' + selected.parentElement.textContent.trim();
+    document.querySelector('meta[name="theme-color"]').content =
+      getComputedStyle(root).getPropertyValue('--color-surface').trim();
+  }
 
-  applyMode(readMode());
-
-  modeButton.addEventListener('click', () => {
-    const next = modes[(modes.indexOf(readMode()) + 1) % modes.length];
+  function choose(name, value) {
+    if (name === 'mode') mode = value;
+    else palette = value;
     try {
-      localStorage.setItem('vite-ui-theme', next);
+      localStorage.setItem(keys[name], value);
     } catch {}
-    applyMode(next);
-  });
+    apply();
+  }
 
-  media.addEventListener('change', () => applyMode(readMode()));
-  window.addEventListener('storage', (event) => {
-    if (event.key === 'vite-ui-theme') applyMode(readMode());
+  trigger.addEventListener('click', () => {
+    dialog.showModal();
+    dialog.querySelector('[name="palette"]:checked').focus({ preventScroll: true });
   });
+  dialog.addEventListener('click', (event) => {
+    if (event.target === dialog) dialog.close();
+  });
+  dialog.addEventListener('change', ({ target }) => choose(target.name, target.value));
+  modeButton.addEventListener('click', () => choose('mode', modes[(modes.indexOf(mode) + 1) % modes.length]));
+  media.addEventListener('change', apply);
+  window.addEventListener('storage', ({ key, newValue }) => {
+    if (key !== null && !Object.values(keys).includes(key)) return;
+    if (!key || key === keys.mode) mode = modes.includes(newValue) ? newValue : 'system';
+    if (!key || key === keys.palette) {
+      palette = colours.some((input) => input.value === newValue) ? newValue : 'field-guide';
+    }
+    apply();
+  });
+  apply();
 }
 
 initAppearanceControls();

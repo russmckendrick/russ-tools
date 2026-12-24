@@ -1,5 +1,5 @@
 import React from 'react';
-import { TreeDiagram } from '@/components/ui/tree-diagram';
+import { BranchDiagram } from '@/components/ui/branch-diagram';
 
 /** "powerPlatform" and "power-platform" both read as "Power platform". */
 const title = (key) => {
@@ -21,7 +21,9 @@ export default function PortalMap({ portalLinks, tenant }) {
   const total = sections.reduce((sum, [, section]) => sum + Object.keys(section).length, 0);
 
   return (
-    <TreeDiagram
+    <BranchDiagram
+      picker="Portal family to display"
+      caption={`${total} portal links across ${sections.length} families. Choose a category below to browse its links.`}
       label="Portal families available for this tenant"
       root={{
         id: 'tenant',

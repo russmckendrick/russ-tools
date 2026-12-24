@@ -12,6 +12,10 @@ Compute MD5 and SHA digests of text or a file in the browser, switch to HMAC wit
 4. To compute an HMAC, enter a key in **HMAC key**. Clear the key to go back to a plain hash.
 5. To verify a download or a signature, paste the digest you were given into **Compare against**.
 
+## Try an example
+
+Hash `abc` without a newline. The SHA-256 hex digest starts with `ba7816bf`. Add a space and watch the digest change.
+
 ## Algorithms and output
 
 - **SHA-256**, **SHA-384** and **SHA-512** are the SHA-2 family and are the ones to use for integrity checks and signatures.

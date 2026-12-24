@@ -1,5 +1,5 @@
 import React from 'react';
-import { TreeDiagram } from '@/components/ui/tree-diagram';
+import { BranchDiagram } from '@/components/ui/branch-diagram';
 
 /**
  * The tenant and what hangs off it: the domain that was looked up, the
@@ -33,13 +33,14 @@ export default function TenantMap({ data }) {
   }
 
   return (
-    <TreeDiagram
-      className="mb-4"
+    <BranchDiagram
+      picker="Tenant detail to display"
+      caption="The full tenant ID and details for each branch appear below."
       label={`The Microsoft tenant behind ${data.domain ?? 'this domain'}`}
       root={{
         id: 'tenant',
         label: data.displayName || 'Tenant',
-        sub: data.tenantId,
+        sub: data.tenantId.length > 24 ? `${data.tenantId.slice(0, 8)}…${data.tenantId.slice(-8)}` : data.tenantId,
         tone: 'accent',
         children,
       }}

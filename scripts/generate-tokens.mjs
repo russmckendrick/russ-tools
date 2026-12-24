@@ -11,7 +11,8 @@
  * DESIGN.md, so a stale file fails the build rather than passing silently.
  */
 import { execFileSync } from 'node:child_process';
-import { writeFileSync } from 'node:fs';
+import { editorPalettes, paletteCss } from './editor-palettes.mjs';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
 const root = new URL('../', import.meta.url);
@@ -108,5 +109,6 @@ namespaced = namespaced.replace(
   }
 );
 
-writeFileSync(out, `${header}\n${namespaced}\n`);
+const palettes = editorPalettes(readFileSync(new URL('DESIGN.md', root), 'utf8'));
+writeFileSync(out, `${header}\n${namespaced}\n\n${paletteCss(palettes)}\n`);
 console.log(`wrote ${out.replace(fileURLToPath(root), '')} (${theme.split('\n').length} lines)`);

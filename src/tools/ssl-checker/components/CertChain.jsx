@@ -54,7 +54,9 @@ export default function CertChain({ certs }) {
   return (
     <TreeDiagram
       label="The certificate chain, from issuer down to the host certificate"
-      caption={`${path.length} certificate${path.length === 1 ? '' : 's'} in the chain.`}
+      caption={path.length === 1
+        ? 'One host certificate shown.'
+        : `${path.length} certificates linked by issuer name. The host certificate appears last.`}
       root={tree}
     />
   );

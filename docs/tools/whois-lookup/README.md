@@ -12,6 +12,10 @@ Look up public registration data for a domain or allocation and geolocation data
 4. Copy or export the raw result when you need it for a ticket or investigation.
 5. Repeat a recent query from history rather than entering it again.
 
+## Try an example
+
+Look up `example.com` and find the registrar and name servers. Compare the registration date with the most recent update where both are available.
+
 ## Understanding results
 
 - Domain results can include registrar, registration and expiry dates, status codes, nameservers, contacts, DNSSEC, and source attribution.

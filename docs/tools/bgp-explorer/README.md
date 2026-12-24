@@ -11,6 +11,16 @@ Inspect how an address, prefix or autonomous system is observed in the global ro
 3. Review origin ASNs, holder, observation times and RIS visibility.
 4. Inspect related or announced prefixes and the RPKI result when available.
 
+## Visual guide
+
+Follow an address to its covering prefix and origin AS, or start with an AS and inspect its announced prefixes. A count such as `+3 more` means some results are grouped. Check the list for the individual prefixes.
+
+On a phone, use **Originated prefix to display** or **Route branch to display**, depending on the lookup. **All branches** restores the overview.
+
+## Try an example
+
+Look up `1.1.1.1`. Compare the address with the covering prefix and follow the branch to the announcing network.
+
 ## Understanding results
 
 RIPE RIS visibility is the number of route-collector peers observing a route, not a universal reachability guarantee. Multi-origin prefixes can legitimately list more than one ASN.

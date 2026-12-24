@@ -11,8 +11,8 @@ export function inspectHeaders(text) {
     .map((value) => {
       const time = value.slice(value.lastIndexOf(';') + 1);
       return {
-        from: value.match(/\bfrom\s+(\S+)/i)?.[1] || 'Unknown',
-        by: value.match(/\bby\s+(\S+)/i)?.[1] || 'Unknown',
+        from: value.match(/\bfrom\s+([^\s;]+)/i)?.[1] || 'Unknown',
+        by: value.match(/\bby\s+([^\s;]+)/i)?.[1] || 'Unknown',
         at: Date.parse(time),
       };
     });

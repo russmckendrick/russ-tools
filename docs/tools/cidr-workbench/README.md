@@ -11,6 +11,16 @@ Perform batch set operations over IPv4 and IPv6 ranges without uploading a firew
 3. Add the second set when the selected operation needs one.
 4. Copy or export the minimal CIDR result.
 
+## Visual guide
+
+Read each address family separately. The outlines mark the input ranges and the orange bars show the result. Compare their edges on the same address scale to see which spans remain.
+
+Scroll sideways to inspect a wide plot. Use the endpoints and the full results list for precise boundaries and ranges omitted from the drawing.
+
+## Try an example
+
+Choose **Subtract**. Put `192.0.2.0/24` in the first set and `192.0.2.0/25` in the second. The remaining half is `192.0.2.128/25`.
+
 ## Accepted input
 
 IPv4 and IPv6 can be mixed. A bare address is treated as `/32` or `/128`; ranges use `start - end`; blank lines and lines beginning with `#` are ignored.

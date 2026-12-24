@@ -13,6 +13,16 @@ Build a five-field Unix cron expression visually or load an existing expression 
 5. Read **Next runs** under the expression to see the next five times it will fire.
 6. To inspect an existing value, open **Expression Validator** and type or paste it. It is checked as you type; **Load** copies it into the builder.
 
+## Visual guide
+
+Read the time fields as tests for a possible run. On a phone, the diagram skips plain `*` fields. A step such as `*/15` stays visible because it restricts the schedule.
+
+When both day fields are restricted, either can match. Compare the next runs with the day branches to see which dates qualify.
+
+## Try an example
+
+Set the minute field to every 15 minutes and leave the rest unrestricted. Check that the expression reads `*/15 * * * *` and the next runs fall on quarter hours.
+
 ## The five fields
 
 The expression order is `minute hour day-of-month month day-of-week`. An asterisk means every value, a comma separates choices, a hyphen defines a range, and a slash defines a step. For example, `*/15 9-17 * * 1-5` means every 15 minutes during hours 09 through 17 on weekdays.

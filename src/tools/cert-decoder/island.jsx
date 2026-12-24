@@ -124,7 +124,7 @@ export default function CertDecoder() {
             <div className="flex flex-wrap items-center gap-2">
               <Button variant="outline" size="sm" onClick={() => setText(SAMPLE)}>
                 <FlaskConical aria-hidden="true" />
-                Load sample
+                Load example
               </Button>
               <Button variant="outline" size="sm" onClick={open}>
                 <FileUp aria-hidden="true" />

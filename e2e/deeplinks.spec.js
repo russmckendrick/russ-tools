@@ -310,11 +310,8 @@ test.describe('home and shell pages', () => {
     await expect(
       page.getByRole('navigation', { name: 'Primary' }).getByRole('link', { name: 'Saved data' })
     ).toBeVisible();
-    // The palette picker is gone: Signal ships two themes, so the appearance
-    // controls collapsed from a group (picker + mode cycle) to the single
-    // theme cell, which is a sibling of the nav links rather than a wrapper.
     await expect(page.locator('[data-theme-toggle]')).toBeVisible();
-    await expect(page.locator('[data-palette-toggle]')).toHaveCount(0);
+    await expect(page.getByRole('button', { name: 'Themes', exact: true })).toBeVisible();
 
     await page.keyboard.press('Escape');
     await expect(menuToggle).toHaveAttribute('aria-expanded', 'false');
@@ -680,7 +677,7 @@ test.describe('param deep links — rewrite + island application', () => {
     await stubLookupApi(page);
     await expectRewrite(page, '/microsoft-portals/contoso.com', 'Microsoft Portals (GDAP)');
     await expect(
-      page.getByPlaceholder('Enter domain (e.g., contoso.com) or email address...')
+      page.getByLabel('Domain or email address', { exact: true })
     ).toHaveValue('contoso.com');
   });
 
@@ -721,7 +718,7 @@ test.describe('param deep links — rewrite + island application', () => {
     expect(response.status()).toBe(200);
     await expect(page.locator('h1')).toHaveText('Conditional Access Analyser');
 
-    await page.getByRole('button', { name: 'Load sample' }).click();
+    await page.getByRole('button', { name: 'Load example' }).click();
 
     // GUIDs resolved to names is the whole point of the who/what rows.
     await expect(page.getByText('the Global Administrator role', { exact: false })).toBeVisible();

@@ -604,7 +604,7 @@ const Base64Tool = () => {
                   : 'border-outline-strong hover:bg-surface-inset'
               }`}
             >
-              <input {...getInputProps()} />
+              <input {...getInputProps()} aria-label="Upload file" />
               {isDragActive ? (
                 isDragAccept ? (
                   <Upload className="mx-auto mb-3 h-7 w-7 text-success" />

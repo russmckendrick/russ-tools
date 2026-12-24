@@ -1,3 +1,4 @@
+import DeliveryMap from './DeliveryMap';
 import { useState } from 'react';
 import { Panel, Editor, Rows, Grid, Note } from '@/components/ui/workbench';
 import { inspectHeaders } from './lib/headers';
@@ -8,22 +9,24 @@ export default function EmailHeaders() {
   const { summary, hops, auth } = inspectHeaders(text);
   return (
     <div className="grid grid-cols-1 gap-7">
-      <Editor title="Raw email headers" value={text} onChange={set} example={example} />
+      <Editor
+        title="Raw email headers"
+        value={text}
+        onChange={set}
+        example={example}
+        placeholder="Paste the original message headers, including the Received lines"
+      />
+      {!text && (
+        <Panel title="Example delivery journey">
+          <DeliveryMap hops={inspectHeaders(example).hops} />
+        </Panel>
+      )}
       {text && (
         <>
           <Panel title="Delivery journey" emphasis>
             {hops.length ? (
               <>
-                <ol className="flex flex-wrap items-center gap-2">
-                  {[hops[0][1], ...hops.map((h) => h[2])].map((host, i) => (
-                    <li key={i} className="flex min-w-0 items-center gap-2">
-                      {i > 0 && <span className="text-primary-text">→</span>}
-                      <span className="rounded-md border border-outline-strong bg-surface-raised p-2 font-mono text-data-md">
-                        {host}
-                      </span>
-                    </li>
-                  ))}
-                </ol>
+                <DeliveryMap hops={hops} />
                 <Grid headers={['Hop', 'From', 'By', 'UTC', 'Delay']} rows={hops} />
               </>
             ) : (
