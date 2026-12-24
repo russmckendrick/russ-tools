@@ -155,6 +155,20 @@ A prior version of this file misdescribed the codebase. Corrected facts:
   README were regenerated from the code at cutover. Earlier warnings about them being
   Mantine-era no longer apply.
 
+## Before pushing
+
+Run `pnpm audit` against the full dependency tree before every push, including
+development dependencies. Resolve findings before pushing. Start with
+`pnpm audit --fix=update` for compatible updates. Review the lockfile and
+`pnpm-workspace.yaml`, especially overrides and release-age exceptions. Use
+`pnpm why <package>` to investigate anything left and prefer a compatible
+parent upgrade. Test any necessary override against the affected consumer.
+
+After a fix, run `pnpm install --frozen-lockfile`, `pnpm build`, `pnpm test`,
+`pnpm lint` and `pnpm audit` again. Include the reviewed fixes in the commits
+being pushed. If the audit cannot run or a finding remains, report the blocker
+before pushing. See [the development guide](docs/DEVELOPMENT.md#before-pushing).
+
 ## Package manager & commands
 
 **This project uses `pnpm`** (this machine blocks `npm`; `pnpm@11` + Node ≥20). The

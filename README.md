@@ -67,6 +67,7 @@ for optional credentials and fallback behaviour.
 ### Check a change
 
 ```sh
+pnpm audit
 pnpm build
 pnpm test
 pnpm lint
@@ -78,6 +79,9 @@ Build first so the tests can inspect the generated pages and redirects.
 Playwright starts a local Cloudflare Pages server. Use a free port to avoid
 testing an older build. The Chromium install is only needed for browser tests
 and image generation.
+
+Run the full audit again [before pushing](docs/DEVELOPMENT.md#before-pushing).
+Review and test dependency fixes before including them in a commit.
 
 ### Add a tool
 

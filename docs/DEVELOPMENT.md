@@ -175,6 +175,28 @@ pnpm test
 `shortDescription` or `seo.title`, and a route that is not on the frozen list —
 adding a new URL means adding it to that list deliberately.
 
+## Before pushing
+
+Run `pnpm audit` with development dependencies included. Build and test tools
+process project inputs too. A registry failure leaves the check incomplete.
+
+1. For each affected package, use `pnpm why <package>` to identify its consumers.
+2. Try `pnpm audit --fix=update` to update the lockfile within existing ranges.
+   Check `git diff -- package.json pnpm-lock.yaml pnpm-workspace.yaml`.
+   Remove unnecessary release-age exclusions and review any overrides.
+3. If a vulnerable version remains, check for a compatible parent upgrade.
+   Scope any required override to the affected dependency chain and exercise
+   that code path. The `css-select@6>domutils` override covers Astro’s SVG
+   optimiser. Revisit it when SVGO adopts a selector that accepts patched
+   `domutils` versions directly.
+4. Run `pnpm install --frozen-lockfile`, `pnpm build`, `pnpm test` and
+   `pnpm lint`. Run the browser suite for changes to the build or interface.
+5. Commit the reviewed changes and rerun `pnpm audit` before pushing.
+   Report any unresolved advisories or registry errors before proceeding.
+
+Keep fixes out of automatic Git hooks. A fix can change the working tree
+without changing the commit Git is about to send.
+
 ## Testing
 
 ### Vitest
