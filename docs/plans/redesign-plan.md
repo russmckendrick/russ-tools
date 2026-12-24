@@ -4290,3 +4290,12 @@ markers as `^1^` inside size names, which lost fifteen Dv2 and Ev3 sizes, and
 joins the feature lines into one. Mbdsv4 and Mbsv4 gained their feature lists,
 which the GitHub source had on one line.
 The retired NCv3 series left the dataset because Learn's TOC no longer lists it.
+
+### 2026-12-24 — Illustration backgrounds
+
+The homepage computer and chapter drawings keep their original framing,
+ground texture and small marks without the orange backdrop (A). The sun
+inside the Microsoft & Azure landscape stays. Tool illustrations use the
+closer framing (B), with the subject centred in the existing viewBox and
+the background marks and dotted ground removed. Regenerated the default
+and per-tool social cards. Checked both themes and the built illustration tests.

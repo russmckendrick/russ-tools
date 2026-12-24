@@ -139,6 +139,11 @@ generator both use the ID for the file stem.
 | `pins.svg`, `matches.svg` | 200 × 136 | Saved data and 404 respectively |
 | `octopus.svg`, `wordmark.svg` | 122 × 101 and 348 × 52 | Masthead, footer and social cards. The octopus also supplies the browser icons. |
 
+Keep orange on the subject. For tool drawings, centre the subject within
+roughly 92% of the width and 88% of the height, preserving its proportions.
+Leave out the background disc, scattered marks and dotted ground. The home
+and chapter scenes keep their small marks and ground texture.
+
 Use a transparent viewBox with a short title. Draw paths and simple geometry in
 place. Define the hatch and dot patterns inside the file and reference local IDs.
 Leave air around the contour. Test at 40px, 80px and full size. Use a silhouette
