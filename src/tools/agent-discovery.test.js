@@ -25,7 +25,7 @@ const headers = readFileSync('public/_headers', 'utf8');
 const apiCatalog = JSON.parse(readFileSync('public/.well-known/api-catalog', 'utf8'));
 const aiCatalog = JSON.parse(readFileSync('public/.well-known/ai-catalog.json', 'utf8'));
 const robots = readFileSync('public/robots.txt', 'utf8');
-const LOOKUPS = ['ssl', 'whois', 'tenant', 'headers'];
+const LOOKUPS = ['ssl', 'whois', 'tenant', 'headers', 'social'];
 
 describe('_headers', () => {
   it('advertises the api-catalog from the homepage', () => {

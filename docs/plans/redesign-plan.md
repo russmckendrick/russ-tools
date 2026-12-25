@@ -4381,3 +4381,18 @@ chapter order and links to each tool, Help page and Markdown guide. Reviewed
 local setup, lookup boundaries, sharing, saved data, artwork and testing.
 Corrected the Node recommendation against the installed Astro package and
 marked the retired TLD helper and old design proposal as historical.
+
+### 2026-12-25 — Open Graph Preview & Linter
+
+Kept the social-card route and local draft editor. Added a public URL lookup,
+copyable metadata, image and tag diagnostics, and six approximate link previews
+including Teams and Slack. The social and headers functions share DNS and
+redirect checks. Verified the live homepage lookup and phone and desktop layouts.
+
+Preview cards now sit in sample conversations and feed posts. Teams shows a
+compact thumbnail inside a message bubble and Slack uses a ruled attachment.
+The report distinguishes the service's 2 MiB download cap from site errors.
+
+Raised the service cap to 5 MiB per image. Compare the original bytes with
+LinkedIn’s 5 MB maximum and the archived X summary card guidance. Display
+unverified limits explicitly and keep Discord’s fetch budget separate.

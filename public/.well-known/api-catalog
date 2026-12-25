@@ -56,6 +56,16 @@
           "title": "HTTP Security Headers API (same-origin only: answers the russ.tools pages, refuses other callers)"
         }
       ]
+    },
+    {
+      "anchor": "https://russ.tools/api/social",
+      "service-doc": [
+        {
+          "href": "https://github.com/russmckendrick/russ-tools/blob/main/docs/cloudflare-workers/README.md#open-graph-preview--apisocial",
+          "type": "text/html",
+          "title": "Open Graph Preview API (same-origin only: answers the russ.tools pages, refuses other callers)"
+        }
+      ]
     }
   ]
 }

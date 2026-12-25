@@ -4,6 +4,7 @@ const lowerCased = (headers) =>
   Object.fromEntries(Object.entries(headers).map(([name, value]) => [name.toLowerCase(), value]));
 
 const ENDPOINTS = [
+  ['/api/social', 'url', 'URL parameter is required'],
   ['/api/whois', 'query', 'Query parameter is required'],
   ['/api/ssl', 'domain', 'Domain parameter is required'],
   ['/api/tenant', 'domain', 'Domain parameter is required'],

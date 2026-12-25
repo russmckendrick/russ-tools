@@ -2,7 +2,7 @@
 
 [Project overview](../../README.md) · [Documentation](../README.md) · [Local setup](../DEVELOPMENT.md#the-lookup-api-locally) · [Deployment](../DEPLOYMENT.md)
 
-Four Cloudflare Pages Functions serve five tools on the same origin as
+Five Cloudflare Pages Functions serve six tools on the same origin as
 russ.tools. DNS and routing tools contact their public providers directly.
 
 | Function | Tools |
@@ -10,6 +10,7 @@ russ.tools. DNS and routing tools contact their public providers directly.
 | `/api/ssl` | [SSL Certificate Checker](../tools/ssl-checker/) |
 | `/api/whois` | [WHOIS Lookup](../tools/whois-lookup/) |
 | `/api/tenant` | [Microsoft Tenant Lookup](../tools/tenant-lookup/) and [Microsoft Portals](../tools/microsoft-portals/) |
+| `/api/social` | [Open Graph Preview & Linter](../tools/social-card/) |
 | `/api/headers` | [HTTP Security Headers](../tools/http-headers/) |
 
 The functions deploy with the site and run locally under `pnpm dev:api`.
@@ -28,9 +29,10 @@ is a separate public Worker with its own deployment.
 | `functions/api/ssl.js` | `/api/ssl` — SSL Labs proxy with fallbacks |
 | `functions/api/whois.js` | `/api/whois` — RDAP for domains, ipinfo.io + ip-api.com for IPs |
 | `functions/api/tenant.js` | `/api/tenant` — Microsoft tenant discovery |
+| `functions/api/social.js` | `/api/social` — extracts public page metadata and preview images |
 | `functions/api/headers.js` | `/api/headers` — fetches a public URL and returns its response headers |
 | `functions-lib/http.js` | the shared guard (origin check, method check) and JSON helper |
-| `functions-lib/public-host.js` | what `/api/headers` is allowed to fetch: scheme, port, hostname and address rules |
+| `functions-lib/public-host.js` | what each URL lookup is allowed to fetch: scheme, port, hostname and address rules |
 | `src/test/functions/` | Vitest: the guard, and each handler held to the captured production responses |
 | `e2e/api.spec.js` | Playwright: routing, same-origin access and cross-origin refusal through the Pages runtime |
 | `.dev.vars.example` | names of the local secrets; copy to the gitignored `.dev.vars` |
@@ -39,8 +41,8 @@ is a separate public Worker with its own deployment.
 Pages turns every file under `functions/` into a route, which is why the shared module
 lives in `functions-lib/` instead: importing from outside `functions/` is the documented
 way to share code without creating a route. On build Pages generates a `_routes.json`
-whose `include` is exactly `/api/whois`, `/api/tenant`, `/api/ssl` and `/api/headers`, so
-**only those four paths invoke a Function** — every page and asset is still served as a free static
+whose `include` is exactly `/api/whois`, `/api/tenant`, `/api/ssl`, `/api/social` and `/api/headers`, so
+**only those five paths invoke a Function** — every page and asset is still served as a free static
 request, and the `_redirects` rewrites for the param deep links are unaffected (`_redirects`
 is not applied to requests a Function serves, and no rule in it matches `/api/*`).
 
@@ -57,6 +59,7 @@ them. `buildUrl` resolves a root-relative base against the page's origin.
 "ssl":    { "url": "/api/ssl",    "timeout": 15000, "retries": 2 },
 "whois":  { "url": "/api/whois",  "timeout": 10000, "retries": 2 },
 "tenant": { "url": "/api/tenant", "timeout": 10000, "retries": 2 },
+"social": { "url": "/api/social", "timeout": 12000, "retries": 0 },
 "headers": { "url": "/api/headers", "timeout": 12000, "retries": 1 }
 ```
 
@@ -399,6 +402,18 @@ contract change to make on purpose, not in passing.
 The worker source also carried two inert pieces — an empty `KNOWN_TENANTS` map and an
 unread `_ENHANCED_APIS` list with an Autodiscover SOAP request. Neither was ported.
 
+## Open Graph Preview — `/api/social`
+
+`GET /api/social?url=example.com` returns the final URL, ordered metadata pairs
+and images keyed by their original URLs. Each image contains a raster data URL
+or an error. A failed page lookup returns an error instead of the report.
+
+The page and up to two images share an eight-second deadline. The shared
+`functions-lib/public-fetch.js` applies the same public DNS and redirect
+checks as the headers tool to each fetch. The parser reads up to 256 KiB of
+UTF-8 HTML and keeps up to 100 head tags. Images are limited to 5 MiB each. Successful image records include the original byte count before base64 encoding.
+Responses use no-store. Include this route in the zone's lookup rate limit.
+
 ## HTTP Security Headers — `/api/headers`
 
 ```
@@ -537,7 +552,7 @@ preview deployment whose `/api/*` is that branch's code. Rollback is the Pages r
 ## Testing without deploying
 
 - **`pnpm test`** — `src/test/functions/guard.test.js` covers the access rules for all
-  four endpoints; `whois.test.js`, `tenant.test.js` and `ssl.test.js` mock the upstreams
+  five endpoints; `whois.test.js`, `tenant.test.js` and `ssl.test.js` mock the upstreams
   (IANA and the registries, ipinfo.io, ip-api.com, Microsoft, Cloudflare DoH, SSL Labs,
   HackerTarget) and hold the handlers to the responses captured from production.
   `headers.test.js` and `public-host.test.js` cover every refusal, a redirect to each kind

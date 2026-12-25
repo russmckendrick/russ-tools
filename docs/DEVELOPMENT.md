@@ -50,8 +50,8 @@ Every script below exists in `package.json`.
 
 ## The lookup API locally
 
-WHOIS, SSL, tenant and HTTP header lookups call the site's own API — `/api/whois`,
-`/api/ssl`, `/api/tenant`, `/api/headers`, which are Cloudflare Pages Functions in `functions/api/`. `astro dev` does
+WHOIS, SSL, tenant, Open Graph and HTTP header lookups call the site's own API — `/api/whois`,
+`/api/ssl`, `/api/tenant`, `/api/social`, `/api/headers`, which are Cloudflare Pages Functions in `functions/api/`. `astro dev` does
 not run Functions, so local development is two terminals:
 
 ```bash

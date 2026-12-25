@@ -59,8 +59,8 @@ pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-Open [localhost:4321](http://localhost:4321/). For WHOIS, SSL, tenant discovery
-and HTTP header checks, run `pnpm dev:api` in a second terminal. Astro proxies
+Open [localhost:4321](http://localhost:4321/). For WHOIS, SSL, tenant discovery,
+HTTP header checks and Open Graph previews, run `pnpm dev:api` in a second terminal. Astro proxies
 `/api` to Wrangler on port 8788. See [local API setup](docs/DEVELOPMENT.md#the-lookup-api-locally)
 for optional credentials and fallback behaviour.
 
@@ -188,8 +188,8 @@ Select a tool to open it on russ.tools. **Help** opens the guide on the site.
 | [Markdown Editor](https://russ.tools/markdown-editor) | Preview GitHub-flavoured Markdown and export clean HTML. | [Help](https://russ.tools/markdown-editor/help) · [Docs](docs/tools/markdown-editor/) |
 | [Markdown Link Checker](https://russ.tools/markdown-links) | Find broken anchors, duplicate headings and missing image descriptions. | [Help](https://russ.tools/markdown-links/help) · [Docs](docs/tools/markdown-links/) |
 | [Markdown Table Tool](https://russ.tools/markdown-table-tool) | Build, format and re-align Markdown tables from CSV or scratch. | [Help](https://russ.tools/markdown-table-tool/help) · [Docs](docs/tools/markdown-table-tool/) |
+| [Open Graph Preview & Linter](https://russ.tools/social-card) | Check Open Graph tags and preview a URL in Teams, Slack and other apps. | [Help](https://russ.tools/social-card/help) · [Docs](docs/tools/social-card/) |
 | [QR Code Generator](https://russ.tools/qr-code) | Make downloadable QR codes for text, URLs, Wi-Fi, contacts or email. | [Help](https://russ.tools/qr-code/help) · [Docs](docs/tools/qr-code/) |
-| [Social Card Preview](https://russ.tools/social-card) | Try a headline, description and local image in social link previews. | [Help](https://russ.tools/social-card/help) · [Docs](docs/tools/social-card/) |
 | [Text Toolbox](https://russ.tools/text-toolbox) | Clean up lines, replace text, change case and count words. | [Help](https://russ.tools/text-toolbox/help) · [Docs](docs/tools/text-toolbox/) |
 <!-- TOOLS:END -->
 

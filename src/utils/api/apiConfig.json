@@ -18,6 +18,12 @@
       "timeout": 10000,
       "retries": 2
     },
+    "social": {
+      "url": "/api/social",
+      "description": "Open Graph Preview API",
+      "timeout": 12000,
+      "retries": 0
+    },
     "headers": {
       "url": "/api/headers",
       "description": "HTTP Security Headers API",

@@ -8,7 +8,7 @@ Where the tools' network endpoints are declared, and how they are called.
 |---|---|
 | `src/utils/api/apiConfig.json` | Every endpoint a tool calls, with its timeout and retry count |
 | `src/core/api.js` | `apiFetch`, `apiJson`, `buildUrl`, `ApiError` — the one HTTP client |
-| `functions/api/*.js` | The site's own lookup API, which four of the endpoints point at |
+| `functions/api/*.js` | The site's own lookup API, which five of the endpoints point at |
 
 There is no wrapper beyond that: a tool imports the JSON, picks its endpoint and calls
 `apiFetch`. (`src/utils/apiUtils.js`, `getApiEndpoint` and `buildApiUrl`, which an earlier
@@ -22,6 +22,7 @@ version of this document described, were deleted at the cutover.)
     "tenant": { "url": "/api/tenant", "timeout": 10000, "retries": 2 },
     "ssl":    { "url": "/api/ssl",    "timeout": 15000, "retries": 2 },
     "whois":  { "url": "/api/whois",  "timeout": 10000, "retries": 2 },
+    "social": { "url": "/api/social", "timeout": 12000, "retries": 0 },
     "headers": { "url": "/api/headers", "timeout": 12000, "retries": 1 },
     "dns": {
       "google": "https://dns.google/resolve",
@@ -40,11 +41,12 @@ version of this document described, were deleted at the cutover.)
 | `tenant` | The site's own API, `/api/tenant` | `tenant-lookup`, `microsoft-portals` |
 | `ssl` | The site's own API, `/api/ssl` | `ssl-checker` |
 | `whois` | The site's own API, `/api/whois` | `whois-lookup` |
+| `social` | The site's own API, `/api/social` | `social-card` |
 | `headers` | The site's own API, `/api/headers` | `http-headers` |
 | `dns` | Public DNS-over-HTTPS resolvers, called directly from the browser | `src/core/dns.js` |
 | `external` | A base URL for building portal links; nothing is fetched from it | `microsoft-portals` |
 
-### The four `/api/*` endpoints are root-relative on purpose
+### The five `/api/*` endpoints are root-relative on purpose
 
 They are served by the same Cloudflare Pages project as the pages (Pages Functions in
 `functions/api/`), so a relative path is the whole address: production, `www`, every
@@ -57,7 +59,7 @@ model, the secrets and the response shapes are in
 `headers` has a 12-second timeout because the function itself gives up after eight, and one
 retry because a refused target is a 400, which is never retried anyway.
 
-`src/tools/agent-discovery.test.js` pins these four values to `/api/<name>`, to a function
+`src/tools/agent-discovery.test.js` pins these five values to `/api/<name>`, to a function
 file of the same name, and to the published API catalog.
 
 ## Calling an endpoint

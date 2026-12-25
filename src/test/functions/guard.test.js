@@ -2,6 +2,7 @@ import { describe, it, expect, afterEach, vi } from 'vitest';
 import { onRequest as whois } from '../../../functions/api/whois.js';
 import { onRequest as ssl } from '../../../functions/api/ssl.js';
 import { onRequest as tenant } from '../../../functions/api/tenant.js';
+import { onRequest as social } from '../../../functions/api/social.js';
 import { onRequest as headers } from '../../../functions/api/headers.js';
 import { guard, isLocalRuntime } from '../../../functions-lib/http.js';
 import { SITE, call, stubUpstream } from './harness.js';
@@ -9,6 +10,7 @@ import { SITE, call, stubUpstream } from './harness.js';
 afterEach(() => vi.unstubAllGlobals());
 
 const ENDPOINTS = [
+  ['social', social, '/api/social', '?url=example.com'],
   ['whois', whois, '/api/whois', '?query=example.com'],
   ['ssl', ssl, '/api/ssl', '?domain=example.com'],
   ['tenant', tenant, '/api/tenant', '?domain=example.com'],

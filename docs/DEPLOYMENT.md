@@ -1,13 +1,13 @@
 # Deployment
 
 The site is a static Astro build served by Cloudflare Pages. WHOIS, SSL analysis,
-Microsoft tenant discovery and HTTP header checks are four Pages Functions in `functions/api/`, served by the
+Microsoft tenant discovery, Open Graph previews and HTTP header checks are five Pages Functions in `functions/api/`, served by the
 same project at `/api/*` and deployed with it — see
 [`cloudflare-workers/README.md`](cloudflare-workers/README.md). DNS and routing lookups go
 straight from the browser to their named public providers.
 
 There is no server-side rendering and no adapter. A deploy is a directory of files plus
-those four functions, and the only runtime configuration is the functions' secrets.
+those five functions, and the only runtime configuration is the functions' secrets.
 
 ## Requirements
 

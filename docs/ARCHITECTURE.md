@@ -12,7 +12,7 @@ the current shape came about.
 
 [Astro](https://astro.build) prerenders the site. Cloudflare Pages serves
 the HTML, CSS, JavaScript and artwork. Each tool hydrates a React island.
-Pages Functions handle four lookup endpoints under `/api`, and the generated
+Pages Functions handle five lookup endpoints under `/api`, and the generated
 `_redirects` file maps deep links onto the corresponding static pages.
 
 - **JavaScript and JSX only.** This is deliberately not a TypeScript project. JSDoc plus
@@ -382,8 +382,8 @@ they must keep decoding forever.
 
 ## The Cloudflare boundary
 
-WHOIS, SSL analysis, Microsoft tenant discovery and HTTP header checks go through the
-site's own API: four Cloudflare Pages Functions served by the same Pages project, on the same origin as the
+WHOIS, SSL analysis, Microsoft tenant discovery, Open Graph previews and HTTP header checks go through the
+site's own API: five Cloudflare Pages Functions served by the same Pages project, on the same origin as the
 pages that call them. DNS and routing data use named public APIs directly from the browser.
 
 | Endpoint | Source | Used by |
@@ -391,6 +391,7 @@ pages that call them. DNS and routing data use named public APIs directly from t
 | `/api/whois` | `functions/api/whois.js` | whois-lookup |
 | `/api/ssl` | `functions/api/ssl.js` | ssl-checker |
 | `/api/tenant` | `functions/api/tenant.js` | tenant-lookup, microsoft-portals |
+| `/api/social` | `functions/api/social.js` | social-card |
 | `/api/headers` | `functions/api/headers.js` | http-headers |
 
 Paths, timeouts and retry counts are declared in `src/utils/api/apiConfig.json` and read by

@@ -60,6 +60,7 @@ assessment of a public host.
 | BGP & ASN Explorer | RIPEstat receives the address, prefix or ASN |
 | WHOIS or SSL assessment | The site’s `/api/whois` or `/api/ssl` function contacts the upstream providers |
 | Microsoft Tenant Lookup or tenant discovery in Microsoft Portals | The site’s `/api/tenant` function requests Microsoft and DNS metadata |
+| Open Graph Preview & Linter | The site’s `/api/social` function fetches the public page and social images |
 | HTTP Security Headers | The site’s `/api/headers` function resolves the public hostname and requests the URL |
 | JWT **Fetch issuer keys** | The browser requests the issuer’s public metadata and keys. The token stays in the browser. |
 
@@ -161,7 +162,7 @@ Tool names open the live pages. **Help** links to the rendered article and
 | [Markdown Editor](https://russ.tools/markdown-editor) | Preview GitHub-flavoured Markdown and export clean HTML. | [Help](https://russ.tools/markdown-editor/help) · [Docs](tools/markdown-editor/) |
 | [Markdown Link Checker](https://russ.tools/markdown-links) | Find broken anchors, duplicate headings and missing image descriptions. | [Help](https://russ.tools/markdown-links/help) · [Docs](tools/markdown-links/) |
 | [Markdown Table Tool](https://russ.tools/markdown-table-tool) | Build, format and re-align Markdown tables from CSV or scratch. | [Help](https://russ.tools/markdown-table-tool/help) · [Docs](tools/markdown-table-tool/) |
+| [Open Graph Preview & Linter](https://russ.tools/social-card) | Check Open Graph tags and preview a URL in Teams, Slack and other apps. | [Help](https://russ.tools/social-card/help) · [Docs](tools/social-card/) |
 | [QR Code Generator](https://russ.tools/qr-code) | Make downloadable QR codes for text, URLs, Wi-Fi, contacts or email. | [Help](https://russ.tools/qr-code/help) · [Docs](tools/qr-code/) |
-| [Social Card Preview](https://russ.tools/social-card) | Try a headline, description and local image in social link previews. | [Help](https://russ.tools/social-card/help) · [Docs](tools/social-card/) |
 | [Text Toolbox](https://russ.tools/text-toolbox) | Clean up lines, replace text, change case and count words. | [Help](https://russ.tools/text-toolbox/help) · [Docs](tools/text-toolbox/) |
 <!-- TOOLS:END -->
